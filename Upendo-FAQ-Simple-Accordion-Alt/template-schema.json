@@ -43,6 +43,16 @@
                 "bg-forest-green"
             ]
         },
+        "SectionTextColor": {
+            "type": "string",
+            "title": "Section Text Color",
+            "enum": [
+                "auto",
+                "dark",
+                "light"
+            ],
+            "default": "auto"
+        },
         "ItemBackgroundColorClass": {
             "type": "string",
             "title": "FAQ Item Background Color",
@@ -84,6 +94,16 @@
                 "bg-soft-gray",
                 "bg-forest-green"
             ]
+        },
+        "ItemTextColor": {
+            "type": "string",
+            "title": "FAQ Item Text Color",
+            "enum": [
+                "auto",
+                "dark",
+                "light"
+            ],
+            "default": "auto"
         },
         "MarginTop": {
             "title": "Margin (top)",

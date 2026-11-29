@@ -44,6 +44,16 @@
             "removeDefaultNone": true,
             "sort": true
         },
+        "SectionTextColor": {
+            "type": "select",
+            "removeDefaultNone": true,
+            "optionLabels": [
+                "Automatic (match the background)",
+                "Dark text",
+                "Light text"
+            ],
+            "helper": "Automatic detects whether the section background is light or dark. Choose Dark or Light text to override it."
+        },
         "ItemBackgroundColorClass": {
             "type": "select",
             "helper": "Controls the background color of each FAQ card. Contrasting text is handled automatically.",
@@ -87,6 +97,16 @@
             ],
             "removeDefaultNone": true,
             "sort": true
+        },
+        "ItemTextColor": {
+            "type": "select",
+            "removeDefaultNone": true,
+            "optionLabels": [
+                "Automatic (match the background)",
+                "Dark text",
+                "Light text"
+            ],
+            "helper": "Automatic detects whether the FAQ item background is light or dark. Choose Dark or Light text to override it."
         },
         "MarginTop": {
             "title": "Margin (top)",

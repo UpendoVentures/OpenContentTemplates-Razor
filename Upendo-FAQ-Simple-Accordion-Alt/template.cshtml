@@ -4,6 +4,38 @@
 @using Upendo.Libraries.RunsOnUpendoCore.Helpers
 @inherits Satrabel.OpenContent.Components.OpenContentWebPage
 
+@functions {
+    // Returns true when light text should be used. An explicit "light"/"dark" text
+    // setting wins; otherwise the background class is checked against the dark list.
+    private static bool IsDarkTone(string textColor, string backgroundClass, string[] darkClasses, bool fallback)
+    {
+        if (textColor == "light")
+        {
+            return true;
+        }
+
+        if (textColor == "dark")
+        {
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(backgroundClass))
+        {
+            return fallback;
+        }
+
+        foreach (var darkClass in darkClasses)
+        {
+            if (string.Equals(backgroundClass, darkClass, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 @{
     TemplateHelper.HideAdminBorder(Model.Context.ModuleId, Model.Context.TabId);
     RegisterStyleSheet("template.css");
@@ -39,6 +71,18 @@
         ? Convert.ToString(Model.Settings.PaddingBottom)
         : string.Empty;
 
+    // "auto" | "dark" | "light" — the text color to use. "auto" lets the browser
+    // detect the rendered background, because theme classes vary between skins.
+    var sectionTextColor = Model.Settings != null && Model.Settings.SectionTextColor != null
+        ? Convert.ToString(Model.Settings.SectionTextColor).Trim().ToLowerInvariant()
+        : "auto";
+
+    var itemTextColor = Model.Settings != null && Model.Settings.ItemTextColor != null
+        ? Convert.ToString(Model.Settings.ItemTextColor).Trim().ToLowerInvariant()
+        : "auto";
+
+    // Server-side best guess, used until the browser check runs (and without JavaScript).
+    // Theme-dependent classes are listed because they are usually dark when a skin defines them.
     var darkBackgroundClasses = new[]
     {
         "bg-primary",
@@ -50,38 +94,22 @@
         "bg-h5",
         "bg-h6",
         "bg-dark",
-        "bg-dark-subtle",
         "bg-success",
         "bg-danger",
         "bg-forest-green"
     };
 
-    var isDarkSectionBackground = false;
-    var isDarkItemBackground = false;
+    var isDarkSectionBackground = IsDarkTone(sectionTextColor, backgroundColorClass, darkBackgroundClasses, false);
 
-    if (!string.IsNullOrWhiteSpace(backgroundColorClass))
-    {
-        foreach (var darkClass in darkBackgroundClasses)
-        {
-            if (string.Equals(backgroundColorClass, darkClass, StringComparison.OrdinalIgnoreCase))
-            {
-                isDarkSectionBackground = true;
-                break;
-            }
-        }
-    }
+    // Transparent and "subtle" item backgrounds show the section through them, so they
+    // inherit the section's tone unless an explicit text color is chosen.
+    var itemShowsSection = string.IsNullOrWhiteSpace(itemBackgroundColorClass) ||
+                           string.Equals(itemBackgroundColorClass, "bg-transparent", StringComparison.OrdinalIgnoreCase) ||
+                           itemBackgroundColorClass.EndsWith("-subtle", StringComparison.OrdinalIgnoreCase);
 
-    if (!string.IsNullOrWhiteSpace(itemBackgroundColorClass))
-    {
-        foreach (var darkClass in darkBackgroundClasses)
-        {
-            if (string.Equals(itemBackgroundColorClass, darkClass, StringComparison.OrdinalIgnoreCase))
-            {
-                isDarkItemBackground = true;
-                break;
-            }
-        }
-    }
+    var isDarkItemBackground = itemShowsSection && itemTextColor == "auto"
+        ? isDarkSectionBackground
+        : IsDarkTone(itemTextColor, itemBackgroundColorClass, darkBackgroundClasses, false);
 
     var sectionClasses = "oc-faq-simple-accordion-alt w-100";
     sectionClasses += " " + (isDarkSectionBackground ? "oc-fsaa-section--dark" : "oc-fsaa-section--light");
@@ -198,7 +226,10 @@
     <div id="@moduleAnchor"></div>
 }
 
-<section class="@sectionClasses" aria-label="@sectionAriaLabel">
+<section class="@sectionClasses"
+         aria-label="@sectionAriaLabel"
+         data-oc-fsaa-tone="@(sectionTextColor == "auto" ? "auto" : "fixed")"
+         data-oc-fsaa-item-tone="@(itemTextColor == "auto" ? "auto" : "fixed")">
     <div class="container-fluid px-0">
         <div class="container-xxl">
             <div class="row justify-content-center">
@@ -263,7 +294,7 @@
 
                                             <div class="@itemClasses">
                                                 <h4 class="accordion-header oc-fsaa-header" id="@headingId">
-                                                    <button class="accordion-button collapsed oc-fsaa-button shadow-none"
+                                                    <button class="accordion-button collapsed oc-fsaa-button"
                                                             type="button"
                                                             data-bs-toggle="collapse"
                                                             data-bs-target="@collapseTarget"
@@ -280,7 +311,7 @@
                                                      class="accordion-collapse collapse"
                                                      aria-labelledby="@headingId"
                                                      data-bs-parent="@accordionParent">
-                                                    <div class="accordion-body oc-fsaa-answer pb-5">
+                                                    <div class="accordion-body oc-fsaa-answer">
                                                         @Html.Raw(answer)
                                                     </div>
                                                 </div>
@@ -304,6 +335,63 @@
         </div>
     </div>
 </section>
+
+<script>
+    (function () {
+        // Detect the rendered background so text stays readable even when a theme
+        // class is missing (transparent) or renders differently than expected.
+        function parseColor(value) {
+            var match = value && value.match(/rgba?\(([^)]+)\)/);
+            if (!match) return null;
+            var parts = match[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);
+            return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+        }
+
+        function channel(value) {
+            value /= 255;
+            return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+        }
+
+        function effectiveBackground(element) {
+            while (element && element.nodeType === 1) {
+                var color = parseColor(window.getComputedStyle(element).backgroundColor);
+                if (color && color.a >= 0.5) return color;
+                element = element.parentElement;
+            }
+            return { r: 255, g: 255, b: 255, a: 1 };
+        }
+
+        function isDark(element) {
+            var c = effectiveBackground(element);
+            // Below this luminance, white text has more contrast than #212529.
+            return (0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b)) < 0.22;
+        }
+
+        function setTone(element, prefix, dark) {
+            element.classList.toggle(prefix + '--dark', dark);
+            element.classList.toggle(prefix + '--light', !dark);
+        }
+
+        function applyTones() {
+            var sections = document.querySelectorAll('.oc-faq-simple-accordion-alt[data-oc-fsaa-tone]');
+            for (var i = 0; i < sections.length; i++) {
+                var section = sections[i];
+                if (section.getAttribute('data-oc-fsaa-tone') === 'auto') {
+                    setTone(section, 'oc-fsaa-section', isDark(section));
+                }
+                if (section.getAttribute('data-oc-fsaa-item-tone') === 'auto') {
+                    var items = section.querySelectorAll('.oc-fsaa-item');
+                    for (var j = 0; j < items.length; j++) {
+                        setTone(items[j], 'oc-fsaa-item', isDark(items[j]));
+                    }
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyTones);
+        else applyTones();
+    }());
+</script>
 
 @if (!string.IsNullOrWhiteSpace(faqJsonLd))
 {

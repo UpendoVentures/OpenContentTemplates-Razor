@@ -3,24 +3,32 @@
     --oc-fsaa-section-text: #495057;
     --oc-fsaa-item-heading: #212529;
     --oc-fsaa-item-text: #495057;
-    --oc-fsaa-item-icon: #6c757d;
+    --oc-fsaa-item-icon: #495057;
+    --oc-fsaa-item-edge: rgba(33, 37, 41, 0.1);
+    --oc-fsaa-focus: #212529;
 }
 
+/* Light text uses solid white: mid-tone backgrounds (primary, success, danger)
+   only reach WCAG AA (4.5:1) with fully opaque white. */
 .oc-fsaa-section--dark {
     --oc-fsaa-section-heading: #ffffff;
-    --oc-fsaa-section-text: rgba(255, 255, 255, 0.82);
+    --oc-fsaa-section-text: #ffffff;
 }
 
 .oc-fsaa-item--dark {
     --oc-fsaa-item-heading: #ffffff;
-    --oc-fsaa-item-text: rgba(255, 255, 255, 0.82);
-    --oc-fsaa-item-icon: rgba(255, 255, 255, 0.82);
+    --oc-fsaa-item-text: #ffffff;
+    --oc-fsaa-item-icon: #ffffff;
+    --oc-fsaa-item-edge: rgba(255, 255, 255, 0.18);
+    --oc-fsaa-focus: #ffffff;
 }
 
 .oc-fsaa-item--light {
     --oc-fsaa-item-heading: #212529;
     --oc-fsaa-item-text: #495057;
-    --oc-fsaa-item-icon: #6c757d;
+    --oc-fsaa-item-icon: #495057;
+    --oc-fsaa-item-edge: rgba(33, 37, 41, 0.1);
+    --oc-fsaa-focus: #212529;
 }
 
 .oc-fsaa-intro {
@@ -32,13 +40,32 @@
     line-height: 1.2;
 }
 
-.oc-fsaa-intro-text,
-.oc-fsaa-intro-text p,
-.oc-fsaa-intro-text li,
-.oc-fsaa-intro-text span,
-.oc-fsaa-intro-text strong,
-.oc-fsaa-intro-text em {
+/* Rich text: the container sets the color and every descendant inherits it, so
+   pasted headings, links, tables, etc. can never fall back to theme colors. */
+.oc-fsaa-intro-text {
     color: var(--oc-fsaa-section-text) !important;
+}
+
+.oc-fsaa-intro-text *,
+.oc-fsaa-group-description *,
+.oc-fsaa-answer *,
+.oc-fsaa-footer-message * {
+    color: inherit !important;
+}
+
+.oc-fsaa-intro-text a,
+.oc-fsaa-group-description a,
+.oc-fsaa-answer a,
+.oc-fsaa-footer-message a {
+    text-decoration: underline !important;
+    text-underline-offset: 0.15em;
+}
+
+.oc-fsaa-intro-text a:hover,
+.oc-fsaa-group-description a:hover,
+.oc-fsaa-answer a:hover,
+.oc-fsaa-footer-message a:hover {
+    text-decoration-thickness: 2px !important;
 }
 
 .oc-fsaa-intro-text>*:last-child {
@@ -73,13 +100,7 @@
     margin: 0 0 0.75rem 0;
 }
 
-.oc-fsaa-group-description,
-.oc-fsaa-group-description p,
-.oc-fsaa-group-description li,
-.oc-fsaa-group-description span,
-.oc-fsaa-group-description strong,
-.oc-fsaa-group-description em,
-.oc-fsaa-group-description a {
+.oc-fsaa-group-description {
     color: var(--oc-fsaa-section-text) !important;
 }
 
@@ -90,7 +111,7 @@
 .oc-fsaa-item {
     border-radius: 1rem !important;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 0 0 1px var(--oc-fsaa-item-edge);
 }
 
 .oc-fsaa-header {
@@ -113,6 +134,12 @@
 
 .oc-fsaa-button::after {
     display: none !important;
+}
+
+/* Visible keyboard focus (the default Bootstrap ring is removed above). */
+.oc-fsaa-button:focus-visible {
+    outline: 3px solid var(--oc-fsaa-focus) !important;
+    outline-offset: -3px;
 }
 
 .oc-fsaa-question {
@@ -138,26 +165,11 @@
     color: var(--oc-fsaa-item-text) !important;
 }
 
-.oc-fsaa-answer,
-.oc-fsaa-answer p,
-.oc-fsaa-answer li,
-.oc-fsaa-answer span,
-.oc-fsaa-answer strong,
-.oc-fsaa-answer em,
-.oc-fsaa-answer a {
-    color: var(--oc-fsaa-item-text) !important;
-}
-
 .oc-fsaa-answer>*:last-child {
     margin-bottom: 0;
 }
 
-.oc-fsaa-footer-message,
-.oc-fsaa-footer-message p,
-.oc-fsaa-footer-message span,
-.oc-fsaa-footer-message strong,
-.oc-fsaa-footer-message em,
-.oc-fsaa-footer-message a {
+.oc-fsaa-footer-message {
     color: var(--oc-fsaa-section-text) !important;
 }
 
