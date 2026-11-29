@@ -1,0 +1,56 @@
+<style>
+.uwc{--uwc-ink:#171c21;--uwc-body:#3b4148;--uwc-accent:#a73323;--uwc-accent-soft:rgba(167,51,35,.08);--uwc-surface:#faf9f6;--uwc-line:rgba(23,28,33,.1);color:var(--uwc-body);line-height:1.65}
+.uwc *{box-sizing:border-box}
+.uwc__lead{margin:0 auto 2rem;color:var(--uwc-ink);font-size:clamp(1.05rem,1.6vw,1.2rem);font-weight:500}
+.uwc__steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0 0 1.5rem;padding:0;list-style:none;counter-reset:uwc-step}
+.uwc__steps::before{content:"";position:absolute;top:1.75rem;left:16.66%;right:16.66%;height:2px;background:repeating-linear-gradient(90deg,var(--uwc-line) 0 6px,transparent 6px 12px)}
+.uwc__step{position:relative;margin:0;padding:0 .25rem;text-align:center;counter-increment:uwc-step}
+.uwc__step-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;margin-bottom:.75rem;border:1px solid var(--uwc-line);border-radius:50%;background:#fff;box-shadow:0 .25rem .75rem rgba(23,28,33,.08);color:var(--uwc-accent);font-size:1.2rem}
+.uwc__step-icon::after{content:counter(uwc-step);position:absolute;top:-.3rem;right:-.3rem;display:inline-flex;align-items:center;justify-content:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--uwc-ink);color:#fff;font-size:.7rem;font-weight:800}
+.uwc__step-title{display:block;margin-bottom:.2rem;color:var(--uwc-ink);font-weight:700;line-height:1.35}
+.uwc__step-text{margin:0;font-size:.9rem;line-height:1.5}
+.uwc__callout{display:flex;gap:.9rem;align-items:flex-start;margin:0 0 1rem;padding:1.1rem 1.25rem;border:1px solid rgba(167,51,35,.2);border-left:4px solid var(--uwc-accent);border-radius:.75rem;background:var(--uwc-accent-soft);text-align:left}
+.uwc__callout-icon{flex:0 0 auto;margin-top:.2rem;color:var(--uwc-accent);font-size:1.1rem}
+.uwc__callout p{margin:0}
+.uwc__callout strong{color:var(--uwc-ink)}
+.uwc__tip{display:flex;gap:.9rem;align-items:flex-start;margin:0;padding:1.1rem 1.25rem;border:1px solid var(--uwc-line);border-radius:.75rem;background:var(--uwc-surface);text-align:left}
+.uwc__tip-icon{flex:0 0 auto;margin-top:.2rem;color:var(--uwc-ink);font-size:1.1rem}
+.uwc__tip p{margin:0}
+@media (max-width:575.98px){
+.uwc__steps{grid-template-columns:1fr;gap:1.25rem}
+.uwc__steps::before{display:none}
+.uwc__step{display:grid;grid-template-columns:auto 1fr;gap:0 1rem;align-items:start;text-align:left}
+.uwc__step-icon{grid-row:span 2;margin-bottom:0}
+}
+</style>
+<div class="uwc">
+  <p class="uwc__lead">We're glad you're here. Access to your subscription begins once your Stripe payment has fully cleared. In most cases, this has already happened by the time you reach this page.</p>
+
+  <ol class="uwc__steps" aria-label="What happens next">
+    <li class="uwc__step">
+      <span class="uwc__step-icon" aria-hidden="true"><i class="fa-solid fa-credit-card"></i></span>
+      <strong class="uwc__step-title">Payment clears</strong>
+      <p class="uwc__step-text">Usually done by the time you see this page.</p>
+    </li>
+    <li class="uwc__step">
+      <span class="uwc__step-icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <strong class="uwc__step-title">Check your email</strong>
+      <p class="uwc__step-text">You'll receive a confirmation email with your login instructions.</p>
+    </li>
+    <li class="uwc__step">
+      <span class="uwc__step-icon" aria-hidden="true"><i class="fa-solid fa-right-to-bracket"></i></span>
+      <strong class="uwc__step-title">Sign in</strong>
+      <p class="uwc__step-text">Use those instructions to sign in and access your services.</p>
+    </li>
+  </ol>
+
+  <div class="uwc__callout" role="note">
+    <i class="fa-solid fa-building-columns uwc__callout-icon" aria-hidden="true"></i>
+    <p><strong>Paid by ACH bank transfer?</strong> Your payment may still be processing. ACH payments can take up to four business days to clear.</p>
+  </div>
+
+  <div class="uwc__tip" role="note">
+    <i class="fa-solid fa-inbox uwc__tip-icon" aria-hidden="true"></i>
+    <p>You can safely close this page. Watch the inbox for the email address you used at checkout, and check your spam or junk folder if needed.</p>
+  </div>
+</div>
