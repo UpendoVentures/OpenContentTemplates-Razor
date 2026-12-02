@@ -1,0 +1,83 @@
+@using System
+@using System.Globalization
+@using DotNetNuke.Web.Client.ClientResourceManagement
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    public string GetSpacingClass(object setting, string prefix, string fallback)
+    {
+        try
+        {
+            var value = Convert.ToString(setting);
+            if (String.IsNullOrWhiteSpace(value)) return fallback;
+            value = value.Trim();
+            var allowed = new[] { "0", "1", "2", "3", "4", "5", "auto" };
+            foreach (var size in allowed) if (value == prefix + "-" + size) return value;
+            return fallback;
+        }
+        catch { return fallback; }
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+    RegisterStyleSheet("tiny-mde.css");
+    RegisterScript("tiny-mde.js");
+    RegisterScript("marked.js");
+    RegisterScript("purify.js");
+    RegisterScript("markdown-to-html.js");
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-markdown-html-" + moduleId;
+    var moduleAnchor = Convert.ToString(Model.ModuleAnchor);
+    var settings = Model.Settings;
+    var spacingClasses = String.Join(" ", new[] {
+        GetSpacingClass((object)(settings != null ? settings.MarginTop : null), "mt", "mt-5"),
+        GetSpacingClass((object)(settings != null ? settings.MarginBottom : null), "mb", "mb-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingTop : null), "pt", "pt-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingBottom : null), "pb", "pb-5")
+    });
+}
+@if (!String.IsNullOrEmpty(moduleAnchor)) { <div id="@moduleAnchor"></div> }
+<section id="@sectionId" class="oc-markdown-html @spacingClasses" aria-label="Markdown to HTML converter" data-oc-markdown>
+    <div class="oc-markdown-html__head">
+        <div><p class="oc-markdown-html__eyebrow">Upendo utility</p><h2>Markdown to HTML</h2><p class="oc-markdown-html__intro">Write Markdown and see safe, ready-to-use HTML in your browser.</p></div>
+        <div class="oc-markdown-html__actions" aria-label="Converter actions">
+            <button type="button" class="btn btn-outline-secondary" data-oc-md-clear>Clear</button>
+            <button type="button" class="btn btn-outline-secondary" data-oc-md-copy>Copy HTML</button>
+            <button type="button" class="btn btn-primary" data-oc-md-download>Download .html</button>
+        </div>
+    </div>
+    <div class="oc-markdown-html__modes" role="group" aria-label="Workbench view">
+        <button type="button" class="btn btn-sm" aria-pressed="false" data-oc-md-mode="editor">Editor</button>
+        <button type="button" class="btn btn-sm is-active" aria-pressed="true" data-oc-md-mode="split">Split</button>
+        <button type="button" class="btn btn-sm" aria-pressed="false" data-oc-md-mode="preview">Preview</button>
+    </div>
+    <div class="oc-markdown-html__workbench" data-oc-md-workbench>
+        <article class="oc-markdown-html__panel" data-oc-md-editor-panel>
+            <header class="oc-markdown-html__panel-head"><strong>Markdown</strong><span data-oc-md-count>0 words · 0 characters</span></header>
+            <label class="visually-hidden" for="@(sectionId)-source">Markdown source</label>
+            <textarea id="@(sectionId)-source" class="oc-markdown-html__editor" rows="18" role="textbox" aria-multiline="true" spellcheck="false" data-oc-md-source># Markdown to HTML
+
+Write your content here. Add **bold**, _emphasis_, links, lists, and code blocks.</textarea>
+        </article>
+        <article class="oc-markdown-html__panel oc-markdown-html__result-panel" data-oc-md-result-panel>
+            <div class="oc-markdown-html__tabs" role="tablist" aria-label="Generated result">
+                <button type="button" class="btn btn-sm is-active" role="tab" aria-selected="true" aria-controls="@(sectionId)-html-panel" data-oc-md-tab="html">HTML</button>
+                <button type="button" class="btn btn-sm" role="tab" aria-selected="false" aria-controls="@(sectionId)-preview-panel" tabindex="-1" data-oc-md-tab="preview">Preview</button>
+            </div>
+            <div id="@(sectionId)-html-panel" role="tabpanel" data-oc-md-tab-panel="html">
+                <header class="oc-markdown-html__panel-head"><label for="@(sectionId)-html"><strong>HTML output</strong></label><span>Sanitized output</span></header>
+                <textarea id="@(sectionId)-html" class="oc-markdown-html__output" rows="18" readonly spellcheck="false" data-oc-md-output aria-describedby="@(sectionId)-html-help"></textarea>
+                <p id="@(sectionId)-html-help" class="oc-markdown-html__help">Copy or download generated HTML. Preferences may be remembered, but content is never saved or uploaded.</p>
+            </div>
+            <div id="@(sectionId)-preview-panel" role="tabpanel" data-oc-md-tab-panel="preview" aria-live="polite">
+                <header class="oc-markdown-html__panel-head"><strong>Preview</strong><span>Rendered safely in your browser</span></header>
+                <div class="oc-markdown-html__preview" data-oc-md-preview></div>
+            </div>
+        </article>
+    </div>
+    <p class="oc-markdown-html__status" role="status" aria-live="polite" data-oc-md-status>Ready. Preferences may be remembered; content is not saved or uploaded.</p>
+    <noscript><p class="oc-markdown-html__noscript">This converter needs JavaScript to render Markdown. Your text stays in this browser and is never uploaded.</p></noscript>
+</section>
