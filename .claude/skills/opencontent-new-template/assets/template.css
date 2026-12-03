@@ -1,0 +1,20 @@
+.oc-{{name}} {
+    position: relative;
+}
+
+.oc-{{name}}__card {
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.oc-{{name}}__noscript {
+    margin: 1rem 0 0;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-{{name}} * {
+        transition: none;
+    }
+}
