@@ -1,0 +1,41 @@
+{
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore and share content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "ContentItems": {
+      "type": "accordion",
+      "helper": "Add at least one. Items are checked in order, and only the first item that matches the page address is displayed.",
+      "items": {
+        "fields": {
+          "Title": {
+            "type": "text",
+            "placeholder": "My Content Item",
+            "helper": "Enter a title for this content item."
+          },
+          "QueryStringKey": {
+            "type": "text",
+            "placeholder": "utm_content",
+            "helper": "Enter the name of the page address (query string) parameter to check."
+          },
+          "QueryStringValue": {
+            "type": "text",
+            "placeholder": "free-estimate",
+            "helper": "Should match the value found in the parameter above (<em>not case sensitive</em>)."
+          },
+          "HtmlContent": {
+            "type": "textarea",
+            "placeholder": "<!-- be sure the HTML is valid -->",
+            "helper": "Enter the HTML to display when this item matches. Use short paragraphs so it is easy to read."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "builderVersion": 1,
+  "editWitoutPostback": true,
+  "index": false,
+  "templates": {
+    "template": {
+      "type": "single",
+      "title": "Markdown to HTML Converter",
+      "main": { "template": "template.cshtml" }
+    }
+  }
+}

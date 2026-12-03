@@ -3,24 +3,32 @@
     --oc-faq-section-text: #495057;
     --oc-faq-item-heading: #212529;
     --oc-faq-item-text: #495057;
-    --oc-faq-item-icon: #6c757d;
+    --oc-faq-item-icon: #495057;
+    --oc-faq-item-edge: rgba(33, 37, 41, 0.1);
+    --oc-faq-focus: #212529;
 }
 
+/* Light text uses solid white: mid-tone backgrounds (primary, success, danger)
+   only reach WCAG AA (4.5:1) with fully opaque white. */
 .oc-faq-section--dark {
     --oc-faq-section-heading: #ffffff;
-    --oc-faq-section-text: rgba(255, 255, 255, 0.82);
+    --oc-faq-section-text: #ffffff;
 }
 
 .oc-faq-item--dark {
     --oc-faq-item-heading: #ffffff;
-    --oc-faq-item-text: rgba(255, 255, 255, 0.82);
-    --oc-faq-item-icon: rgba(255, 255, 255, 0.82);
+    --oc-faq-item-text: #ffffff;
+    --oc-faq-item-icon: #ffffff;
+    --oc-faq-item-edge: rgba(255, 255, 255, 0.18);
+    --oc-faq-focus: #ffffff;
 }
 
 .oc-faq-item--light {
     --oc-faq-item-heading: #212529;
     --oc-faq-item-text: #495057;
-    --oc-faq-item-icon: #6c757d;
+    --oc-faq-item-icon: #495057;
+    --oc-faq-item-edge: rgba(33, 37, 41, 0.1);
+    --oc-faq-focus: #212529;
 }
 
 .oc-faq-intro {
@@ -32,13 +40,29 @@
     line-height: 1.2;
 }
 
-.oc-faq-intro-text,
-.oc-faq-intro-text p,
-.oc-faq-intro-text li,
-.oc-faq-intro-text span,
-.oc-faq-intro-text strong,
-.oc-faq-intro-text em {
+/* Rich text: the container sets the color and every descendant inherits it, so
+   pasted headings, links, tables, etc. can never fall back to theme colors. */
+.oc-faq-intro-text {
     color: var(--oc-faq-section-text) !important;
+}
+
+.oc-faq-intro-text *,
+.oc-faq-answer *,
+.oc-faq-footer-message * {
+    color: inherit !important;
+}
+
+.oc-faq-intro-text a,
+.oc-faq-answer a,
+.oc-faq-footer-message a {
+    text-decoration: underline !important;
+    text-underline-offset: 0.15em;
+}
+
+.oc-faq-intro-text a:hover,
+.oc-faq-answer a:hover,
+.oc-faq-footer-message a:hover {
+    text-decoration-thickness: 2px !important;
 }
 
 .oc-faq-intro-text>*:last-child {
@@ -54,7 +78,7 @@
 .oc-faq-item {
     border-radius: 1rem !important;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 0 0 1px var(--oc-faq-item-edge);
 }
 
 .oc-faq-header {
@@ -77,6 +101,12 @@
 
 .oc-faq-button::after {
     display: none !important;
+}
+
+/* Visible keyboard focus (the default Bootstrap ring is removed above). */
+.oc-faq-button:focus-visible {
+    outline: 3px solid var(--oc-faq-focus) !important;
+    outline-offset: -3px;
 }
 
 .oc-faq-question {
@@ -102,26 +132,11 @@
     color: var(--oc-faq-item-text) !important;
 }
 
-.oc-faq-answer,
-.oc-faq-answer p,
-.oc-faq-answer li,
-.oc-faq-answer span,
-.oc-faq-answer strong,
-.oc-faq-answer em,
-.oc-faq-answer a {
-    color: var(--oc-faq-item-text) !important;
-}
-
 .oc-faq-answer>*:last-child {
     margin-bottom: 0;
 }
 
-.oc-faq-footer-message,
-.oc-faq-footer-message p,
-.oc-faq-footer-message span,
-.oc-faq-footer-message strong,
-.oc-faq-footer-message em,
-.oc-faq-footer-message a {
+.oc-faq-footer-message {
     color: var(--oc-faq-section-text) !important;
 }
 

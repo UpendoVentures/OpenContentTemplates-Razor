@@ -1,9 +1,9 @@
-@using DotNetNuke.Entities.Modules
-@using Upendo.Libraries.RunsOnUpendoCore.Helpers
-@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+@using DotNetNuke.Entities.Modules 
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers 
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage 
 @{
     // Update or create the "hideadminborder" setting with the value "True"
-    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID); 
 
     int imageCount = 0;
     Exception error = null;
@@ -41,7 +41,7 @@
 else
 {
 <div class="what-header mb-none">
-    <section class="section section-default section-default-scale-8 header-section">
+    <section class="section section-default section-default-scale-8 header-section mb-none">
         <div class="container">
             <div class="row">
                 <div class="col-md-12">
@@ -50,11 +50,13 @@ else
             </div>
         </div>
     </section>
-    <section class="parallax section section-text-light section-parallax section-center mb-none"
-        style="background-image: url('@selectedImage.Image'); background-position: center center; background-size: cover;">
+    <section class="parallax section section-text-light section-parallax section-center mt-none mb-none d-flex align-items-center justify-content-center"
+        style="background-image: url('@selectedImage.Image'); background-position: center center; background-size: cover; min-height: 50vh;">
         <div class="container">
             <div class="row">
-                <div class="col-md-8 col-md-offset-2">&nbsp;</div>
+                <div class="col">
+                    <div class="py-5">&nbsp;</div>
+                </div>
             </div>
         </div>
     </section>

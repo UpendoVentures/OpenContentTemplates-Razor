@@ -1,0 +1,651 @@
+.oc-markdown-html {
+    /* Theme hooks: the accent follows the site's Bootstrap primary color. */
+    --oc-md-accent: var(--bs-primary, #1957a6);
+    --oc-md-accent-rgb: var(--bs-primary-rgb, 25, 87, 166);
+    --oc-md-border: #dde5ef;
+    --oc-md-surface: #f7f9fc;
+    --oc-md-radius: .9rem;
+    --oc-md-shadow: 0 1px 2px rgba(23, 32, 51, .04), 0 .75rem 2rem rgba(23, 32, 51, .07);
+    color: var(--bs-body-color, #172033)
+}
+
+.oc-markdown-html__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem
+}
+
+.oc-markdown-html__eyebrow {
+    margin: 0;
+    color: var(--oc-md-accent);
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase
+}
+
+.oc-markdown-html__head h2 {
+    margin: .25rem 0;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -.04em
+}
+
+.oc-markdown-html__intro {
+    margin: 0;
+    color: var(--bs-secondary-color, #5a6a82)
+}
+
+.oc-markdown-html__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem
+}
+
+.oc-markdown-html__actions {
+    justify-content: flex-end
+}
+
+.oc-markdown-html__toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .35rem
+}
+
+.oc-markdown-html__style-chip {
+    text-decoration: none
+}
+
+.oc-markdown-html__kbd {
+    margin-left: .35rem;
+    padding: .05rem .3rem;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    background: transparent;
+    color: inherit;
+    font-size: .7rem;
+    opacity: .75
+}
+
+.oc-markdown-html .is-done,
+.oc-markdown-html .is-undo {
+    font-weight: 700
+}
+
+.oc-markdown-html .is-undo {
+    outline: 2px dashed #b35c00;
+    outline-offset: 2px
+}
+
+.oc-markdown-html__advanced > summary {
+    cursor: pointer
+}
+
+/* A closed card shows only its header; drop the header divider so the border is not doubled. */
+.oc-markdown-html__advanced:not([open]) > summary {
+    border-bottom: 0
+}
+
+/* Fallback for themes without Bootstrap utilities; d-flex/justify-content-center normally apply. */
+.oc-markdown-html__modes-row {
+    display: flex;
+    justify-content: center
+}
+
+/* Drawn with CSS so the template needs no HTML entities. */
+.oc-markdown-html__icon-code::before {
+    content: "</>"
+}
+
+.oc-markdown-html__workbench {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem
+}
+
+.oc-markdown-html__panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d6dfeb;
+    border-radius: .85rem;
+    background: var(--bs-body-bg, #fff);
+    box-shadow: 0 .75rem 2rem rgba(40, 59, 86, .08)
+}
+
+.oc-markdown-html__panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem 1.1rem;
+    border-bottom: 1px solid #e5ebf2
+}
+
+.oc-markdown-html__column-head {
+    min-height: 1.0rem;
+    box-sizing: border-box;
+    align-items: center
+}
+
+.oc-markdown-html__panel-head span {
+    color: var(--bs-secondary-color, #6b7890);
+    font-size: .82rem
+}
+
+.oc-markdown-html__editor,
+.oc-markdown-html__output {
+    display: block;
+    width: 100%;
+    min-height: 20rem;
+    padding: 1.2rem;
+    border: 0;
+    outline: 0;
+    font: 500 1rem/1.75 ui-monospace, SFMono-Regular, Consolas, monospace
+}
+
+.oc-markdown-html__editor {
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word
+}
+
+.oc-markdown-html__editor:focus,
+.oc-markdown-html__output:focus {
+    box-shadow: inset 0 0 0 3px rgba(13, 110, 253, .2)
+}
+
+.oc-markdown-html__preview {
+    min-height: 20rem;
+    max-height: 70vh;
+    padding: 1.2rem;
+    overflow: auto;
+    line-height: 1.65
+}
+
+.oc-markdown-html__preview h1,
+.oc-markdown-html__preview h2,
+.oc-markdown-html__preview h3,
+.oc-markdown-html__preview h4,
+.oc-markdown-html__preview h5,
+.oc-markdown-html__preview h6 {
+    line-height: 1.2
+}
+
+.oc-markdown-html__preview blockquote {
+    margin: 1.25rem 0;
+    padding: .5rem 1rem;
+    border-left: 4px solid #8fb4e3;
+    background: #f5f8fc;
+    color: #52647d
+}
+
+.oc-markdown-html__preview code {
+    padding: .12rem .35rem;
+    border-radius: .3rem;
+    background: #eef3f8
+}
+
+.oc-markdown-html__preview pre {
+    padding: 1rem;
+    overflow: auto;
+    border-radius: .4rem;
+    background: #172033;
+    color: #f5f8fc
+}
+
+.oc-markdown-html__preview pre code {
+    padding: 0;
+    background: none
+}
+
+.oc-markdown-html__preview img {
+    max-width: 100%;
+    height: auto
+}
+
+.oc-markdown-html__result-panel {
+    grid-column: 2
+}
+
+.oc-markdown-html__tabs {
+    flex: 0 0 auto;
+    margin-right: 1rem
+}
+
+.oc-markdown-html__tab-heading {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0
+}
+
+.oc-markdown-html__tab-heading[hidden] {
+    display: none !important
+}
+
+.oc-markdown-html__output {
+    max-height: 70vh;
+    margin: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #f7f9fc;
+    color: #24324a;
+    font-size: .9rem
+}
+
+.oc-markdown-html__hl-punct {
+    color: #6b7890
+}
+
+.oc-markdown-html__hl-tag {
+    color: #1957a6;
+    font-weight: 700
+}
+
+.oc-markdown-html__hl-attr {
+    color: #8a3ffc
+}
+
+.oc-markdown-html__hl-value {
+    color: #146c43
+}
+
+.oc-markdown-html__editor-panel .TinyMDE {
+    min-height: 20rem;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 1.2rem
+}
+
+.oc-markdown-html__commandbar .TMCommandBar {
+    height: auto;
+    min-height: 2rem;
+    align-items: center;
+    padding: .25rem .5rem;
+    border: 0;
+    border-bottom: 1px solid #e5ebf2
+}
+
+/* TinyMDE fixes buttons at 24px; theme typography or svg rules can push icons past that and clip them. */
+.oc-markdown-html__commandbar .TMCommandButton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: .2rem;
+    line-height: 1
+}
+
+.oc-markdown-html__commandbar .TMCommandButton svg {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    max-width: none
+}
+
+.oc-markdown-html__commandbar .TMCommandDivider {
+    flex: 0 0 auto;
+    height: 1.25rem
+}
+
+.oc-markdown-html__editor-panel.is-dragover {
+    outline: 3px dashed #1957a6;
+    outline-offset: -3px
+}
+
+.oc-markdown-html__editor-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding: .5rem 1rem;
+    border-top: 1px solid #e5ebf2
+}
+
+.oc-markdown-html__editor-foot .btn-link {
+    padding-left: 0;
+    padding-right: 0;
+    text-decoration: none
+}
+
+.oc-markdown-html__cheatsheet {
+    flex-basis: 100%
+}
+
+.oc-markdown-html__cheatsheet summary {
+    cursor: pointer;
+    color: var(--bs-link-color, #1957a6);
+    font-size: .875rem
+}
+
+.oc-markdown-html__cheatsheet table {
+    margin-top: .5rem;
+    font-size: .875rem
+}
+
+.oc-markdown-html__help {
+    margin: 0;
+    padding: 0 1.2rem 1rem;
+    color: var(--bs-secondary-color, #6b7890);
+    font-size: .9rem
+}
+
+.oc-markdown-html__status {
+    min-height: 1.5em;
+    margin: .75rem 0 0;
+    color: #146c43;
+    font-weight: 600
+}
+
+.oc-markdown-html__status.is-error,
+.oc-markdown-html__noscript {
+    color: #b02a37
+}
+
+.oc-markdown-html__noscript {
+    margin-top: 1rem;
+    font-weight: 600
+}
+
+.oc-markdown-html[data-oc-md-mode="editor"] [data-oc-md-result-panel],
+.oc-markdown-html[data-oc-md-mode="preview"] [data-oc-md-editor-panel] {
+    display: none
+}
+
+.oc-markdown-html[data-oc-md-mode="preview"] [data-oc-md-result-panel],
+.oc-markdown-html[data-oc-md-mode="split"] [data-oc-md-result-panel] {
+    display: block
+}
+
+.oc-markdown-html[data-oc-md-mode="preview"] .oc-markdown-html__workbench,
+.oc-markdown-html[data-oc-md-mode="editor"] .oc-markdown-html__workbench {
+    grid-template-columns: 1fr
+}
+
+.oc-markdown-html[data-oc-md-mode="preview"] .oc-markdown-html__result-panel,
+.oc-markdown-html[data-oc-md-mode="editor"] .oc-markdown-html__result-panel {
+    grid-column: auto
+}
+
+/* ==========================================================================
+   Polish layer: visual refinements only. Selectors are deliberately more
+   specific than Bootstrap's so they hold when the theme loads Bootstrap last.
+   ========================================================================== */
+
+.oc-markdown-html .btn {
+    --bs-btn-border-radius: .6rem;
+    --bs-btn-font-weight: 500
+}
+
+.oc-markdown-html .btn:focus-visible,
+.oc-markdown-html summary:focus-visible,
+.oc-markdown-html__output:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .25rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+/* Selected state for every button group, keyed to the same ARIA state screen readers announce. */
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="false"],
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="false"] {
+    border-color: rgba(var(--oc-md-accent-rgb), .35);
+    background-color: var(--bs-body-bg, #fff);
+    color: var(--oc-md-accent)
+}
+
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="false"]:hover,
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="false"]:hover {
+    background-color: rgba(var(--oc-md-accent-rgb), .08)
+}
+
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="true"],
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="true"] {
+    z-index: 1;
+    border-color: var(--oc-md-accent);
+    background-color: var(--oc-md-accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 .25rem .75rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+/* A non-color cue on the selected output style. */
+.oc-markdown-html__advanced .btn-group > .btn[aria-pressed="true"]::before {
+    content: "✓ "
+}
+
+/* Featured view switcher: a pill-shaped segmented control with a caption. */
+.oc-markdown-html__modes-row {
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    margin: .25rem 0 1.25rem
+}
+
+.oc-markdown-html__modes-row::before {
+    content: "Choose your view";
+    color: var(--bs-secondary-color, #6b7890);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group {
+    gap: .25rem;
+    padding: .3rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    box-shadow: inset 0 0 0 1px rgba(var(--oc-md-accent-rgb), .18)
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn {
+    margin: 0;
+    padding: .55rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    font-size: .95rem
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn[aria-pressed="false"] {
+    background: transparent
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn[aria-pressed="false"]:hover {
+    background: var(--bs-body-bg, #fff);
+    box-shadow: 0 .15rem .5rem rgba(23, 32, 51, .1)
+}
+
+.oc-markdown-html__modes .btn > span[aria-hidden] {
+    margin-right: .3rem;
+    font-size: 1.1em
+}
+
+/* Header actions */
+.oc-markdown-html__actions .btn:hover {
+    box-shadow: 0 .35rem .9rem rgba(23, 32, 51, .12)
+}
+
+.oc-markdown-html__actions .btn-primary {
+    box-shadow: 0 .35rem 1rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+.oc-markdown-html .oc-markdown-html__style-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    color: var(--oc-md-accent)
+}
+
+.oc-markdown-html .oc-markdown-html__style-chip:hover {
+    background: rgba(var(--oc-md-accent-rgb), .16)
+}
+
+/* Panels */
+.oc-markdown-html .oc-markdown-html__panel {
+    border-color: var(--oc-md-border);
+    border-radius: var(--oc-md-radius);
+    box-shadow: var(--oc-md-shadow);
+    transition: border-color .15s ease, box-shadow .15s ease
+}
+
+.oc-markdown-html .oc-markdown-html__panel:focus-within {
+    border-color: rgba(var(--oc-md-accent-rgb), .45);
+    box-shadow: var(--oc-md-shadow), 0 0 0 .2rem rgba(var(--oc-md-accent-rgb), .12)
+}
+
+.oc-markdown-html__column-head {
+    background: linear-gradient(180deg, var(--bs-body-bg, #fff), var(--oc-md-surface))
+}
+
+.oc-markdown-html__column-head strong {
+    font-weight: 700
+}
+
+.oc-markdown-html .oc-markdown-html__panel-head [data-oc-md-count] {
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html__editor-panel .TinyMDE:focus {
+    outline: 0
+}
+
+/* TinyMDE toolbar */
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandBar {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton {
+    border-radius: .4rem;
+    background: transparent
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton:hover {
+    background: rgba(var(--oc-md-accent-rgb), .12);
+    fill: var(--oc-md-accent)
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton_Active {
+    background: rgba(var(--oc-md-accent-rgb), .18);
+    fill: var(--oc-md-accent)
+}
+
+/* Editor footer and cheat sheet */
+.oc-markdown-html__editor-foot {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html .oc-markdown-html__editor-foot .btn-link {
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html .oc-markdown-html__editor-foot .btn-link:hover,
+.oc-markdown-html__cheatsheet summary:hover {
+    text-decoration: underline
+}
+
+.oc-markdown-html__cheatsheet summary {
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html__cheatsheet table {
+    overflow: hidden;
+    border-radius: .5rem;
+    background: var(--bs-body-bg, #fff)
+}
+
+.oc-markdown-html__editor-panel.is-dragover {
+    outline-color: var(--oc-md-accent);
+    background: rgba(var(--oc-md-accent-rgb), .04)
+}
+
+/* Output */
+.oc-markdown-html__output {
+    background: var(--oc-md-surface)
+}
+
+/* Status message */
+.oc-markdown-html__status {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1rem;
+    padding: .5rem .9rem;
+    border-radius: .6rem;
+    background: rgba(20, 108, 67, .08);
+    font-size: .9rem
+}
+
+.oc-markdown-html__status::before {
+    content: "";
+    flex: 0 0 auto;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: currentColor
+}
+
+.oc-markdown-html__status.is-error {
+    background: rgba(176, 42, 55, .08)
+}
+
+/* Advanced options */
+.oc-markdown-html .oc-markdown-html__advanced {
+    overflow: hidden;
+    border-color: var(--oc-md-border);
+    border-radius: var(--oc-md-radius);
+    box-shadow: var(--oc-md-shadow)
+}
+
+.oc-markdown-html__advanced > summary {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html__advanced > summary:hover {
+    background: rgba(var(--oc-md-accent-rgb), .06)
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .oc-markdown-html * {
+        transition: none !important
+    }
+}
+
+@media(max-width:820px) {
+    .oc-markdown-html__head {
+        display: block
+    }
+
+    .oc-markdown-html__toolbar {
+        align-items: flex-start;
+        margin-top: 1rem
+    }
+
+    .oc-markdown-html__actions {
+        justify-content: flex-start
+    }
+
+    .oc-markdown-html__workbench {
+        grid-template-columns: 1fr
+    }
+
+    .oc-markdown-html__result-panel {
+        grid-column: auto
+    }
+}

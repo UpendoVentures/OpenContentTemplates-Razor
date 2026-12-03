@@ -1,0 +1,7 @@
+{
+  "helper": "A private, client-side Markdown workbench. Text is not uploaded or saved.",
+  "fields": {
+    "ModuleTitle": { "type": "text", "helper": "Used to sync with the system's module title.", "placeholder": "Try entering anything somewhat unique" },
+    "ModuleAnchor": { "type": "text", "helper": "Used to create #anchor-links (numbers, letters, hyphens only)." }
+  }
+}

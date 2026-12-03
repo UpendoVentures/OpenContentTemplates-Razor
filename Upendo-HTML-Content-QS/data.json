@@ -1,0 +1,9 @@
+{
+    "ContentItems": [
+        {
+            "QueryStringKey": "utm_content",
+            "QueryStringValue": "free-estimate",
+            "HtmlContent": "<p>This is my default <strong>HtmlContent</strong> message</p>"
+        }
+    ]
+}
