@@ -19,7 +19,7 @@
     text-transform: uppercase
 }
 
-.oc-markdown-html h2 {
+.oc-markdown-html__head h2 {
     margin: .25rem 0;
     font-size: clamp(2rem, 4vw, 3.25rem);
     letter-spacing: -.04em
@@ -30,9 +30,7 @@
     color: var(--bs-secondary-color, #5a6a82)
 }
 
-.oc-markdown-html__actions,
-.oc-markdown-html__modes,
-.oc-markdown-html__opinion-options {
+.oc-markdown-html__actions {
     display: flex;
     flex-wrap: wrap;
     gap: .6rem
@@ -42,39 +40,57 @@
     justify-content: flex-end
 }
 
-.oc-markdown-html__advanced {
-    margin-bottom: 1rem
+.oc-markdown-html__toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .35rem
 }
 
-.oc-markdown-html__advanced summary {
-    cursor: pointer;
-    padding: .75rem 1rem;
-    border: 1px solid #d6dfeb;
-    border-radius: .5rem;
-    color: var(--bs-secondary-color, #5a6a82);
+.oc-markdown-html__style-chip {
+    padding: 0;
+    text-decoration: none
+}
+
+.oc-markdown-html__kbd {
+    margin-left: .35rem;
+    padding: .05rem .3rem;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    background: transparent;
+    color: inherit;
+    font-size: .7rem;
+    opacity: .75
+}
+
+.oc-markdown-html .is-done,
+.oc-markdown-html .is-undo {
     font-weight: 700
 }
 
-.oc-markdown-html__advanced[open] summary {
-    border-radius: .5rem .5rem 0 0
+.oc-markdown-html .is-undo {
+    outline: 2px dashed #b35c00;
+    outline-offset: 2px
 }
 
-.oc-markdown-html__modes {
-    margin-bottom: .75rem
+.oc-markdown-html__advanced > summary {
+    cursor: pointer
 }
 
-.oc-markdown-html__modes .btn,
-.oc-markdown-html__tabs .btn,
-.oc-markdown-html__opinion-options .btn {
-    border-color: #c8d3e2
+/* A closed card shows only its header; drop the header divider so the border is not doubled. */
+.oc-markdown-html__advanced:not([open]) > summary {
+    border-bottom: 0
 }
 
-.oc-markdown-html__modes .is-active,
-.oc-markdown-html__tabs .is-active,
-.oc-markdown-html__opinion-options .is-active {
-    background: #1957a6;
-    color: #fff;
-    border-color: #1957a6
+/* Fallback for themes without Bootstrap utilities; d-flex/justify-content-center normally apply. */
+.oc-markdown-html__modes-row {
+    display: flex;
+    justify-content: center
+}
+
+/* Drawn with CSS so the template needs no HTML entities. */
+.oc-markdown-html__icon-code::before {
+    content: "</>"
 }
 
 .oc-markdown-html__workbench {
@@ -116,7 +132,7 @@
 .oc-markdown-html__output {
     display: block;
     width: 100%;
-    min-height: 31rem;
+    min-height: 20rem;
     padding: 1.2rem;
     border: 0;
     outline: 0;
@@ -135,7 +151,8 @@
 }
 
 .oc-markdown-html__preview {
-    min-height: 31rem;
+    min-height: 20rem;
+    max-height: 70vh;
     padding: 1.2rem;
     overflow: auto;
     line-height: 1.65
@@ -187,21 +204,124 @@
 }
 
 .oc-markdown-html__tabs {
-    display: flex;
-    justify-content: flex-end;
-    gap: .5rem;
-    padding: .75rem 1rem;
-    border-bottom: 1px solid #e5ebf2
+    flex: 0 0 auto;
+    margin-right: 1rem
 }
 
-.oc-markdown-html__tabs [hidden] {
+.oc-markdown-html__tab-heading {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0
+}
+
+.oc-markdown-html__tab-heading[hidden] {
     display: none !important
 }
 
 .oc-markdown-html__output {
-    min-height: 31rem;
+    max-height: 70vh;
+    margin: 0;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
     background: #f7f9fc;
-    color: #24324a
+    color: #24324a;
+    font-size: .9rem
+}
+
+.oc-markdown-html__hl-punct {
+    color: #6b7890
+}
+
+.oc-markdown-html__hl-tag {
+    color: #1957a6;
+    font-weight: 700
+}
+
+.oc-markdown-html__hl-attr {
+    color: #8a3ffc
+}
+
+.oc-markdown-html__hl-value {
+    color: #146c43
+}
+
+.oc-markdown-html__editor-panel .TinyMDE {
+    min-height: 20rem;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 1.2rem
+}
+
+.oc-markdown-html__commandbar .TMCommandBar {
+    height: auto;
+    min-height: 2rem;
+    align-items: center;
+    padding: .25rem .5rem;
+    border: 0;
+    border-bottom: 1px solid #e5ebf2
+}
+
+/* TinyMDE fixes buttons at 24px; theme typography or svg rules can push icons past that and clip them. */
+.oc-markdown-html__commandbar .TMCommandButton {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: .2rem;
+    line-height: 1
+}
+
+.oc-markdown-html__commandbar .TMCommandButton svg {
+    display: block;
+    width: 1.1rem;
+    height: 1.1rem;
+    max-width: none
+}
+
+.oc-markdown-html__commandbar .TMCommandDivider {
+    flex: 0 0 auto;
+    height: 1.25rem
+}
+
+.oc-markdown-html__editor-panel.is-dragover {
+    outline: 3px dashed #1957a6;
+    outline-offset: -3px
+}
+
+.oc-markdown-html__editor-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    padding: .5rem 1rem;
+    border-top: 1px solid #e5ebf2
+}
+
+.oc-markdown-html__editor-foot .btn-link {
+    padding-left: 0;
+    padding-right: 0;
+    text-decoration: none
+}
+
+.oc-markdown-html__cheatsheet {
+    flex-basis: 100%
+}
+
+.oc-markdown-html__cheatsheet summary {
+    cursor: pointer;
+    color: var(--bs-link-color, #1957a6);
+    font-size: .875rem
+}
+
+.oc-markdown-html__cheatsheet table {
+    margin-top: .5rem;
+    font-size: .875rem
 }
 
 .oc-markdown-html__help {
@@ -209,24 +329,6 @@
     padding: 0 1.2rem 1rem;
     color: var(--bs-secondary-color, #6b7890);
     font-size: .9rem
-}
-
-.oc-markdown-html__opinion {
-    margin: 0;
-    padding: 1rem 1.1rem;
-    border: 0;
-    border-top: 1px solid #e5ebf2
-}
-
-.oc-markdown-html__opinion legend {
-    float: left;
-    width: 100%;
-    margin-bottom: .6rem;
-    font-weight: 700
-}
-
-.oc-markdown-html__opinion-options {
-    clear: both
 }
 
 .oc-markdown-html__status {
@@ -277,9 +379,13 @@
         display: block
     }
 
-    .oc-markdown-html__actions {
-        justify-content: flex-start;
+    .oc-markdown-html__toolbar {
+        align-items: flex-start;
         margin-top: 1rem
+    }
+
+    .oc-markdown-html__actions {
+        justify-content: flex-start
     }
 
     .oc-markdown-html__workbench {
