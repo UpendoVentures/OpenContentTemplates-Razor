@@ -152,7 +152,10 @@
             surface.setAttribute("aria-multiline", "true");
             if (sourceLabel && sourceLabel.id) surface.setAttribute("aria-labelledby", sourceLabel.id); else surface.setAttribute("aria-label", "Markdown source");
         }
-        if (IS_MAC) each(root, "[data-oc-md-kbd]", function (kbd) { kbd.textContent = "⌘" + kbd.getAttribute("data-oc-md-kbd"); });
+        if (IS_MAC) {
+            each(root, "[data-oc-md-kbd]", function (kbd) { kbd.textContent = "⌘" + kbd.getAttribute("data-oc-md-kbd"); });
+            each(root, "[title*='Ctrl+']", function (el) { el.title = el.title.replace(/Ctrl\+/g, "⌘"); });
+        }
         // Usage events carry only the action name and a setting value; never any content.
         function track(action, detail) {
             var payload = { event: "oc_markdown_html", action: action };
@@ -177,6 +180,7 @@
             if (!undo) return;
             window.clearTimeout(undo.timer);
             undo.label.textContent = undo.original;
+            undo.button.title = undo.title;
             undo.button.classList.remove("is-undo");
             undo = null;
         }
@@ -184,8 +188,9 @@
             cancelUndo();
             var target = label(button);
             if (!target || !previous.trim()) { say(message); return; }
-            undo = { button: button, label: target, original: target.textContent, previous: previous, timer: window.setTimeout(cancelUndo, UNDO_MS) };
+            undo = { button: button, label: target, original: target.textContent, title: button.title, previous: previous, timer: window.setTimeout(cancelUndo, UNDO_MS) };
             target.textContent = "Undo";
+            button.title = "Restore the text you had before";
             button.classList.add("is-undo");
             say(message + " Select Undo within 8 seconds to restore your previous text.");
         }

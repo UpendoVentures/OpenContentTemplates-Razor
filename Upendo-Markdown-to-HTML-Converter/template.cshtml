@@ -45,24 +45,24 @@
         <div><p class="oc-markdown-html__eyebrow">Upendo utility</p><h2>Markdown to HTML</h2><p class="oc-markdown-html__intro">Write or paste Markdown and copy clean, ready-to-use HTML. Everything runs in your browser.</p></div>
         <div class="oc-markdown-html__toolbar">
             <div class="oc-markdown-html__actions" role="group" aria-label="Converter actions">
-                <button type="button" class="btn btn-outline-secondary" data-oc-md-clear><span aria-hidden="true">×</span> <span data-oc-md-label>Clear</span></button>
+                <button type="button" class="btn btn-outline-secondary" title="Remove everything from the editor. You can undo right after." data-oc-md-clear><span aria-hidden="true">×</span> <span data-oc-md-label>Clear</span></button>
                 <div class="btn-group" role="group" aria-label="Copy">
-                    <button type="button" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter" data-oc-md-copy><span aria-hidden="true">⧉</span> <span data-oc-md-label>Copy HTML</span> <kbd class="oc-markdown-html__kbd" data-oc-md-kbd="Enter" aria-hidden="true">Ctrl+Enter</kbd></button>
-                    <button type="button" class="btn btn-outline-primary" data-oc-md-copy-rich><span aria-hidden="true">¶</span> <span data-oc-md-label>Copy as rich text</span></button>
+                    <button type="button" class="btn btn-primary" aria-keyshortcuts="Control+Enter Meta+Enter" title="Copy the generated HTML to your clipboard (Ctrl+Enter)" data-oc-md-copy><span aria-hidden="true">⧉</span> <span data-oc-md-label>Copy HTML</span> <kbd class="oc-markdown-html__kbd" data-oc-md-kbd="Enter" aria-hidden="true">Ctrl+Enter</kbd></button>
+                    <button type="button" class="btn btn-outline-primary" title="Copy formatted text to paste into email, Word, or a website editor" data-oc-md-copy-rich><span aria-hidden="true">¶</span> <span data-oc-md-label>Copy as rich text</span></button>
                 </div>
                 <div class="btn-group" role="group" aria-label="Download">
-                    <button type="button" class="btn btn-outline-secondary" aria-keyshortcuts="Control+S Meta+S" data-oc-md-download><span aria-hidden="true">↓</span> .html <kbd class="oc-markdown-html__kbd" data-oc-md-kbd="S" aria-hidden="true">Ctrl+S</kbd></button>
-                    <button type="button" class="btn btn-outline-secondary" data-oc-md-download-md><span aria-hidden="true">↓</span> .md</button>
+                    <button type="button" class="btn btn-outline-secondary" aria-keyshortcuts="Control+S Meta+S" title="Download a complete .html file (Ctrl+S)" data-oc-md-download><span aria-hidden="true">↓</span> .html <kbd class="oc-markdown-html__kbd" data-oc-md-kbd="S" aria-hidden="true">Ctrl+S</kbd></button>
+                    <button type="button" class="btn btn-outline-secondary" title="Download your Markdown as a .md file" data-oc-md-download-md><span aria-hidden="true">↓</span> .md</button>
                 </div>
             </div>
-            <button type="button" class="btn btn-link btn-sm oc-markdown-html__style-chip" aria-controls="@(sectionId)-advanced" data-oc-md-style-chip>Output: <strong data-oc-md-style-name>Plain HTML</strong> <span aria-hidden="true">▾</span></button>
+            <button type="button" class="btn btn-link btn-sm oc-markdown-html__style-chip" aria-controls="@(sectionId)-advanced" title="Choose how the generated HTML is styled" data-oc-md-style-chip>Output: <strong data-oc-md-style-name>Plain HTML</strong> <span aria-hidden="true">▾</span></button>
         </div>
     </div>
     <div class="oc-markdown-html__modes-row d-flex justify-content-center mb-3">
         <div class="oc-markdown-html__modes btn-group" role="group" aria-label="Workbench view">
-            <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" data-oc-md-mode="editor"><span aria-hidden="true">✎</span> Editor</button>
-            <button type="button" class="btn btn-sm btn-outline-primary is-active active" aria-pressed="true" data-oc-md-mode="split"><span aria-hidden="true">◫</span> Split</button>
-            <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" data-oc-md-mode="preview"><span aria-hidden="true">◉</span> Preview</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" title="Focus on writing: show only the Markdown editor" data-oc-md-mode="editor"><span aria-hidden="true">✎</span> Editor</button>
+            <button type="button" class="btn btn-sm btn-outline-primary is-active active" aria-pressed="true" title="Write and see the result side by side" data-oc-md-mode="split"><span aria-hidden="true">◫</span> Split</button>
+            <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" title="Focus on the result: show only the generated output" data-oc-md-mode="preview"><span aria-hidden="true">◉</span> Preview</button>
         </div>
     </div>
     <div class="oc-markdown-html__workbench" data-oc-md-workbench>
@@ -95,8 +95,8 @@ const greeting = "Hello, Markdown";
 - [ ] Copy the HTML</textarea>
             <div class="oc-markdown-html__editor-foot">
                 <input type="file" class="visually-hidden" id="@(sectionId)-file" accept=".md,.markdown,.txt,text/markdown,text/plain" tabindex="-1" data-oc-md-file>
-                <button type="button" class="btn btn-link btn-sm" data-oc-md-open><span aria-hidden="true">📂</span> <span data-oc-md-label>Open .md file</span></button>
-                <button type="button" class="btn btn-link btn-sm" data-oc-md-example><span aria-hidden="true">✦</span> <span data-oc-md-label>Load example</span></button>
+                <button type="button" class="btn btn-link btn-sm" title="Open a .md or .txt file from your device. You can also drag one onto the editor." data-oc-md-open><span aria-hidden="true">📂</span> <span data-oc-md-label>Open .md file</span></button>
+                <button type="button" class="btn btn-link btn-sm" title="Replace the editor content with a sample document. You can undo right after." data-oc-md-example><span aria-hidden="true">✦</span> <span data-oc-md-label>Load example</span></button>
                 <details class="oc-markdown-html__cheatsheet">
                     <summary><span aria-hidden="true">?</span> Markdown cheat sheet</summary>
                     <table class="table table-sm mb-0">
@@ -122,8 +122,8 @@ const greeting = "Hello, Markdown";
             <div class="oc-markdown-html__panel-head oc-markdown-html__column-head"><strong><span aria-hidden="true">◫</span> Generated output</strong><span>HTML and preview</span></div>
             <div class="oc-markdown-html__panel-head">
                 <div class="oc-markdown-html__tabs btn-group me-3" role="tablist" aria-label="Generated result">
-                    <button type="button" id="@(sectionId)-html-tab" class="btn btn-sm btn-outline-primary" role="tab" aria-selected="false" aria-controls="@(sectionId)-html-panel" tabindex="-1" data-oc-md-tab="html"><span class="oc-markdown-html__icon-code" aria-hidden="true"></span> HTML</button>
-                    <button type="button" id="@(sectionId)-preview-tab" class="btn btn-sm btn-outline-primary is-active active" role="tab" aria-selected="true" aria-controls="@(sectionId)-preview-panel" data-oc-md-tab="preview"><span aria-hidden="true">◉</span> Preview</button>
+                    <button type="button" id="@(sectionId)-html-tab" class="btn btn-sm btn-outline-primary" role="tab" aria-selected="false" aria-controls="@(sectionId)-html-panel" tabindex="-1" title="View the generated HTML source code" data-oc-md-tab="html"><span class="oc-markdown-html__icon-code" aria-hidden="true"></span> HTML</button>
+                    <button type="button" id="@(sectionId)-preview-tab" class="btn btn-sm btn-outline-primary is-active active" role="tab" aria-selected="true" aria-controls="@(sectionId)-preview-panel" title="See how the HTML will look on a page" data-oc-md-tab="preview"><span aria-hidden="true">◉</span> Preview</button>
                 </div>
                 <div class="oc-markdown-html__tab-heading" data-oc-md-tab-heading="html" hidden><strong id="@(sectionId)-html-label"><span class="oc-markdown-html__icon-code" aria-hidden="true"></span> HTML output</strong><span>Sanitized output</span></div>
                 <div class="oc-markdown-html__tab-heading" data-oc-md-tab-heading="preview"><strong><span aria-hidden="true">◉</span> Preview</strong><span>Rendered safely in your browser</span></div>
@@ -144,9 +144,9 @@ const greeting = "Hello, Markdown";
             <fieldset class="mb-4">
                 <legend class="form-label fs-6 fw-semibold"><span aria-hidden="true">✦</span> Output style</legend>
                 <div class="btn-group flex-wrap" role="group" aria-label="Output style">
-                    <button type="button" class="btn btn-sm btn-outline-primary is-active active" aria-pressed="true" aria-describedby="@(sectionId)-opinion-standard" data-oc-md-opinion="standard" data-oc-md-opinion-name="Plain HTML">Plain HTML</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" aria-describedby="@(sectionId)-opinion-opinionated" data-oc-md-opinion="opinionated" data-oc-md-opinion-name="Bootstrap-styled">Bootstrap-styled</button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" aria-describedby="@(sectionId)-opinion-highly-opinionated" data-oc-md-opinion="highly-opinionated" data-oc-md-opinion-name="Bootstrap + accessibility">Bootstrap + accessibility</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary is-active active" aria-pressed="true" aria-describedby="@(sectionId)-opinion-standard" title="Clean HTML with no classes and no images" data-oc-md-opinion="standard" data-oc-md-opinion-name="Plain HTML">Plain HTML</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" aria-describedby="@(sectionId)-opinion-opinionated" title="Adds Bootstrap classes, heading ids, and images" data-oc-md-opinion="opinionated" data-oc-md-opinion-name="Bootstrap-styled">Bootstrap-styled</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false" aria-describedby="@(sectionId)-opinion-highly-opinionated" title="Bootstrap classes plus extra accessibility attributes" data-oc-md-opinion="highly-opinionated" data-oc-md-opinion-name="Bootstrap + accessibility">Bootstrap + accessibility</button>
                 </div>
                 <ul class="list-unstyled small text-body-secondary mt-3 mb-2">
                     <li id="@(sectionId)-opinion-standard" class="mb-1"><strong>Plain HTML:</strong> clean, unstyled tags with no classes and no images.</li>

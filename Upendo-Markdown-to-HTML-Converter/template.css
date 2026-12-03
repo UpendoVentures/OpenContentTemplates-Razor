@@ -1,4 +1,11 @@
 .oc-markdown-html {
+    /* Theme hooks: the accent follows the site's Bootstrap primary color. */
+    --oc-md-accent: var(--bs-primary, #1957a6);
+    --oc-md-accent-rgb: var(--bs-primary-rgb, 25, 87, 166);
+    --oc-md-border: #dde5ef;
+    --oc-md-surface: #f7f9fc;
+    --oc-md-radius: .9rem;
+    --oc-md-shadow: 0 1px 2px rgba(23, 32, 51, .04), 0 .75rem 2rem rgba(23, 32, 51, .07);
     color: var(--bs-body-color, #172033)
 }
 
@@ -12,7 +19,7 @@
 
 .oc-markdown-html__eyebrow {
     margin: 0;
-    color: #3566a8;
+    color: var(--oc-md-accent);
     font-size: .78rem;
     font-weight: 800;
     letter-spacing: .12em;
@@ -48,7 +55,6 @@
 }
 
 .oc-markdown-html__style-chip {
-    padding: 0;
     text-decoration: none
 }
 
@@ -366,6 +372,253 @@
 .oc-markdown-html[data-oc-md-mode="preview"] .oc-markdown-html__result-panel,
 .oc-markdown-html[data-oc-md-mode="editor"] .oc-markdown-html__result-panel {
     grid-column: auto
+}
+
+/* ==========================================================================
+   Polish layer: visual refinements only. Selectors are deliberately more
+   specific than Bootstrap's so they hold when the theme loads Bootstrap last.
+   ========================================================================== */
+
+.oc-markdown-html .btn {
+    --bs-btn-border-radius: .6rem;
+    --bs-btn-font-weight: 500
+}
+
+.oc-markdown-html .btn:focus-visible,
+.oc-markdown-html summary:focus-visible,
+.oc-markdown-html__output:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .25rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+/* Selected state for every button group, keyed to the same ARIA state screen readers announce. */
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="false"],
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="false"] {
+    border-color: rgba(var(--oc-md-accent-rgb), .35);
+    background-color: var(--bs-body-bg, #fff);
+    color: var(--oc-md-accent)
+}
+
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="false"]:hover,
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="false"]:hover {
+    background-color: rgba(var(--oc-md-accent-rgb), .08)
+}
+
+.oc-markdown-html .btn-group > .btn.btn[aria-pressed="true"],
+.oc-markdown-html .btn-group > .btn.btn[aria-selected="true"] {
+    z-index: 1;
+    border-color: var(--oc-md-accent);
+    background-color: var(--oc-md-accent);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 .25rem .75rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+/* A non-color cue on the selected output style. */
+.oc-markdown-html__advanced .btn-group > .btn[aria-pressed="true"]::before {
+    content: "✓ "
+}
+
+/* Featured view switcher: a pill-shaped segmented control with a caption. */
+.oc-markdown-html__modes-row {
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    margin: .25rem 0 1.25rem
+}
+
+.oc-markdown-html__modes-row::before {
+    content: "Choose your view";
+    color: var(--bs-secondary-color, #6b7890);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group {
+    gap: .25rem;
+    padding: .3rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    box-shadow: inset 0 0 0 1px rgba(var(--oc-md-accent-rgb), .18)
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn {
+    margin: 0;
+    padding: .55rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    font-size: .95rem
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn[aria-pressed="false"] {
+    background: transparent
+}
+
+.oc-markdown-html .oc-markdown-html__modes.btn-group > .btn.btn[aria-pressed="false"]:hover {
+    background: var(--bs-body-bg, #fff);
+    box-shadow: 0 .15rem .5rem rgba(23, 32, 51, .1)
+}
+
+.oc-markdown-html__modes .btn > span[aria-hidden] {
+    margin-right: .3rem;
+    font-size: 1.1em
+}
+
+/* Header actions */
+.oc-markdown-html__actions .btn:hover {
+    box-shadow: 0 .35rem .9rem rgba(23, 32, 51, .12)
+}
+
+.oc-markdown-html__actions .btn-primary {
+    box-shadow: 0 .35rem 1rem rgba(var(--oc-md-accent-rgb), .3)
+}
+
+.oc-markdown-html .oc-markdown-html__style-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    color: var(--oc-md-accent)
+}
+
+.oc-markdown-html .oc-markdown-html__style-chip:hover {
+    background: rgba(var(--oc-md-accent-rgb), .16)
+}
+
+/* Panels */
+.oc-markdown-html .oc-markdown-html__panel {
+    border-color: var(--oc-md-border);
+    border-radius: var(--oc-md-radius);
+    box-shadow: var(--oc-md-shadow);
+    transition: border-color .15s ease, box-shadow .15s ease
+}
+
+.oc-markdown-html .oc-markdown-html__panel:focus-within {
+    border-color: rgba(var(--oc-md-accent-rgb), .45);
+    box-shadow: var(--oc-md-shadow), 0 0 0 .2rem rgba(var(--oc-md-accent-rgb), .12)
+}
+
+.oc-markdown-html__column-head {
+    background: linear-gradient(180deg, var(--bs-body-bg, #fff), var(--oc-md-surface))
+}
+
+.oc-markdown-html__column-head strong {
+    font-weight: 700
+}
+
+.oc-markdown-html .oc-markdown-html__panel-head [data-oc-md-count] {
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: rgba(var(--oc-md-accent-rgb), .08);
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html__editor-panel .TinyMDE:focus {
+    outline: 0
+}
+
+/* TinyMDE toolbar */
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandBar {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton {
+    border-radius: .4rem;
+    background: transparent
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton:hover {
+    background: rgba(var(--oc-md-accent-rgb), .12);
+    fill: var(--oc-md-accent)
+}
+
+.oc-markdown-html .oc-markdown-html__commandbar .TMCommandButton_Active {
+    background: rgba(var(--oc-md-accent-rgb), .18);
+    fill: var(--oc-md-accent)
+}
+
+/* Editor footer and cheat sheet */
+.oc-markdown-html__editor-foot {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html .oc-markdown-html__editor-foot .btn-link {
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html .oc-markdown-html__editor-foot .btn-link:hover,
+.oc-markdown-html__cheatsheet summary:hover {
+    text-decoration: underline
+}
+
+.oc-markdown-html__cheatsheet summary {
+    color: var(--oc-md-accent);
+    font-weight: 600
+}
+
+.oc-markdown-html__cheatsheet table {
+    overflow: hidden;
+    border-radius: .5rem;
+    background: var(--bs-body-bg, #fff)
+}
+
+.oc-markdown-html__editor-panel.is-dragover {
+    outline-color: var(--oc-md-accent);
+    background: rgba(var(--oc-md-accent-rgb), .04)
+}
+
+/* Output */
+.oc-markdown-html__output {
+    background: var(--oc-md-surface)
+}
+
+/* Status message */
+.oc-markdown-html__status {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1rem;
+    padding: .5rem .9rem;
+    border-radius: .6rem;
+    background: rgba(20, 108, 67, .08);
+    font-size: .9rem
+}
+
+.oc-markdown-html__status::before {
+    content: "";
+    flex: 0 0 auto;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: currentColor
+}
+
+.oc-markdown-html__status.is-error {
+    background: rgba(176, 42, 55, .08)
+}
+
+/* Advanced options */
+.oc-markdown-html .oc-markdown-html__advanced {
+    overflow: hidden;
+    border-color: var(--oc-md-border);
+    border-radius: var(--oc-md-radius);
+    box-shadow: var(--oc-md-shadow)
+}
+
+.oc-markdown-html__advanced > summary {
+    background: var(--oc-md-surface)
+}
+
+.oc-markdown-html__advanced > summary:hover {
+    background: rgba(var(--oc-md-accent-rgb), .06)
 }
 
 @media(prefers-reduced-motion:reduce) {
