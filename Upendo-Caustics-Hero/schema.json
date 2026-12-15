@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "DescriptionText": {
+      "type": "string",
+      "title": "Description Text"
+    },
+    "PrimaryCtaText": {
+      "type": "string",
+      "title": "Main Button Text"
+    },
+    "PrimaryCtaUrl": {
+      "type": "string",
+      "title": "Main Button Link"
+    },
+    "SecondaryCtaText": {
+      "type": "string",
+      "title": "Second Button Text"
+    },
+    "SecondaryCtaUrl": {
+      "type": "string",
+      "title": "Second Button Link"
+    }
+  },
+  "required": [
+    "Heading"
+  ]
+}

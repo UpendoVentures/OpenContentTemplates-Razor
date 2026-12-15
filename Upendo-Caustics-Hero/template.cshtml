@@ -1,0 +1,126 @@
+@using System
+@using System.Globalization
+@using DotNetNuke.Web.Client.ClientResourceManagement
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    // Only allow known spacing classes; fall back to the default otherwise.
+    public string GetSpacingClass(object setting, string prefix, string fallback)
+    {
+        try
+        {
+            var value = Convert.ToString(setting);
+            if (String.IsNullOrWhiteSpace(value))
+            {
+                return fallback;
+            }
+
+            value = value.Trim();
+            var allowed = new[] { "0", "1", "2", "3", "4", "5", "auto" };
+            foreach (var size in allowed)
+            {
+                if (value == prefix + "-" + size)
+                {
+                    return value;
+                }
+            }
+
+            return fallback;
+        }
+        catch
+        {
+            return fallback;
+        }
+    }
+
+    // Only allow known color schemes; fall back to light otherwise.
+    public string GetColorScheme(object setting)
+    {
+        var value = Convert.ToString(setting);
+        if (value == "dark" || value == "auto")
+        {
+            return value;
+        }
+        return "light";
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+    RegisterScript("caustics-hero.js");
+
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-caustics-hero-" + moduleId;
+    var moduleAnchor = TemplateHelper.GetDynamicString(Model, "ModuleAnchor");
+
+    var heading = TemplateHelper.GetDynamicString(Model, "Heading").Trim();
+    var descriptionText = TemplateHelper.GetDynamicString(Model, "DescriptionText");
+    var primaryCtaText = TemplateHelper.GetDynamicString(Model, "PrimaryCtaText");
+    var primaryCtaUrl = TemplateHelper.GetDynamicString(Model, "PrimaryCtaUrl");
+    var secondaryCtaText = TemplateHelper.GetDynamicString(Model, "SecondaryCtaText");
+    var secondaryCtaUrl = TemplateHelper.GetDynamicString(Model, "SecondaryCtaUrl");
+
+    var hasPrimaryCta = !String.IsNullOrWhiteSpace(primaryCtaText) && !String.IsNullOrWhiteSpace(primaryCtaUrl);
+    var hasSecondaryCta = !String.IsNullOrWhiteSpace(secondaryCtaText) && !String.IsNullOrWhiteSpace(secondaryCtaUrl);
+    var words = heading.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+    var settings = Model.Settings;
+    var spacingClasses = String.Join(" ", new[]
+    {
+        GetSpacingClass((object)(settings != null ? settings.MarginTop : null), "mt", "mt-5"),
+        GetSpacingClass((object)(settings != null ? settings.MarginBottom : null), "mb", "mb-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingTop : null), "pt", "pt-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingBottom : null), "pb", "pb-5")
+    });
+    var colorScheme = GetColorScheme((object)(settings != null ? settings.ColorScheme : null));
+    var interactive = true;
+    if (settings != null && settings.Interactive != null)
+    {
+        interactive = Convert.ToString(settings.Interactive).ToLowerInvariant() != "false";
+    }
+}
+
+@if (!String.IsNullOrEmpty(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+@if (words.Length > 0)
+{
+    <section id="@sectionId" class="oc-caustics-hero oc-caustics-hero--@colorScheme @spacingClasses" aria-labelledby="@(sectionId)-heading" data-oc-ch-root data-oc-ch-interactive="@(interactive ? "true" : "false")">
+        <div class="oc-caustics-hero__water" aria-hidden="true">
+            <canvas class="oc-caustics-hero__canvas" data-oc-ch-canvas></canvas>
+        </div>
+        <div class="oc-caustics-hero__content container-xxl px-3 px-md-4">
+            <h2 id="@(sectionId)-heading" class="oc-caustics-hero__heading">
+                @for (var i = 0; i < words.Length; i++)
+                {
+                    <span data-oc-ch-shadow="text">@words[i]</span>@(i < words.Length - 1 ? " " : "")
+                }
+            </h2>
+
+            @if (!String.IsNullOrWhiteSpace(descriptionText))
+            {
+                <div class="oc-caustics-hero__description">
+                    @Html.Raw(TemplateHelper.RenderRichTextHtml(descriptionText))
+                </div>
+            }
+
+            @if (hasPrimaryCta || hasSecondaryCta)
+            {
+                <div class="oc-caustics-hero__actions">
+                    @if (hasPrimaryCta)
+                    {
+                        <a href="@primaryCtaUrl" class="btn btn-primary rounded-pill oc-caustics-hero__btn" data-oc-ch-shadow="box">@primaryCtaText</a>
+                    }
+                    @if (hasSecondaryCta)
+                    {
+                        <a href="@secondaryCtaUrl" class="btn btn-link rounded-pill oc-caustics-hero__btn oc-caustics-hero__btn--ghost">@secondaryCtaText</a>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}

@@ -1,0 +1,43 @@
+{
+  "helper": "Change the big heading, the short text under it, and up to two buttons. The moving water background is drawn for you.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Optional. Used to create #anchor-links on the page (numbers, letters, hyphens only).",
+      "placeholder": "swim-before-work"
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Required. The big headline in the middle of the water. Short works best, like 3 to 6 words. Each word casts a soft shadow on the pool floor.",
+      "placeholder": "Swim before work."
+    },
+    "DescriptionText": {
+      "type": "textarea",
+      "helper": "Optional. One or two short sentences shown under the headline.",
+      "placeholder": "Book a lane at any of 40 city pools. Lanes open at 6am, and the first swim is on us."
+    },
+    "PrimaryCtaText": {
+      "type": "text",
+      "helper": "Optional. The words on the main button. The button shows only when this and its link are both filled in.",
+      "placeholder": "Book a lane"
+    },
+    "PrimaryCtaUrl": {
+      "type": "url",
+      "helper": "Optional. The page the main button opens."
+    },
+    "SecondaryCtaText": {
+      "type": "text",
+      "helper": "Optional. The words on the second, quieter button. It shows only when this and its link are both filled in.",
+      "placeholder": "Find a pool"
+    },
+    "SecondaryCtaUrl": {
+      "type": "url",
+      "helper": "Optional. The page the second button opens."
+    }
+  }
+}

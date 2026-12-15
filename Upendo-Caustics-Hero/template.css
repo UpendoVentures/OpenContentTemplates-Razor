@@ -1,0 +1,115 @@
+/*
+ * Upendo Caustics Hero
+ * Ported from kokonutui "Caustics Background" by @dorianbaffier (MIT).
+ * https://github.com/kokonut-labs/kokonutui
+ */
+
+.oc-caustics-hero {
+    /* Shader colors: the pool floor and its light. Read by caustics-hero.js. */
+    --oc-ch-water: #cde5e4;
+    --oc-ch-light: #ffffff;
+    --oc-ch-text: #18181b;
+    --oc-ch-muted: #52525b;
+
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    overflow: hidden;
+    touch-action: pan-y;
+    background-color: var(--oc-ch-water);
+    color: var(--oc-ch-text);
+}
+
+.oc-caustics-hero--dark {
+    --oc-ch-water: #06201f;
+    --oc-ch-light: #3ea89d;
+    --oc-ch-text: #fafafa;
+    --oc-ch-muted: #d4d4d8;
+}
+
+@media (prefers-color-scheme: dark) {
+    .oc-caustics-hero--auto {
+        --oc-ch-water: #06201f;
+        --oc-ch-light: #3ea89d;
+        --oc-ch-text: #fafafa;
+        --oc-ch-muted: #d4d4d8;
+    }
+}
+
+.oc-caustics-hero__water {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.oc-caustics-hero__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 700ms ease-out;
+}
+
+.oc-caustics-hero__canvas.is-ready {
+    opacity: 1;
+}
+
+.oc-caustics-hero__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 560px;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    text-align: center;
+}
+
+.oc-caustics-hero__heading {
+    max-width: 48rem;
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+
+.oc-caustics-hero__description {
+    max-width: 28rem;
+    color: var(--oc-ch-muted);
+    line-height: 1.65;
+    text-wrap: balance;
+}
+
+.oc-caustics-hero__description > :last-child {
+    margin-bottom: 0;
+}
+
+.oc-caustics-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.oc-caustics-hero__btn--ghost {
+    color: var(--oc-ch-text);
+    text-decoration: none;
+}
+
+.oc-caustics-hero__btn--ghost:hover,
+.oc-caustics-hero__btn--ghost:focus-visible {
+    color: var(--oc-ch-text);
+    background-color: rgba(127, 127, 127, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-caustics-hero * {
+        transition: none;
+    }
+}
