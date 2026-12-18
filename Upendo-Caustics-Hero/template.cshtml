@@ -44,6 +44,38 @@
         }
         return "light";
     }
+
+    // Only allow Bootstrap's shadow utilities; fall back to the small shadow otherwise.
+    public string GetShadowClass(object setting)
+    {
+        var value = Convert.ToString(setting);
+        var allowed = new[] { "shadow-none", "shadow-sm", "shadow", "shadow-lg" };
+        foreach (var item in allowed)
+        {
+            if (value == item)
+            {
+                return value;
+            }
+        }
+        return "shadow-sm";
+    }
+
+    // Builds a CSS background-image value; quotes, backslashes, and line breaks are escaped.
+    public string GetCssImageUrl(string imageUrl)
+    {
+        if (String.IsNullOrWhiteSpace(imageUrl))
+        {
+            return String.Empty;
+        }
+
+        var safe = imageUrl.Trim()
+            .Replace("\\", "%5C")
+            .Replace("'", "%27")
+            .Replace("\"", "%22")
+            .Replace("\r", String.Empty)
+            .Replace("\n", String.Empty);
+        return "background-image:url('" + safe + "');";
+    }
 }
 
 @{
@@ -57,6 +89,8 @@
 
     var heading = TemplateHelper.GetDynamicString(Model, "Heading").Trim();
     var descriptionText = TemplateHelper.GetDynamicString(Model, "DescriptionText");
+    var backgroundImageStyle = GetCssImageUrl(TemplateHelper.GetDynamicString(Model, "BackgroundImage"));
+    var hasBackgroundImage = !String.IsNullOrEmpty(backgroundImageStyle);
     var primaryCtaText = TemplateHelper.GetDynamicString(Model, "PrimaryCtaText");
     var primaryCtaUrl = TemplateHelper.GetDynamicString(Model, "PrimaryCtaUrl");
     var secondaryCtaText = TemplateHelper.GetDynamicString(Model, "SecondaryCtaText");
@@ -74,6 +108,7 @@
         GetSpacingClass((object)(settings != null ? settings.PaddingTop : null), "pt", "pt-5"),
         GetSpacingClass((object)(settings != null ? settings.PaddingBottom : null), "pb", "pb-5")
     });
+    var shadowClass = GetShadowClass((object)(settings != null ? settings.HeroShadow : null));
     var colorScheme = GetColorScheme((object)(settings != null ? settings.ColorScheme : null));
     var interactive = true;
     if (settings != null && settings.Interactive != null)
@@ -89,8 +124,12 @@
 
 @if (words.Length > 0)
 {
-    <section id="@sectionId" class="oc-caustics-hero oc-caustics-hero--@colorScheme @spacingClasses" aria-labelledby="@(sectionId)-heading" data-oc-ch-root data-oc-ch-interactive="@(interactive ? "true" : "false")">
+    <section id="@sectionId" class="oc-caustics-hero oc-caustics-hero--@colorScheme@(hasBackgroundImage ? " oc-caustics-hero--has-image" : "") @shadowClass @spacingClasses" aria-labelledby="@(sectionId)-heading" data-oc-ch-root data-oc-ch-interactive="@(interactive ? "true" : "false")">
         <div class="oc-caustics-hero__water" aria-hidden="true">
+            @if (hasBackgroundImage)
+            {
+                <div class="oc-caustics-hero__image" style="@backgroundImageStyle"></div>
+            }
             <canvas class="oc-caustics-hero__canvas" data-oc-ch-canvas></canvas>
         </div>
         <div class="oc-caustics-hero__content container-xxl px-3 px-md-4">
@@ -117,7 +156,7 @@
                     }
                     @if (hasSecondaryCta)
                     {
-                        <a href="@secondaryCtaUrl" class="btn btn-link rounded-pill oc-caustics-hero__btn oc-caustics-hero__btn--ghost">@secondaryCtaText</a>
+                        <a href="@secondaryCtaUrl" class="btn rounded-pill oc-caustics-hero__btn oc-caustics-hero__btn--ghost">@secondaryCtaText</a>
                     }
                 </div>
             }

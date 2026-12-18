@@ -71,6 +71,17 @@
       "title": "Interactive Water",
       "type": "boolean",
       "default": true
+    },
+    "HeroShadow": {
+      "title": "Hero Shadow",
+      "type": "string",
+      "enum": [
+        "shadow-none",
+        "shadow-sm",
+        "shadow",
+        "shadow-lg"
+      ],
+      "default": "shadow-sm"
     }
   }
 }

@@ -1,7 +1,8 @@
 /*
  * Upendo Caustics Hero
  * WebGL2 pool-floor caustics behind a hero headline. Decorative only; nothing is stored or sent.
- * Ported from kokonutui "Caustics Background" v1.0.0 by @dorianbaffier (MIT).
+ * Ported from kokonutui "Caustics Background" v1.0.0 by @dorianbaffier.
+ * Copyright (c) 2025 kokonutUI. MIT License; full notice in THIRD-PARTY-NOTICES.md.
  * https://github.com/kokonut-labs/kokonutui
  * Without WebGL2 (or with JavaScript off) the section keeps its flat water color.
  */
@@ -43,6 +44,7 @@
         "uniform sampler2D uMask;",
         "uniform vec3 uWater;",
         "uniform vec3 uLight;",
+        "uniform float uFloorAlpha;",
         "uniform vec2 uShadow;",
         "const float TAU = 6.28318530718;",
         "vec2 hash(vec2 p) {",
@@ -98,8 +100,12 @@
         "  vec2 s = (px - uShadow - bend * 1.4 - sway) / uRes;",
         "  float shade = texture(uMask, s).r;",
         "  vec3 floorColor = uWater * (1.0 - shade * 0.08);",
-        "  vec3 col = mix(floorColor, uLight, c * (1.0 - shade * 0.9));",
-        "  o = vec4(col, 1.0);",
+        "  float lit = c * (1.0 - shade * 0.9);",
+        "  vec3 col = mix(floorColor, uLight, lit);",
+        // Below 1 the floor turns see-through, so a background image shows under the water.
+        // Light stays solid, and shadows darken the image a little.
+        "  float a = clamp(mix(uFloorAlpha + shade * (1.0 - uFloorAlpha) * 0.5, 1.0, lit), 0.0, 1.0);",
+        "  o = vec4(col * a, a);",
         "}"
     ].join("\n");
 
@@ -154,6 +160,7 @@
             mask: at("uMask"),
             water: at("uWater"),
             light: at("uLight"),
+            floorAlpha: at("uFloorAlpha"),
             shadow: at("uShadow")
         };
 
@@ -185,9 +192,10 @@
                 gl.bindTexture(gl.TEXTURE_2D, mask);
                 gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
             },
-            setColors: function (water, light) {
+            setColors: function (water, light, floorAlpha) {
                 gl.uniform3f(u.water, water[0], water[1], water[2]);
                 gl.uniform3f(u.light, light[0], light[1], light[2]);
+                gl.uniform1f(u.floorAlpha, floorAlpha);
             },
             setRipples: function (data) {
                 gl.uniform4fv(u.ripples, data);
@@ -254,7 +262,8 @@
         if (!canvas || !window.WebGL2RenderingContext) {
             return;
         }
-        var gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
+        // Alpha (premultiplied) lets an optional background image show under the water.
+        var gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
         var probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
         var water = gl ? createWater(gl) : null;
         if (!(probe && water)) {
@@ -291,12 +300,17 @@
             var style = window.getComputedStyle(root);
             var w = style.getPropertyValue("--oc-ch-water").trim() || style.backgroundColor;
             var l = style.getPropertyValue("--oc-ch-light").trim() || "#ffffff";
-            var key = w + "|" + l;
+            var alpha = parseFloat(style.getPropertyValue("--oc-ch-floor-alpha"));
+            if (isNaN(alpha)) {
+                alpha = 1;
+            }
+            alpha = Math.min(1, Math.max(0, alpha));
+            var key = w + "|" + l + "|" + alpha;
             if (key === colorKey) {
                 return false;
             }
             colorKey = key;
-            water.setColors(toRgb(w, probe), toRgb(l, probe));
+            water.setColors(toRgb(w, probe), toRgb(l, probe), alpha);
             return true;
         }
 

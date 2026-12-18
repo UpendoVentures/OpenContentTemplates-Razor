@@ -21,6 +21,14 @@
       "helper": "Optional. One or two short sentences shown under the headline.",
       "placeholder": "Book a lane at any of 40 city pools. Lanes open at 6am, and the first swim is on us."
     },
+    "BackgroundImage": {
+      "type": "image",
+      "uploadfolder": "Content/Heros/",
+      "typeahead": {
+        "Folder": "Content/Heros/"
+      },
+      "helper": "Optional. A photo shown under the moving water, like looking down into a real pool. Use a wide landscape image, at least 1920 x 1000 px. Edges may be cropped on smaller screens, so keep the important part near the center."
+    },
     "PrimaryCtaText": {
       "type": "text",
       "helper": "Optional. The words on the main button. The button shows only when this and its link are both filled in.",

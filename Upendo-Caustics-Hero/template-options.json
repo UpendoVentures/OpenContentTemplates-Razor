@@ -75,6 +75,18 @@
       "type": "checkbox",
       "rightLabel": "Let visitors make ripples",
       "helper": "When checked, moving or tapping over the water makes ripples. Visitors who turn off motion on their device always see still water."
+    },
+    "HeroShadow": {
+      "title": "Hero Shadow",
+      "type": "select",
+      "optionLabels": [
+        "None",
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Adds a shadow around the hero so it stands out from the rest of the page. Small is a light touch; Large is the most noticeable."
     }
   }
 }

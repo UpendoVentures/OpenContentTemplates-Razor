@@ -1,6 +1,7 @@
 /*
  * Upendo Caustics Hero
- * Ported from kokonutui "Caustics Background" by @dorianbaffier (MIT).
+ * Ported from kokonutui "Caustics Background" by @dorianbaffier.
+ * Copyright (c) 2025 kokonutUI. MIT License; full notice in THIRD-PARTY-NOTICES.md.
  * https://github.com/kokonut-labs/kokonutui
  */
 
@@ -10,6 +11,12 @@
     --oc-ch-light: #ffffff;
     --oc-ch-text: #18181b;
     --oc-ch-muted: #52525b;
+    /* Second button: a soft pill that contrasts with the water. */
+    --oc-ch-ghost-bg: rgba(255, 255, 255, 0.6);
+    --oc-ch-ghost-bg-hover: rgba(255, 255, 255, 0.85);
+    --oc-ch-ghost-border: rgba(24, 24, 27, 0.18);
+    /* Water floor opacity. Below 1 lets a background image show through. */
+    --oc-ch-floor-alpha: 1;
 
     position: relative;
     width: 100%;
@@ -25,6 +32,9 @@
     --oc-ch-light: #3ea89d;
     --oc-ch-text: #fafafa;
     --oc-ch-muted: #d4d4d8;
+    --oc-ch-ghost-bg: rgba(255, 255, 255, 0.08);
+    --oc-ch-ghost-bg-hover: rgba(255, 255, 255, 0.18);
+    --oc-ch-ghost-border: rgba(255, 255, 255, 0.3);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,7 +43,14 @@
         --oc-ch-light: #3ea89d;
         --oc-ch-text: #fafafa;
         --oc-ch-muted: #d4d4d8;
+    --oc-ch-ghost-bg: rgba(255, 255, 255, 0.08);
+    --oc-ch-ghost-bg-hover: rgba(255, 255, 255, 0.18);
+    --oc-ch-ghost-border: rgba(255, 255, 255, 0.3);
     }
+}
+
+.oc-caustics-hero--has-image {
+    --oc-ch-floor-alpha: 0.55;
 }
 
 .oc-caustics-hero__water {
@@ -42,7 +59,17 @@
     pointer-events: none;
 }
 
+/* Optional background image: a layer under the water. */
+.oc-caustics-hero__image {
+    position: absolute;
+    inset: 0;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
 .oc-caustics-hero__canvas {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
@@ -97,15 +124,26 @@
     gap: 0.5rem;
 }
 
-.oc-caustics-hero__btn--ghost {
+.oc-caustics-hero .oc-caustics-hero__btn--ghost {
     color: var(--oc-ch-text);
+    background-color: var(--oc-ch-ghost-bg);
+    border: 1px solid var(--oc-ch-ghost-border);
     text-decoration: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
-.oc-caustics-hero__btn--ghost:hover,
-.oc-caustics-hero__btn--ghost:focus-visible {
+.oc-caustics-hero .oc-caustics-hero__btn--ghost:hover,
+.oc-caustics-hero .oc-caustics-hero__btn--ghost:focus-visible,
+.oc-caustics-hero .oc-caustics-hero__btn--ghost:active {
     color: var(--oc-ch-text);
-    background-color: rgba(127, 127, 127, 0.15);
+    background-color: var(--oc-ch-ghost-bg-hover);
+    border-color: var(--oc-ch-ghost-border);
+}
+
+.oc-caustics-hero .oc-caustics-hero__btn--ghost:focus-visible {
+    outline: 2px solid var(--oc-ch-text);
+    outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

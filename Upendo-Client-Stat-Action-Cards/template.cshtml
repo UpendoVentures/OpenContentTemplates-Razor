@@ -117,6 +117,11 @@
             }
         </div>
         <div class="oc-dashboard-statuses">
+            <button type="button" class="oc-brand-identity" data-brand-identity data-script="/DesktopModules/Upendo.OpenContentHelper/Scripts/brand-pdf/UpendoBrandPdf.umd.min.js" data-endpoint="/DesktopModules/OpenContentHelper/API/BrandIdentity/GetPdfData" aria-label="Brand Identity: download your brand PDF" hidden>
+                <span class="oc-brand-identity-mark" aria-hidden="true"><span class="oc-brand-identity-swatch"></span><span class="oc-brand-identity-swatch"></span><span class="oc-brand-identity-swatch"></span></span>
+                <span class="oc-brand-identity-copy"><strong>Brand Identity</strong><span data-brand-identity-hint>Download PDF</span></span>
+                <span class="oc-brand-identity-arrow fas fa-arrow-down" aria-hidden="true"></span>
+            </button>
             <a class="oc-crm-status" data-newsletter-status href="mailto:solutions@upendoventures.com?subject=runsonUpendo%20Newsletter%20Selection%20Request" aria-label="Newsletter status: loading">
                 <span class="oc-crm-status-dot" aria-hidden="true"></span>
                 <strong data-newsletter-status-title>Newsletter</strong>
@@ -287,6 +292,8 @@
     var expanderLabel = section.querySelector('[data-dashboard-expander-label]');
     var status = section.querySelector('[data-crm-status]');
     var newsletterStatus = section.querySelector('[data-newsletter-status]');
+    var brandButton = section.querySelector('[data-brand-identity]');
+    var liveStatus = section.querySelector('[data-dashboard-status]');
     var moduleId = root.getAttribute('data-module-id');
     var tabId = root.getAttribute('data-tab-id');
     var endpoint = root.getAttribute('data-endpoint');
@@ -338,6 +345,46 @@
         status.querySelector('[data-crm-status-title]').textContent = connected ? 'CRM Connected' : 'CRM not Connected';
         status.setAttribute('aria-label', connected ? 'CRM status: connected' : 'CRM status: not connected');
     }
+    function loadBrandPdfScript(src) {
+        if (window.UpendoBrandPdf) return Promise.resolve(window.UpendoBrandPdf);
+        if (!window.__ocBrandPdfLoading) {
+            window.__ocBrandPdfLoading = new Promise(function (resolve, reject) {
+                var tag = document.createElement('script');
+                tag.src = src;
+                tag.async = true;
+                tag.onload = function () { if (window.UpendoBrandPdf) { resolve(window.UpendoBrandPdf); } else { reject(new Error('Brand PDF script did not load.')); } };
+                tag.onerror = function () { reject(new Error('Brand PDF script did not load.')); };
+                document.head.appendChild(tag);
+            });
+            window.__ocBrandPdfLoading.catch(function () { window.__ocBrandPdfLoading = null; });
+        }
+        return window.__ocBrandPdfLoading;
+    }
+    function setBrandBusy(busy, hint) {
+        brandButton.disabled = busy;
+        brandButton.classList.toggle('is-busy', busy);
+        brandButton.setAttribute('aria-busy', busy ? 'true' : 'false');
+        brandButton.querySelector('[data-brand-identity-hint]').textContent = hint;
+    }
+    function downloadBrandIdentity() {
+        if (brandButton.disabled) return;
+        setBrandBusy(true, 'Preparing PDF…');
+        if (liveStatus) liveStatus.textContent = 'Preparing your Brand Identity PDF.';
+        var data = fetch(brandButton.getAttribute('data-endpoint'), {credentials:'same-origin', headers:{'Accept':'application/json', 'moduleid':moduleId, 'tabid':tabId}})
+            .then(function (response) { if (!response.ok) throw new Error('Brand request failed.'); return response.json(); });
+        Promise.all([loadBrandPdfScript(brandButton.getAttribute('data-script')), data])
+            .then(function (results) { return results[0].download(results[1]); })
+            .then(function () {
+                setBrandBusy(false, 'Download PDF');
+                if (liveStatus) liveStatus.textContent = 'Your Brand Identity PDF has downloaded.';
+            })
+            .catch(function (error) {
+                setBrandBusy(false, 'Try again');
+                if (liveStatus) liveStatus.textContent = 'The Brand Identity PDF could not be created. Please try again.';
+                if (window.console && typeof window.console.error === 'function') window.console.error('[OpenContent] Brand Identity PDF failed.', error);
+            });
+    }
+    if (brandButton) brandButton.addEventListener('click', downloadBrandIdentity);
     expander.addEventListener('click', function () { expanded = !expanded; render(window.__ocDashboardCards || []); });
     fetch(endpoint, {credentials:'same-origin', headers:{'Accept':'application/json', 'moduleid':moduleId, 'tabid':tabId}})
         .then(function (response) { if (!response.ok) throw new Error('Dashboard request failed.'); return response.json(); })
@@ -345,6 +392,7 @@
             window.__ocDashboardCards = payload.Cards || payload.cards || [];
             updateNewsletterStatus(payload.NewsletterConnected === true || payload.newsletterConnected === true, payload.NewsletterProvider || payload.newsletterProvider);
             updateCrmStatus(payload.CrmConnected === true || payload.crmConnected === true);
+            if (brandButton) brandButton.hidden = !(payload.BrandIdentityAvailable === true || payload.brandIdentityAvailable === true);
             render(window.__ocDashboardCards);
         })
         .catch(function () { root.innerHTML = '<div class="oc-dashboard-error" role="alert">Dashboard activity is temporarily unavailable. Please try again later.</div>'; });

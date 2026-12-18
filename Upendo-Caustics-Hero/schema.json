@@ -18,6 +18,10 @@
       "type": "string",
       "title": "Description Text"
     },
+    "BackgroundImage": {
+      "type": "string",
+      "title": "Background Image"
+    },
     "PrimaryCtaText": {
       "type": "string",
       "title": "Main Button Text"
