@@ -1,0 +1,37 @@
+{
+  "helper": "Show a visitor's public IP address, its approximate network location, and up to three helpful information cards.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Items": {
+      "type": "accordion",
+      "titleField": "Title",
+      "helper": "Add information cards here. The first three cards with a title are shown. A link makes the entire card clickable.",
+      "items": {
+        "fields": {
+          "Title": {
+            "type": "text",
+            "helper": "The card title. Required for the card to be shown.",
+            "placeholder": "Privacy note"
+          },
+          "Summary": {
+            "type": "textarea",
+            "helper": "Optional. One or two sentences shown under the title.",
+            "placeholder": "Your public IP can reveal an approximate region."
+          },
+          "Url": {
+            "type": "url",
+            "helper": "Optional. When supplied, the entire card links here. Pick a page on this site, or type a full web address that starts with http or https."
+          }
+        }
+      }
+    }
+  }
+}

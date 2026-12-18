@@ -1,0 +1,249 @@
+@using System
+@using System.Globalization
+@using DotNetNuke.Web.Client.ClientResourceManagement
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    public string GetSpacingClass(object setting, string prefix, string fallback)
+    {
+        try
+        {
+            var value = Convert.ToString(setting);
+            if (String.IsNullOrWhiteSpace(value))
+            {
+                return fallback;
+            }
+
+            value = value.Trim();
+            var allowed = new[] { "0", "1", "2", "3", "4", "5", "auto" };
+            foreach (var size in allowed)
+            {
+                if (value == prefix + "-" + size)
+                {
+                    return value;
+                }
+            }
+
+            return fallback;
+        }
+        catch
+        {
+            return fallback;
+        }
+    }
+
+    public string GetBackgroundClass(object setting)
+    {
+        var value = Convert.ToString(setting);
+        var allowed = new[]
+        {
+            "", "bg-white", "bg-body", "bg-transparent", "bg-primary", "bg-secondary",
+            "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark",
+            "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle",
+            "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle"
+        };
+
+        foreach (var item in allowed)
+        {
+            if (value == item)
+            {
+                return item;
+            }
+        }
+
+        return "";
+    }
+
+    public string GetAnimationName(object setting)
+    {
+        var value = Convert.ToString(setting);
+        if (value == "light")
+        {
+            return "fadeIn";
+        }
+        if (value == "medium")
+        {
+            return "fadeInUp";
+        }
+        if (value == "high")
+        {
+            return "zoomIn";
+        }
+        return "";
+    }
+
+    public string GetSafeUrl(object value)
+    {
+        try
+        {
+            var candidate = Convert.ToString(value);
+            Uri uri;
+            if (String.IsNullOrWhiteSpace(candidate))
+            {
+                return "";
+            }
+
+            candidate = candidate.Trim();
+            if (candidate.StartsWith("/") && !candidate.StartsWith("//"))
+            {
+                return candidate;
+            }
+            if (candidate.StartsWith("#"))
+            {
+                return candidate;
+            }
+
+            if (Uri.TryCreate(candidate, UriKind.Absolute, out uri))
+            {
+                if (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+                {
+                    return uri.AbsoluteUri;
+                }
+            }
+        }
+        catch
+        {
+        }
+        return "";
+    }
+
+    public string GetSafeHttpsUrl(object value)
+    {
+        try
+        {
+            var candidate = Convert.ToString(value);
+            Uri uri;
+            if (!String.IsNullOrWhiteSpace(candidate) && Uri.TryCreate(candidate.Trim(), UriKind.Absolute, out uri) && uri.Scheme == Uri.UriSchemeHttps)
+            {
+                return uri.AbsoluteUri;
+            }
+        }
+        catch
+        {
+        }
+        return "";
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+    RegisterScript("ip-lookup.js");
+
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-what-is-my-ip-" + moduleId;
+    var moduleAnchor = Convert.ToString(Model.ModuleAnchor);
+    var settings = Model.Settings;
+    var backgroundClass = GetBackgroundClass((object)(settings != null ? settings.BackgroundColorClass : null));
+    var rootBackgroundClass = String.IsNullOrEmpty(backgroundClass) ? "oc-what-is-my-ip--default" : backgroundClass;
+    var animationLevel = Convert.ToString((object)(settings != null ? settings.AnimationLevel : null));
+    var animationName = GetAnimationName(animationLevel);
+    var animationAttributes = String.IsNullOrEmpty(animationName) ? "" : "appear-animation";
+    var lookupEndpoint = GetSafeHttpsUrl((object)(settings != null ? settings.LookupEndpoint : null));
+    var spacingClasses = String.Join(" ", new[]
+    {
+        GetSpacingClass((object)(settings != null ? settings.MarginTop : null), "mt", "mt-5"),
+        GetSpacingClass((object)(settings != null ? settings.MarginBottom : null), "mb", "mb-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingTop : null), "pt", "pt-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingBottom : null), "pb", "pb-5")
+    });
+    var cardCount = 0;
+}
+
+@if (!String.IsNullOrEmpty(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+<section id="@sectionId"
+         class="oc-what-is-my-ip @rootBackgroundClass @spacingClasses"
+         aria-labelledby="@(sectionId)-title"
+         aria-busy="true"
+         data-animation-level="@animationLevel"
+         data-oc-ip-lookup
+         data-oc-ip-endpoint="@lookupEndpoint">
+    <div class="oc-what-is-my-ip__inner @(animationAttributes)" data-appear-animation="@animationName">
+        <div class="oc-what-is-my-ip__hero">
+            <div class="oc-what-is-my-ip__intro">
+                <p class="oc-what-is-my-ip__eyebrow">Your connection snapshot</p>
+                <h1 id="@(sectionId)-title" class="oc-what-is-my-ip__title">What is my IP address?</h1>
+                <p class="oc-what-is-my-ip__lede">See the public address your browser is using, understand its approximate location, and copy it when you need it.</p>
+                <div class="oc-what-is-my-ip__address-card">
+                    <p class="oc-what-is-my-ip__label">Your public IP address</p>
+                    <p class="oc-what-is-my-ip__ip" data-oc-ip-address>Loading…</p>
+                    <div class="oc-what-is-my-ip__actions">
+                        <button type="button" class="btn btn-primary oc-what-is-my-ip__button" disabled data-oc-ip-copy>Copy address</button>
+                        <button type="button" class="btn btn-outline-secondary oc-what-is-my-ip__button" disabled data-oc-ip-refresh>Refresh lookup</button>
+                    </div>
+                    <p class="oc-what-is-my-ip__status" role="status" aria-live="polite" data-oc-ip-status>Finding your public IP address.</p>
+                    <div class="oc-what-is-my-ip__details" data-oc-ip-details>
+                        <div class="oc-what-is-my-ip__detail"><span>IPv6</span><strong data-oc-ip-ipv6>Not detected</strong></div>
+                        <div class="oc-what-is-my-ip__detail"><span>Provider</span><strong data-oc-ip-isp>Unavailable</strong></div>
+                        <div class="oc-what-is-my-ip__detail"><span>Location</span><strong data-oc-ip-location>Unavailable</strong></div>
+                        <div class="oc-what-is-my-ip__detail"><span>Time zone</span><strong data-oc-ip-timezone>Unavailable</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="oc-what-is-my-ip__map-card">
+                <div class="oc-what-is-my-ip__map-heading">
+                    <p class="oc-what-is-my-ip__label">Approximate location</p>
+                    <h2 class="oc-what-is-my-ip__map-title" data-oc-ip-map-title>Waiting for lookup</h2>
+                </div>
+                <div class="oc-what-is-my-ip__map-frame">
+                    <iframe title="Approximate IP location map" loading="lazy" data-oc-ip-map hidden></iframe>
+                    <div class="oc-what-is-my-ip__map-placeholder" data-oc-ip-map-placeholder>Map appears after a successful lookup.</div>
+                </div>
+                <p class="oc-what-is-my-ip__map-foot"><span data-oc-ip-map-note>Approximate only.</span> <a href="#" target="_blank" rel="noopener noreferrer" data-oc-ip-map-link hidden>Open this area in OpenStreetMap ↗</a></p>
+            </div>
+        </div>
+
+        <section class="oc-what-is-my-ip__cards" aria-label="Helpful information">
+            @if (Model.Items != null)
+            {
+                foreach (var item in Model.Items)
+                {
+                    if (cardCount >= 3)
+                    {
+                        break;
+                    }
+
+                    var title = Convert.ToString(item.Title);
+                    if (String.IsNullOrWhiteSpace(title))
+                    {
+                        continue;
+                    }
+
+                    var summary = Convert.ToString(item.Summary);
+                    var cardUrl = GetSafeUrl(item.Url);
+                    if (!String.IsNullOrWhiteSpace(cardUrl))
+                    {
+                        <a class="oc-what-is-my-ip__info-card" href="@cardUrl">
+                            <h2>@title</h2>
+                            @if (!String.IsNullOrWhiteSpace(summary))
+                            {
+                                <p>@summary</p>
+                            }
+                            <span class="oc-what-is-my-ip__card-link">Learn more ↗</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <article class="oc-what-is-my-ip__info-card">
+                            <h2>@title</h2>
+                            @if (!String.IsNullOrWhiteSpace(summary))
+                            {
+                                <p>@summary</p>
+                            }
+                        </article>
+                    }
+                    cardCount += 1;
+                }
+            }
+        </section>
+
+        <noscript>
+            <p class="oc-what-is-my-ip__noscript">This tool needs JavaScript to find your public IP address.</p>
+        </noscript>
+    </div>
+</section>
