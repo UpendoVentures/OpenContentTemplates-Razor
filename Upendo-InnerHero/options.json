@@ -27,7 +27,7 @@
     },
     "TitleCssClass": {
       "type": "text",
-      "helper": "Enter the title style name to use in this template. Use clear wording that visitors will understand."
+      "helper": "Optional. Add extra CSS class names to change how the title looks, such as <code>text-warning</code>. Separate names with a space."
     },
     "TitleIcon": {
       "type": "text",
@@ -40,7 +40,7 @@
     },
     "SubtitleCssClass": {
       "type": "text",
-      "helper": "Enter the subtitle style name to use in this template. Use clear wording that visitors will understand."
+      "helper": "Optional. Add extra CSS class names to change how the subtitle looks, such as <code>fs-5</code>. Separate names with a space."
     },
     "SubtitleIcon": {
       "type": "text",
@@ -49,11 +49,11 @@
     },
     "PaText": {
       "type": "text",
-      "helper": "If any text is entered, the primary action button will attempt to render."
+      "helper": "The words on the main button. The button only shows when both this text and the Primary Action URL are filled in."
     },
     "PaUrl": {
       "type": "url",
-      "helper": "Enter the web address for pa web addresses. You can use a page on this site or another website."
+      "helper": "The web address the main button opens. You can use a page on this site or another website. The button only shows when this and the Primary Action Text are filled in."
     },
     "PaCssClass": {
       "type": "text",
@@ -70,11 +70,11 @@
     },
     "SaText": {
       "type": "text",
-      "helper": "If any text is entered, the primary action button will attempt to render."
+      "helper": "The words on the second button. The button only shows when both this text and the Secondary Action URL are filled in."
     },
     "SaUrl": {
       "type": "url",
-      "helper": "Enter the web address for sa web addresses. You can use a page on this site or another website."
+      "helper": "The web address the second button opens. You can use a page on this site or another website. The button only shows when this and the Secondary Action Text are filled in."
     },
     "SaCssClass": {
       "type": "text",

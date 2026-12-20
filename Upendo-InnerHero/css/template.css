@@ -43,6 +43,12 @@
     color: #fff;
   }
 
+  /* Set color directly so theme heading colors cannot override it */
+  .uv-page-hero__title,
+  .uv-page-hero__subtitle{
+    color: #fff;
+  }
+
   .uv-page-hero__title{
     margin: 0 0 .75rem;
     font-weight: 800;
@@ -76,10 +82,16 @@
     outline-offset: 3px;
   }
 
-  /* Respect reduced motion (no animation here, but leaving room if you add later) */
+  /* Respect reduced motion: show the panel immediately, without the theme's appear animation */
   @media (prefers-reduced-motion: reduce){
     .uv-page-hero *{
       scroll-behavior: auto !important;
+    }
+    .uv-page-hero [data-appear-animation]{
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
   }
   .uv-page-hero .container{
