@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Layout": {
+      "type": "string",
+      "title": "Layout",
+      "enum": [
+        "heading",
+        "quote"
+      ],
+      "default": "heading"
+    },
+    "Eyebrow": {
+      "type": "string",
+      "title": "Eyebrow"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "PrimaryButtonText": {
+      "type": "string",
+      "title": "Main Button Text"
+    },
+    "PrimaryButtonUrl": {
+      "type": "string",
+      "title": "Main Button Link"
+    },
+    "SecondaryButtonText": {
+      "type": "string",
+      "title": "Second Button Text"
+    },
+    "SecondaryButtonUrl": {
+      "type": "string",
+      "title": "Second Button Link"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "ModuleTitle": "MAHM Resource Cards",
+  "ModuleAnchor": "",
+  "Heading": "Resources",
+  "Intro": "Guides, videos, and stories to help you decide what is right for you.",
+  "ButtonText": "View all",
+  "ButtonUrl": "/resources",
+  "Items": [
+    {
+      "Type": "article",
+      "Title": "Planning your bathroom",
+      "Summary": "A short guide to what to think about before you order.",
+      "Image": "",
+      "ImageAlt": "",
+      "Url": "/resources/planning-your-bathroom",
+      "LinkText": "Read more",
+      "Date": ""
+    },
+    {
+      "Type": "video",
+      "Title": "See how it works",
+      "Summary": "A short video that shows each step.",
+      "Image": "",
+      "ImageAlt": "",
+      "Url": "/resources/how-it-works",
+      "LinkText": "Watch",
+      "Date": ""
+    },
+    {
+      "Type": "download",
+      "Title": "Order checklist",
+      "Summary": "A printable list of what to have ready.",
+      "Image": "",
+      "ImageAlt": "",
+      "Url": "/resources/order-checklist",
+      "LinkText": "Download",
+      "Date": ""
+    }
+  ]
+}

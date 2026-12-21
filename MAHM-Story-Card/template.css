@@ -1,0 +1,128 @@
+/* MAHM-Story-Card: a rounded story card with an optional photo.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-story-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.oc-mahm-story-card__container {
+    height: 100%;
+}
+
+.oc-mahm-story-card__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+}
+
+.oc-mahm-story-card__card:not(.is-filled) {
+    border: 1px solid var(--bs-border-color, currentColor);
+    color: var(--bs-body-color);
+}
+
+.oc-mahm-story-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.oc-mahm-story-card__eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-story-card__heading {
+    margin: 0 0 0.75rem;
+    color: inherit;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-story-card__text {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-story-card__text > :last-child {
+    margin-bottom: 0;
+}
+
+.oc-mahm-story-card__text p,
+.oc-mahm-story-card__text a {
+    color: inherit;
+}
+
+.oc-mahm-story-card__link-wrap {
+    margin: 1rem 0 0;
+}
+
+.oc-mahm-story-card__link,
+.oc-mahm-story-card__link:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.oc-mahm-story-card__link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.oc-mahm-story-card__link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+}
+
+.oc-mahm-story-card__media {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+.oc-mahm-story-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 22rem;
+    object-fit: cover;
+}
+
+/* Photo beside the text on wide screens; stacked below the text on small ones. */
+@media (min-width: 48rem) {
+    .oc-mahm-story-card__card--image-side.has-image {
+        flex-direction: row;
+    }
+
+    .oc-mahm-story-card__card--image-side .oc-mahm-story-card__body,
+    .oc-mahm-story-card__card--image-side .oc-mahm-story-card__media {
+        flex: 1 1 50%;
+    }
+
+    .oc-mahm-story-card__card--image-side .oc-mahm-story-card__image {
+        max-height: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-story-card *,
+    .oc-mahm-story-card .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

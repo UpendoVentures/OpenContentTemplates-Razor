@@ -1,0 +1,79 @@
+{
+  "helper": "Shows the people behind the company, grouped by what they help with, so visitors know who to contact. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The title of this section.",
+      "placeholder": "Meet the people who can help"
+    },
+    "Intro": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the heading.",
+      "placeholder": "Our team answers your questions and helps with ordering."
+    },
+    "People": {
+      "type": "accordion",
+      "titleField": "Name",
+      "helper": "Add one item for each person. A person without a name is not shown.",
+      "items": {
+        "fields": {
+          "Name": {
+            "type": "text",
+            "helper": "The person's full name. Required. A person without a name is not shown.",
+            "placeholder": "Team member name"
+          },
+          "Role": {
+            "type": "text",
+            "helper": "Optional. Their job title.",
+            "placeholder": "Job title"
+          },
+          "Department": {
+            "type": "text",
+            "helper": "Optional. What this person helps with, such as Sales or Insurance and Funding. People with the same department are grouped together. Type it the same way each time.",
+            "placeholder": "Sales"
+          },
+          "Bio": {
+            "type": "textarea",
+            "helper": "Optional. A short story or description of what this person does. Plain text only.",
+            "placeholder": "Short description of what this person helps with."
+          },
+          "Photo": {
+            "type": "image",
+            "uploadfolder": "Content/",
+            "typeahead": {
+              "Folder": "Content/"
+            },
+            "helper": "Optional. Uploads go to Content/. Use a square photo at least 400 by 400 pixels with the face near the center. If you leave it empty, the person's initials are shown instead."
+          },
+          "PhotoAlt": {
+            "type": "text",
+            "helper": "Describe the photo for people who use screen readers. Leave it empty if the photo is only decoration.",
+            "placeholder": "Team member smiling at the camera"
+          },
+          "Email": {
+            "type": "text",
+            "helper": "Optional. An email address. It only becomes a link when it is a valid address."
+          },
+          "Phone": {
+            "type": "text",
+            "helper": "Optional. A phone number, such as 555-555-5555. It only becomes a link when it looks like a phone number."
+          },
+          "ContactText": {
+            "type": "text",
+            "helper": "Optional. The words for the contact links, such as Contact. If you leave it empty, the email address or phone number is shown.",
+            "placeholder": "Contact"
+          }
+        }
+      }
+    }
+  }
+}

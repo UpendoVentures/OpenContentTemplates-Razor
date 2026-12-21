@@ -1,0 +1,86 @@
+{
+  "helper": "A card for a product with a list of details, two buttons, and an optional customer quote. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Badge": {
+      "type": "text",
+      "helper": "Optional. A few words shown in a small pill at the top, like a label.",
+      "placeholder": "Shop Online"
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The product name.",
+      "placeholder": "Rolling Expandable Bathtub"
+    },
+    "Description": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences about the product. Plain text only.",
+      "placeholder": "A bathtub that helps caregivers and the people they care for."
+    },
+    "Details": {
+      "type": "array",
+      "titleField": "Label",
+      "helper": "Optional. Add rows such as Price, Availability, or Delivery. A row with no value is hidden, so you can leave out anything not confirmed yet.",
+      "items": {
+        "fields": {
+          "Label": {
+            "type": "text",
+            "helper": "The name of the detail, like Price or Delivery.",
+            "placeholder": "Delivery"
+          },
+          "Value": {
+            "type": "text",
+            "helper": "The detail itself. Leave this empty to hide the whole row.",
+            "placeholder": "Ships in 2 to 3 weeks"
+          }
+        }
+      }
+    },
+    "PrimaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the main button. The button only shows when it also has a link.",
+      "placeholder": "Buy Now"
+    },
+    "PrimaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "SecondaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the second button. The button only shows when it also has a link.",
+      "placeholder": "Ask a Question"
+    },
+    "SecondaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "Note": {
+      "type": "text",
+      "helper": "Optional. A short line of small text under the buttons.",
+      "placeholder": "Order online with no account needed"
+    },
+    "EvidenceHeading": {
+      "type": "text",
+      "helper": "Optional. A short title for the customer quote box.",
+      "placeholder": "What customers say"
+    },
+    "EvidenceQuote": {
+      "type": "textarea",
+      "helper": "Optional. A real quote from a customer or a trusted source. The quote box only shows when this has text.",
+      "placeholder": "This made bath time easier for our whole family."
+    },
+    "EvidenceAttribution": {
+      "type": "text",
+      "helper": "Optional. Who said the quote.",
+      "placeholder": "A caregiver and customer"
+    }
+  }
+}

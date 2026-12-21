@@ -1,0 +1,294 @@
+@using System
+@using System.Collections.Generic
+@using System.Globalization
+@using System.Text.RegularExpressions
+@using DotNetNuke.Web.Client.ClientResourceManagement
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    // Only allow known spacing classes; fall back to the default otherwise.
+    public string GetSpacingClass(object setting, string prefix, string fallback)
+    {
+        try
+        {
+            var value = Convert.ToString(setting);
+            if (String.IsNullOrWhiteSpace(value))
+            {
+                return fallback;
+            }
+
+            value = value.Trim();
+            var allowed = new[] { "0", "1", "2", "3", "4", "5", "auto" };
+            foreach (var size in allowed)
+            {
+                if (value == prefix + "-" + size)
+                {
+                    return value;
+                }
+            }
+
+            return fallback;
+        }
+        catch
+        {
+            return fallback;
+        }
+    }
+
+    // Returns the allowed value that matches, or the fallback. Settings never reach markup unchecked.
+    public string AllowList(string value, string fallback, params string[] allowedValues)
+    {
+        if (!String.IsNullOrWhiteSpace(value))
+        {
+            var trimmed = value.Trim();
+            foreach (var allowedValue in allowedValues)
+            {
+                if (String.Equals(trimmed, allowedValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    return allowedValue;
+                }
+            }
+        }
+
+        return fallback;
+    }
+
+    // A link is usable when it is a site path, an http(s) address, a #anchor on this page, or a mailto:/tel: link.
+    public bool IsUsableLink(string value)
+    {
+        if (String.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        var trimmed = value.Trim();
+        if (Regex.IsMatch(trimmed, @"^#[A-Za-z0-9\-_]+$"))
+        {
+            return true;
+        }
+
+        if (Regex.IsMatch(trimmed, @"^mailto:[^\s<>""]+$", RegexOptions.IgnoreCase) || Regex.IsMatch(trimmed, @"^tel:\+?[0-9().\-\s]+$", RegexOptions.IgnoreCase))
+        {
+            return true;
+        }
+
+        return UrlValidationHelper.IsLocalOrExternalHttpUrl(trimmed);
+    }
+
+    // Offsite http(s) links open in a new tab. Site paths, #anchors, mailto: and tel: links stay in the same tab.
+    public bool OpensInNewTab(string url)
+    {
+        if (String.IsNullOrWhiteSpace(url))
+        {
+            return false;
+        }
+
+        var trimmed = url.Trim();
+        if (!trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return TemplateHelper.IsOffsiteLink(trimmed);
+    }
+
+    // Keeps only safe CSS class names (letters, numbers, hyphens, underscores) and drops anything else.
+    public string CleanClassList(string value)
+    {
+        if (String.IsNullOrWhiteSpace(value))
+        {
+            return String.Empty;
+        }
+
+        var kept = new List<string>();
+        var tokens = value.Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (var token in tokens)
+        {
+            var name = token.TrimStart('.');
+            if (Regex.IsMatch(name, @"^-?[A-Za-z_][A-Za-z0-9_\-]*$") && !kept.Contains(name))
+            {
+                kept.Add(name);
+            }
+        }
+
+        return String.Join(" ", kept.ToArray());
+    }
+
+    public string GetVariantClasses(string color, string style)
+    {
+        if (color == "link")
+        {
+            return "btn-link";
+        }
+
+        if (style == "outline")
+        {
+            return "btn-outline-" + color;
+        }
+
+        if (style == "soft")
+        {
+            return "oc-buttons__btn--soft oc-buttons__btn--soft-" + color;
+        }
+
+        if (style == "3d")
+        {
+            return "btn-" + color + " oc-buttons__btn--3d";
+        }
+
+        return "btn-" + color;
+    }
+
+    public string GetSizeClasses(string size)
+    {
+        if (size == "xs")
+        {
+            return "btn-sm oc-buttons__btn--xs";
+        }
+
+        if (size == "sm")
+        {
+            return "btn-sm";
+        }
+
+        if (size == "lg")
+        {
+            return "btn-lg";
+        }
+
+        if (size == "xl")
+        {
+            return "btn-lg oc-buttons__btn--xl";
+        }
+
+        return String.Empty;
+    }
+
+    public string GetShapeClass(string shape)
+    {
+        if (shape == "extra-rounded")
+        {
+            return "rounded-4";
+        }
+
+        if (shape == "pill")
+        {
+            return "rounded-pill";
+        }
+
+        if (shape == "square")
+        {
+            return "rounded-0";
+        }
+
+        return String.Empty;
+    }
+
+    public string JoinClasses(params string[] classes)
+    {
+        var kept = new List<string>();
+        foreach (var item in classes)
+        {
+            if (!String.IsNullOrWhiteSpace(item))
+            {
+                kept.Add(item.Trim());
+            }
+        }
+
+        return String.Join(" ", kept.ToArray());
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-buttons-" + moduleId;
+
+    var moduleAnchor = TemplateHelper.GetDynamicString(Model, "ModuleAnchor").Trim();
+    if (!Regex.IsMatch(moduleAnchor, @"^[A-Za-z0-9\-]+$"))
+    {
+        moduleAnchor = String.Empty;
+    }
+
+    var buttonText = TemplateHelper.GetDynamicString(Model, "Button").Trim();
+    var link = TemplateHelper.GetDynamicString(Model, "Link").Trim();
+    var iconClass = CleanClassList(TemplateHelper.GetDynamicString(Model, "Icon"));
+    var additionalCss = CleanClassList(TemplateHelper.GetDynamicString(Model, "AdditionalCss"));
+
+    var hasLink = IsUsableLink(link);
+    var hasButton = !String.IsNullOrEmpty(buttonText) && hasLink;
+
+    var settings = Model.Settings;
+    var color = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonColor"), "primary", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "link");
+    var style = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonStyle"), "solid", "solid", "outline", "soft", "3d");
+    var shape = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonShape"), "rounded", "rounded", "extra-rounded", "pill", "square");
+    var size = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonSize"), "md", "xs", "sm", "md", "lg", "xl");
+    var width = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonWidth"), "auto", "auto", "full");
+    var align = AllowList(TemplateHelper.GetDynamicString(settings, "ButtonAlign"), "start", "start", "center", "end");
+    var iconPosition = AllowList(TemplateHelper.GetDynamicString(settings, "IconPosition"), "end", "start", "end");
+
+    var spacingClasses = String.Join(" ", new[]
+    {
+        GetSpacingClass((object)(settings != null ? settings.MarginTop : null), "mt", "mt-5"),
+        GetSpacingClass((object)(settings != null ? settings.MarginBottom : null), "mb", "mb-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingTop : null), "pt", "pt-5"),
+        GetSpacingClass((object)(settings != null ? settings.PaddingBottom : null), "pb", "pb-5")
+    });
+
+    var wrapperClass = JoinClasses("oc-buttons", "container", spacingClasses);
+    var actionsClass = "oc-buttons__actions d-flex justify-content-" + align;
+    var buttonClass = JoinClasses(
+        "oc-buttons__btn btn",
+        GetVariantClasses(color, style),
+        GetSizeClasses(size),
+        GetShapeClass(shape),
+        width == "full" ? "w-100" : String.Empty,
+        "d-inline-flex align-items-center justify-content-center gap-2",
+        additionalCss);
+
+    var opensInNewTab = hasButton && OpensInNewTab(link);
+    // Null values make Razor leave the attribute out.
+    string linkTarget = opensInNewTab ? "_blank" : null;
+    string linkRel = opensInNewTab ? "noopener noreferrer" : null;
+
+    var showEditorNotice = !hasButton && TemplateHelper.CurrentUserCanEdit();
+}
+
+@if (!String.IsNullOrEmpty(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+@if (hasButton)
+{
+    <div id="@sectionId" class="@wrapperClass">
+        <div class="@actionsClass">
+            <a id="@(sectionId)-link" href="@link" class="@buttonClass" target="@linkTarget" rel="@linkRel">
+                @if (!String.IsNullOrEmpty(iconClass) && iconPosition == "start")
+                {
+                    <span class="oc-buttons__icon @iconClass" aria-hidden="true"></span>
+                }
+                <span class="oc-buttons__label">@buttonText</span>
+                @if (opensInNewTab)
+                {
+                    <span class="visually-hidden"> (opens in a new tab)</span>
+                }
+                @if (!String.IsNullOrEmpty(iconClass) && iconPosition == "end")
+                {
+                    <span class="oc-buttons__icon @iconClass" aria-hidden="true"></span>
+                }
+            </a>
+        </div>
+    </div>
+}
+else if (showEditorNotice)
+{
+    <div id="@sectionId" class="@wrapperClass">
+        <p class="oc-buttons__notice alert alert-warning mb-0" role="note">
+            This button is hidden from visitors because it needs both button text and a valid link (a site page, an https:// address, #section-name, mailto:, or tel:).
+        </p>
+    </div>
+}

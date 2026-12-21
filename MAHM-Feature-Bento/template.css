@@ -1,0 +1,256 @@
+/* MAHM-Feature-Bento: heading, intro, button, and a grid of feature cards.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-feature-bento {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-feature-bento__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.oc-mahm-feature-bento__intro {
+    flex: 1 1 24rem;
+    min-width: 0;
+}
+
+.oc-mahm-feature-bento__heading {
+    margin: 0;
+    color: var(--bs-primary);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-feature-bento.is-filled .oc-mahm-feature-bento__heading {
+    color: inherit;
+}
+
+.oc-mahm-feature-bento__lead {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-feature-bento__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    border: 2px solid currentColor;
+    background-color: transparent;
+    color: var(--bs-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.oc-mahm-feature-bento.is-filled .oc-mahm-feature-bento__button {
+    color: inherit;
+}
+
+.oc-mahm-feature-bento__button:hover,
+.oc-mahm-feature-bento__button:focus-visible {
+    border-color: currentColor;
+    background-color: rgba(var(--bs-primary-rgb, 0, 0, 0), 0.08);
+    color: inherit;
+}
+
+.oc-mahm-feature-bento__button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Grid: one column on small screens, 12 columns from lg. */
+.oc-mahm-feature-bento__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.oc-mahm-feature-bento__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+}
+
+.oc-mahm-feature-bento__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.oc-mahm-feature-bento__card-title {
+    margin: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.oc-mahm-feature-bento__card:not(.is-filled) .oc-mahm-feature-bento__card-title {
+    color: var(--bs-primary);
+}
+
+.oc-mahm-feature-bento__card--large .oc-mahm-feature-bento__card-title {
+    font-size: 1.5rem;
+}
+
+.oc-mahm-feature-bento__badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.oc-mahm-feature-bento__card-text {
+    margin: 0.5rem 0 0;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-feature-bento__card-head + .oc-mahm-feature-bento__card-text {
+    margin-top: 0.5rem;
+}
+
+.oc-mahm-feature-bento__card:not(.is-filled) .oc-mahm-feature-bento__card-text {
+    color: inherit;
+}
+
+.oc-mahm-feature-bento__media {
+    overflow: hidden;
+    margin: 0;
+    border-radius: 0.875rem;
+}
+
+.oc-mahm-feature-bento__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    object-fit: cover;
+}
+
+/* Large cards give the photo the free space. */
+.oc-mahm-feature-bento__card--large .oc-mahm-feature-bento__media {
+    flex: 1 1 auto;
+}
+
+.oc-mahm-feature-bento__card--large .oc-mahm-feature-bento__image {
+    min-height: 16rem;
+}
+
+.oc-mahm-feature-bento__card--large .oc-mahm-feature-bento__body {
+    order: -1;
+}
+
+.oc-mahm-feature-bento__card--large .oc-mahm-feature-bento__card-text {
+    margin-top: 0.75rem;
+}
+
+/* Small cards: title first, then photo, then words. */
+.oc-mahm-feature-bento__card--small .oc-mahm-feature-bento__body {
+    display: contents;
+}
+
+.oc-mahm-feature-bento__card--small .oc-mahm-feature-bento__card-head {
+    order: -1;
+}
+
+.oc-mahm-feature-bento__card--small .oc-mahm-feature-bento__card-text {
+    margin-top: 0;
+}
+
+@media (min-width: 48rem) {
+    .oc-mahm-feature-bento__card--wide {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .oc-mahm-feature-bento__card--wide .oc-mahm-feature-bento__media {
+        flex: 0 0 38%;
+        max-width: 38%;
+    }
+
+    .oc-mahm-feature-bento__card--wide .oc-mahm-feature-bento__image {
+        min-height: 9rem;
+        max-height: 14rem;
+    }
+
+    .oc-mahm-feature-bento__card--wide .oc-mahm-feature-bento__body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 62rem) {
+    .oc-mahm-feature-bento__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-flow: row dense;
+    }
+
+    .oc-mahm-feature-bento__card--primary {
+        grid-column: span 7;
+        grid-row: span 2;
+    }
+
+    .oc-mahm-feature-bento__card--primary-single {
+        grid-column: span 7;
+    }
+
+    .oc-mahm-feature-bento__card--side {
+        grid-column: span 5;
+    }
+
+    .oc-mahm-feature-bento__card--rest {
+        grid-column: span 6;
+    }
+
+    .oc-mahm-feature-bento__card--full {
+        grid-column: 1 / -1;
+    }
+
+    .oc-mahm-feature-bento__card--primary .oc-mahm-feature-bento__image,
+    .oc-mahm-feature-bento__card--primary-single .oc-mahm-feature-bento__image {
+        min-height: 18rem;
+    }
+}
+
+/* Gentle stagger when animation is on. */
+.oc-mahm-feature-bento__card.appear-animation:nth-child(2) { animation-delay: 100ms; }
+.oc-mahm-feature-bento__card.appear-animation:nth-child(3) { animation-delay: 200ms; }
+.oc-mahm-feature-bento__card.appear-animation:nth-child(4) { animation-delay: 300ms; }
+.oc-mahm-feature-bento__card.appear-animation:nth-child(n+5) { animation-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-feature-bento *,
+    .oc-mahm-feature-bento .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

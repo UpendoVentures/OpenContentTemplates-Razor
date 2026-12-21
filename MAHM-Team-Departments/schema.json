@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Intro": {
+      "type": "string",
+      "title": "Intro"
+    },
+    "People": {
+      "type": "array",
+      "title": "People",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "Role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "Department": {
+            "type": "string",
+            "title": "Department"
+          },
+          "Bio": {
+            "type": "string",
+            "title": "Bio"
+          },
+          "Photo": {
+            "type": "string",
+            "title": "Photo"
+          },
+          "PhotoAlt": {
+            "type": "string",
+            "title": "Photo Description"
+          },
+          "Email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "Phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "ContactText": {
+            "type": "string",
+            "title": "Contact Text"
+          }
+        }
+      }
+    }
+  }
+}

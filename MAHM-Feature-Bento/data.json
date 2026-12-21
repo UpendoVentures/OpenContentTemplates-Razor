@@ -1,0 +1,51 @@
+{
+  "ModuleTitle": "MAHM Feature Bento",
+  "ModuleAnchor": "",
+  "Heading": "Get to know the bathtub",
+  "Intro": "Built around the practical questions caregivers ask first.",
+  "ButtonText": "Watch How It Works",
+  "ButtonUrl": "#how-it-works",
+  "ButtonIcon": "fas fa-play-circle",
+  "Items": [
+    {
+      "Title": "Expandable design (48 in. to 63 in.)",
+      "Text": "Contracts to 48 inches for compact maneuvering and extends to 63 inches when full length is needed.",
+      "Badge": "Length Adjusts",
+      "Image": "",
+      "ImageAlt": "",
+      "Size": "large"
+    },
+    {
+      "Title": "Adjustable height (31.5 in. to 51 in.)",
+      "Text": "Color-coded foot pedals raise or lower the tub to bed height.",
+      "Badge": "",
+      "Image": "",
+      "ImageAlt": "",
+      "Size": "small"
+    },
+    {
+      "Title": "Folding side rails",
+      "Text": "Pull-pin rails fold down to make bedside transfers easier.",
+      "Badge": "",
+      "Image": "",
+      "ImageAlt": "",
+      "Size": "small"
+    },
+    {
+      "Title": "Removable liner",
+      "Text": "Unfolds flat for cleaning and folds for storage, with a built-in drain valve.",
+      "Badge": "",
+      "Image": "",
+      "ImageAlt": "",
+      "Size": "wide"
+    },
+    {
+      "Title": "Rolling frame",
+      "Text": "Rolls to the bedside and locks on all four caster wheels during bathing.",
+      "Badge": "",
+      "Image": "",
+      "ImageAlt": "",
+      "Size": "wide"
+    }
+  ]
+}

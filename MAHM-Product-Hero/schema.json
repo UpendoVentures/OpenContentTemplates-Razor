@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Eyebrow": {
+      "type": "string",
+      "title": "Eyebrow"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Lead": {
+      "type": "string",
+      "title": "Lead Text"
+    },
+    "PrimaryButtonText": {
+      "type": "string",
+      "title": "Main Button Text"
+    },
+    "PrimaryButtonUrl": {
+      "type": "string",
+      "title": "Main Button Link"
+    },
+    "SecondaryButtonText": {
+      "type": "string",
+      "title": "Second Button Text"
+    },
+    "SecondaryButtonUrl": {
+      "type": "string",
+      "title": "Second Button Link"
+    },
+    "SecondaryButtonIcon": {
+      "type": "string",
+      "title": "Second Button Icon",
+      "pattern": "^[A-Za-z0-9 _-]*$"
+    },
+    "Image": {
+      "type": "string",
+      "title": "Image"
+    },
+    "ImageAlt": {
+      "type": "string",
+      "title": "Image Description"
+    },
+    "ImageCaption": {
+      "type": "string",
+      "title": "Image Caption"
+    },
+    "Stats": {
+      "type": "array",
+      "title": "Quick Facts",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "Value": {
+            "type": "string",
+            "title": "Value"
+          }
+        }
+      }
+    }
+  }
+}

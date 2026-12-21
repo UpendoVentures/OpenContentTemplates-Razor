@@ -1,0 +1,10 @@
+{
+  "BackgroundColorClass": "bg-light",
+  "AnimationLevel": "light",
+  "MarginTop": "mt-0",
+  "MarginBottom": "mb-0",
+  "PaddingTop": "pt-2",
+  "PaddingBottom": "pb-2",
+  "Sticky": "yes",
+  "Alignment": "start"
+}

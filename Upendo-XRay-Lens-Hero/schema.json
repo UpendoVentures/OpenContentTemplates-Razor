@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": { "type": "string", "title": "Module Title" },
+    "ModuleAnchor": { "type": "string", "title": "Module Anchor", "pattern": "^$|^[a-zA-Z0-9\\-]+$" },
+    "Eyebrow": { "type": "string", "title": "Eyebrow" },
+    "Heading": { "type": "string", "title": "Visible Heading" },
+    "LensHeading": { "type": "string", "title": "Lens Heading" },
+    "DescriptionText": { "type": "string", "title": "Description" },
+    "BackgroundImage": { "type": "string", "title": "Background Image" },
+    "PrimaryCtaText": { "type": "string", "title": "Primary CTA Text" },
+    "PrimaryCtaUrl": { "type": "string", "title": "Primary CTA Link" },
+    "SecondaryCtaText": { "type": "string", "title": "Secondary CTA Text" },
+    "SecondaryCtaUrl": { "type": "string", "title": "Secondary CTA Link" }
+  },
+  "required": ["Heading"]
+}

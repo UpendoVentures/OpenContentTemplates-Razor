@@ -1,0 +1,33 @@
+{
+  "ModuleTitle": "Icon Boxes",
+  "ModuleAnchor": "",
+  "Items": [
+    {
+      "Title": "Fast Support",
+      "Content": "<p>Get help from a real person when you need it, with clear answers and no runaround.</p>",
+      "Icon": "fas fa-headset",
+      "ButtonText": "Contact Us",
+      "ButtonIcon": "fas fa-arrow-right",
+      "ButtonUrl": "#contact",
+      "Animation": "none"
+    },
+    {
+      "Title": "Secure by Default",
+      "Content": "<p>Your site stays updated and protected, so you can focus on running your business.</p>",
+      "Icon": "fas fa-shield-alt",
+      "ButtonText": "Learn More",
+      "ButtonIcon": "fas fa-arrow-right",
+      "ButtonUrl": "#security",
+      "Animation": "none"
+    },
+    {
+      "Title": "Built to Grow",
+      "Content": "<p>Add pages, features, and people as you grow, without starting over.</p>",
+      "Icon": "fas fa-chart-line",
+      "ButtonText": "See Plans",
+      "ButtonIcon": "fas fa-arrow-right",
+      "ButtonUrl": "#plans",
+      "Animation": "none"
+    }
+  ]
+}

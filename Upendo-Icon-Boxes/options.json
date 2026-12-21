@@ -1,0 +1,87 @@
+{
+  "helper": "Add one box for each idea you want to show. Each box can have an icon, a title, some text, and an optional button. Use the template settings to change the layout, colors, and sizes.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Items": {
+      "type": "accordion",
+      "helper": "Add, remove, or drag to reorder the boxes. A box needs a title or some text to show on the page.",
+      "items": {
+        "fields": {
+          "Title": {
+            "type": "text",
+            "placeholder": "Fast Support",
+            "helper": "The short heading for this box. A few words is best."
+          },
+          "Content": {
+            "type": "ckeditor",
+            "configset": "basic",
+            "helper": "The text for this box. Keep it short so the boxes stay easy to scan."
+          },
+          "Icon": {
+            "type": "text",
+            "placeholder": "fas fa-heartbeat",
+            "helper": "Optional. Enter a Font Awesome icon name, such as <code>fas fa-heartbeat</code> or <code>fas fa-briefcase</code>. <a href=\"https://fontawesome.com/v5/search?ic=free-collection\" target=\"_blank\" rel=\"noopener noreferrer\">Browse free icons on FontAwesome.com</a>."
+          },
+          "ButtonText": {
+            "type": "text",
+            "placeholder": "Learn More",
+            "helper": "Optional. The words on this box's button. The button only shows when you also add a Button Link."
+          },
+          "ButtonIcon": {
+            "type": "text",
+            "placeholder": "fas fa-heartbeat",
+            "helper": "Optional. An icon shown after the button words. Enter a Font Awesome icon name, such as <code>fas fa-heartbeat</code> or <code>fas fa-briefcase</code>. <a href=\"https://fontawesome.com/v5/search?ic=free-collection\" target=\"_blank\" rel=\"noopener noreferrer\">Browse free icons on FontAwesome.com</a>."
+          },
+          "ButtonUrl": {
+            "type": "url",
+            "placeholder": "/contact",
+            "helper": "Where the button goes. Pick a page on this site, or paste a full web address that starts with https://. You can also use #section-name, mailto:, or tel: links. Links to other websites open in a new tab automatically."
+          },
+          "Animation": {
+            "type": "select",
+            "sort": false,
+            "removeDefaultNone": true,
+            "optionLabels": [
+              "No Animation",
+              "Fade In",
+              "Fade In, Up",
+              "Fade In, Down",
+              "Fade In, Left",
+              "Fade In, Right",
+              "Fade In, Up (Big)",
+              "Fade In, Down (Big)",
+              "Fade In, Left (Big)",
+              "Fade In, Right (Big)",
+              "Bounce In",
+              "Bounce In, Up",
+              "Bounce In, Down",
+              "Bounce In, Left",
+              "Bounce In, Right",
+              "Rotate In",
+              "Rotate In, Up, Left",
+              "Rotate In, Down, Left",
+              "Rotate In, Up, Right",
+              "Rotate In, Down, Right",
+              "Flash",
+              "Shake",
+              "Bounce",
+              "Ta-Da",
+              "Swing",
+              "Wobble",
+              "Wiggle"
+            ],
+            "helper": "Optional. How this box moves onto the screen when a visitor scrolls to it. This replaces the animation in the template settings for this box only."
+          }
+        }
+      }
+    }
+  }
+}

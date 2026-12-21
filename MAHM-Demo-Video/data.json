@@ -1,0 +1,16 @@
+{
+  "ModuleTitle": "MAHM Demo Video",
+  "ModuleAnchor": "demonstration",
+  "Eyebrow": "Demonstration",
+  "Heading": "See how it rolls, lowers, and expands",
+  "Text": "Watch a short demonstration of how the bathtub moves and sets up. The video has captions, and the steps are written out below it, so you can follow along without sound.",
+  "VideoUrl": "",
+  "PosterImage": "",
+  "PosterImageAlt": "",
+  "CaptionsUrl": "",
+  "VideoTitle": "Open demonstration and written walkthrough (captions included)",
+  "TranscriptHeading": "Written walkthrough",
+  "Transcript": "<ol><li>Roll the bathtub into place on its wheels.</li><li>Lock the wheels so it stays steady.</li><li>Lower the tub to the floor, or raise it to a comfortable height.</li><li>Expand the sides to the width that works for you.</li></ol>",
+  "ButtonText": "Buy Now",
+  "ButtonUrl": "https://shopify.com"
+}

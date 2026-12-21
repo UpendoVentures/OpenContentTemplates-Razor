@@ -1,0 +1,215 @@
+/* MAHM-Demo-Video: message, click-to-load video, and written walkthrough.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-demo-video {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-demo-video__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+}
+
+@media (min-width: 62rem) {
+    .oc-mahm-demo-video--split .oc-mahm-demo-video__inner {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+    }
+
+    .oc-mahm-demo-video--split.oc-mahm-demo-video--video-left .oc-mahm-demo-video__content {
+        order: 2;
+    }
+
+    .oc-mahm-demo-video--split.oc-mahm-demo-video--video-left .oc-mahm-demo-video__media {
+        order: 1;
+    }
+}
+
+.oc-mahm-demo-video__eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-demo-video__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-demo-video__text {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-demo-video__button {
+    margin-top: 1.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.oc-mahm-demo-video__button:focus-visible,
+.oc-mahm-demo-video__play:focus-visible,
+.oc-mahm-demo-video__transcript-summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.oc-mahm-demo-video[data-animation-level="medium"] .oc-mahm-demo-video__button:hover,
+.oc-mahm-demo-video[data-animation-level="high"] .oc-mahm-demo-video__button:hover {
+    transform: translateY(-2px);
+}
+
+.oc-mahm-demo-video__media {
+    min-width: 0;
+}
+
+/* Player: 16:9 stage. The poster button fills it until the visitor presses play. */
+.oc-mahm-demo-video__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 1rem;
+    background-color: var(--bs-dark);
+}
+
+.oc-mahm-demo-video__play {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.oc-mahm-demo-video__poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.oc-mahm-demo-video__poster--empty {
+    background-color: var(--bs-dark);
+}
+
+.oc-mahm-demo-video__play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background-color: var(--bs-warning);
+    color: var(--bs-primary);
+    transform: translate(-50%, -50%);
+    transition: transform 180ms ease;
+}
+
+.oc-mahm-demo-video__play:hover .oc-mahm-demo-video__play-icon {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.oc-mahm-demo-video__play-icon svg {
+    margin-left: 0.2rem;
+}
+
+.oc-mahm-demo-video__play-bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.75rem 1rem;
+    background-color: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.oc-mahm-demo-video__stage iframe,
+.oc-mahm-demo-video__stage video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: #000;
+}
+
+/* Written walkthrough */
+.oc-mahm-demo-video__transcript {
+    margin-top: 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.75rem;
+}
+
+.oc-mahm-demo-video__transcript-summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.oc-mahm-demo-video__transcript-body {
+    padding: 0.25rem 1rem 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-demo-video__transcript-body > :last-child {
+    margin-bottom: 0;
+}
+
+.oc-mahm-demo-video.is-filled h2,
+.oc-mahm-demo-video.is-filled p {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-demo-video *,
+    .oc-mahm-demo-video .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .oc-mahm-demo-video__play-icon,
+    .oc-mahm-demo-video__play:hover .oc-mahm-demo-video__play-icon {
+        transform: translate(-50%, -50%) !important;
+    }
+}

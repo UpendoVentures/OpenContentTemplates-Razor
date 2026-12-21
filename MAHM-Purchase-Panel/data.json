@@ -1,0 +1,29 @@
+{
+  "ModuleTitle": "MAHM Purchase Panel",
+  "ModuleAnchor": "",
+  "Badge": "Shop Online",
+  "Heading": "Rolling Expandable Bathtub",
+  "Description": "A bathtub designed to make bathing safer and more comfortable for people and their caregivers.",
+  "Details": [
+    {
+      "Label": "Price",
+      "Value": ""
+    },
+    {
+      "Label": "Availability",
+      "Value": ""
+    },
+    {
+      "Label": "Delivery",
+      "Value": ""
+    }
+  ],
+  "PrimaryButtonText": "Buy Now",
+  "PrimaryButtonUrl": "https://shopify.com",
+  "SecondaryButtonText": "Ask a Question",
+  "SecondaryButtonUrl": "/contact-us",
+  "Note": "",
+  "EvidenceHeading": "",
+  "EvidenceQuote": "",
+  "EvidenceAttribution": ""
+}

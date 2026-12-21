@@ -1,0 +1,202 @@
+{
+  "fields": {
+    "BackgroundColorClass": {
+      "title": "Section background color",
+      "type": "select",
+      "optionLabels": [
+        "Theme default (no background)",
+        "White",
+        "Page background",
+        "Transparent",
+        "Primary (main brand color)",
+        "Secondary",
+        "Success",
+        "Danger (use sparingly)",
+        "Warning (accent color)",
+        "Info",
+        "Light",
+        "Dark",
+        "Primary, soft",
+        "Secondary, soft",
+        "Success, soft",
+        "Danger, soft",
+        "Warning, soft",
+        "Info, soft",
+        "Light, soft",
+        "Dark, soft"
+      ],
+      "optionValues": [
+        "",
+        "bg-white",
+        "bg-body",
+        "bg-transparent",
+        "bg-primary",
+        "bg-secondary",
+        "bg-success",
+        "bg-danger",
+        "bg-warning",
+        "bg-info",
+        "bg-light",
+        "bg-dark",
+        "bg-primary-subtle",
+        "bg-secondary-subtle",
+        "bg-success-subtle",
+        "bg-danger-subtle",
+        "bg-warning-subtle",
+        "bg-info-subtle",
+        "bg-light-subtle",
+        "bg-dark-subtle"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose the color behind this whole section. The colors come from the site's theme, and the text color changes to stay easy to read."
+    },
+    "AnimationLevel": {
+      "title": "Animation level",
+      "type": "select",
+      "optionLabels": [
+        "None",
+        "Light",
+        "Medium",
+        "High"
+      ],
+      "optionValues": [
+        "none",
+        "light",
+        "medium",
+        "high"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose how much this section moves when it appears. Visitors who turn off motion on their device never see it move."
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "select",
+      "optionLabels": [
+        "mt-0",
+        "mt-1",
+        "mt-2",
+        "mt-3",
+        "mt-4",
+        "mt-5",
+        "mt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above this section. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "mb-0",
+        "mb-1",
+        "mb-2",
+        "mb-3",
+        "mb-4",
+        "mb-5",
+        "mb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below this section. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "select",
+      "optionLabels": [
+        "pt-0",
+        "pt-1",
+        "pt-2",
+        "pt-3",
+        "pt-4",
+        "pt-5",
+        "pt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above this section. Padding is space inside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "pb-0",
+        "pb-1",
+        "pb-2",
+        "pb-3",
+        "pb-4",
+        "pb-5",
+        "pb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below this section. Padding is space inside the background color. 0 is none and 5 is the most."
+    },
+    "HeadingLevel": {
+      "title": "Heading level",
+      "type": "select",
+      "optionLabels": [
+        "Heading 2 (the usual choice)",
+        "Heading 3 (use when this section sits under another heading)"
+      ],
+      "optionValues": [
+        "h2",
+        "h3"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Pick the heading size for the section title. Choose Heading 2 unless this section sits inside a bigger section that already has a Heading 2. People's names or card titles use the next level down."
+    },
+    "Columns": {
+      "title": "Columns",
+      "type": "select",
+      "optionLabels": [
+        "2 columns",
+        "3 columns",
+        "4 columns"
+      ],
+      "optionValues": [
+        "2",
+        "3",
+        "4"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose how many cards sit side by side on a wide screen. On phones and tablets the cards stack automatically."
+    },
+    "CardBackgroundColorClass": {
+      "title": "Card background color",
+      "type": "select",
+      "optionLabels": [
+        "Light",
+        "White",
+        "Page background",
+        "Info, soft",
+        "Light, soft"
+      ],
+      "optionValues": [
+        "bg-light",
+        "bg-white",
+        "bg-body",
+        "bg-info-subtle",
+        "bg-light-subtle"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose the color behind each card. The colors come from the site's theme."
+    },
+    "ShowImages": {
+      "title": "Show images",
+      "type": "select",
+      "optionLabels": [
+        "Yes",
+        "No"
+      ],
+      "optionValues": [
+        "yes",
+        "no"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose No to hide the card pictures. Cards then show text only."
+    }
+  }
+}

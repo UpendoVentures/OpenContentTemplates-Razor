@@ -1,0 +1,105 @@
+/* Upendo-Icon-Boxes: built on Bootstrap 5.3 utilities and CSS variables so the active theme stays in control. */
+
+.oc-icon-boxes__box {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Lift effect: the box rises slightly when hovered or when its button has keyboard focus. */
+.oc-icon-boxes__box--lift:hover,
+.oc-icon-boxes__box--lift:focus-within {
+    transform: translateY(-0.25rem);
+    box-shadow: var(--bs-box-shadow);
+}
+
+/* Icon circle sizes, extra small through extra large. */
+.oc-icon-boxes__icon {
+    width: var(--oc-icon-boxes-icon-size, 3.5rem);
+    height: var(--oc-icon-boxes-icon-size, 3.5rem);
+    font-size: var(--oc-icon-boxes-icon-font-size, 1.5rem);
+    line-height: 1;
+}
+
+.oc-icon-boxes__icon--xs {
+    --oc-icon-boxes-icon-size: 2rem;
+    --oc-icon-boxes-icon-font-size: 0.875rem;
+}
+
+.oc-icon-boxes__icon--sm {
+    --oc-icon-boxes-icon-size: 2.75rem;
+    --oc-icon-boxes-icon-font-size: 1.125rem;
+}
+
+.oc-icon-boxes__icon--md {
+    --oc-icon-boxes-icon-size: 3.5rem;
+    --oc-icon-boxes-icon-font-size: 1.5rem;
+}
+
+.oc-icon-boxes__icon--lg {
+    --oc-icon-boxes-icon-size: 4.5rem;
+    --oc-icon-boxes-icon-font-size: 2rem;
+}
+
+.oc-icon-boxes__icon--xl {
+    --oc-icon-boxes-icon-size: 5.5rem;
+    --oc-icon-boxes-icon-font-size: 2.5rem;
+}
+
+/* On a solid color tile, tint the circle from the tile's own text color so it works on light and dark colors. */
+.oc-icon-boxes__icon--on-color {
+    color: inherit;
+    background-color: rgba(255, 255, 255, 0.18);
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.oc-icon-boxes__divider {
+    width: 3rem;
+    border-top-width: 2px;
+}
+
+.oc-icon-boxes__content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Keep links inside colored tiles readable. */
+.oc-icon-boxes__box--full .oc-icon-boxes__content a:not(.btn) {
+    color: inherit;
+}
+
+.oc-icon-boxes__btn {
+    text-decoration: none;
+}
+
+.oc-icon-boxes__btn:focus-visible {
+    outline: 3px solid var(--bs-focus-ring-color, rgba(13, 110, 253, 0.5));
+    outline-offset: 2px;
+}
+
+.oc-icon-boxes__btn-icon {
+    line-height: 1;
+}
+
+/* Button sizes beyond Bootstrap's sm and lg. */
+.oc-icon-boxes__btn--xs {
+    --bs-btn-padding-y: 0.125rem;
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 0.75rem;
+    --bs-btn-border-radius: var(--bs-border-radius-sm);
+}
+
+.oc-icon-boxes__btn--xl {
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-padding-x: 1.75rem;
+    --bs-btn-font-size: 1.5rem;
+    --bs-btn-border-radius: var(--bs-border-radius-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-icon-boxes__box {
+        transition: none;
+    }
+
+    .oc-icon-boxes__box--lift:hover,
+    .oc-icon-boxes__box--lift:focus-within {
+        transform: none;
+    }
+}

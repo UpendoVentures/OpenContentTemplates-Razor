@@ -1,0 +1,38 @@
+{
+  "helper": "A row of links that jump to sections further down the same page. It scrolls sideways on small screens. Links with a missing or invalid anchor are skipped.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only). Buttons elsewhere on the page can link to this section with # and this name."
+    },
+    "NavLabel": {
+      "type": "text",
+      "helper": "A short name for this menu. Screen readers read it out. It is not shown on the page.",
+      "placeholder": "On this page"
+    },
+    "Items": {
+      "type": "accordion",
+      "titleField": "Text",
+      "helper": "Add one item for each section you want to link to. Put them in the order they appear on the page.",
+      "items": {
+        "fields": {
+          "Text": {
+            "type": "text",
+            "helper": "The words visitors click, like Demonstration. Keep it to a few words.",
+            "placeholder": "Demonstration"
+          },
+          "Anchor": {
+            "type": "text",
+            "helper": "The anchor name of the section to jump to. Type it without the # sign, using only letters, numbers, and hyphens. It must match the Module Anchor of that section.",
+            "placeholder": "demonstration"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "ModuleTitle": "MAHM Section Jump Nav",
+  "ModuleAnchor": "",
+  "NavLabel": "On this page",
+  "Items": [
+    {
+      "Text": "Overview and purchase",
+      "Anchor": "purchase"
+    },
+    {
+      "Text": "Demonstration",
+      "Anchor": "demonstration"
+    },
+    {
+      "Text": "What's included",
+      "Anchor": "whats-included"
+    },
+    {
+      "Text": "Features and specifications",
+      "Anchor": "features"
+    },
+    {
+      "Text": "Setup and suitability",
+      "Anchor": "setup"
+    },
+    {
+      "Text": "Delivery",
+      "Anchor": "delivery"
+    },
+    {
+      "Text": "Cleaning, warranty, returns, and support",
+      "Anchor": "support"
+    },
+    {
+      "Text": "Customer stories and FAQs",
+      "Anchor": "stories-and-faqs"
+    }
+  ]
+}

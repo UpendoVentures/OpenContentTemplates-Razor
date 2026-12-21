@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "properties": {
+    "BackgroundColorClass": {
+      "title": "Section Background Color",
+      "type": "string",
+      "enum": [
+        "",
+        "bg-white",
+        "bg-body",
+        "bg-transparent",
+        "bg-primary",
+        "bg-secondary",
+        "bg-success",
+        "bg-danger",
+        "bg-warning",
+        "bg-info",
+        "bg-light",
+        "bg-dark",
+        "bg-primary-subtle",
+        "bg-secondary-subtle",
+        "bg-success-subtle",
+        "bg-danger-subtle",
+        "bg-warning-subtle",
+        "bg-info-subtle",
+        "bg-light-subtle",
+        "bg-dark-subtle"
+      ],
+      "default": "bg-light"
+    },
+    "AnimationLevel": {
+      "title": "Animation Level",
+      "type": "string",
+      "enum": [
+        "none",
+        "light",
+        "medium",
+        "high"
+      ],
+      "default": "light"
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "string",
+      "enum": [
+        "mt-0",
+        "mt-1",
+        "mt-2",
+        "mt-3",
+        "mt-4",
+        "mt-5",
+        "mt-auto"
+      ],
+      "default": "mt-0"
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "string",
+      "enum": [
+        "mb-0",
+        "mb-1",
+        "mb-2",
+        "mb-3",
+        "mb-4",
+        "mb-5",
+        "mb-auto"
+      ],
+      "default": "mb-0"
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "string",
+      "enum": [
+        "pt-0",
+        "pt-1",
+        "pt-2",
+        "pt-3",
+        "pt-4",
+        "pt-5",
+        "pt-auto"
+      ],
+      "default": "pt-2"
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "string",
+      "enum": [
+        "pb-0",
+        "pb-1",
+        "pb-2",
+        "pb-3",
+        "pb-4",
+        "pb-5",
+        "pb-auto"
+      ],
+      "default": "pb-2"
+    },
+    "Sticky": {
+      "title": "Sticky",
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "default": "yes"
+    },
+    "Alignment": {
+      "title": "Alignment",
+      "type": "string",
+      "enum": [
+        "start",
+        "center"
+      ],
+      "default": "start"
+    }
+  }
+}

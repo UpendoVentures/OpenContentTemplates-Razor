@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Eyebrow": {
+      "type": "string",
+      "title": "Eyebrow"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "Image": {
+      "type": "string",
+      "title": "Image"
+    },
+    "ImageAlt": {
+      "type": "string",
+      "title": "Image Alt Text"
+    },
+    "LinkText": {
+      "type": "string",
+      "title": "Link Text"
+    },
+    "LinkUrl": {
+      "type": "string",
+      "title": "Link"
+    }
+  }
+}

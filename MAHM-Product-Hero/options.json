@@ -1,0 +1,89 @@
+{
+  "helper": "A large top-of-page section with a short label, a heading, a sentence, up to two buttons, a photo, and an optional row of quick facts. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Eyebrow": {
+      "type": "text",
+      "helper": "Optional. A few words shown in a small pill above the heading, like a label.",
+      "placeholder": "Rolling Expandable Bathtub"
+    },
+    "Heading": {
+      "type": "textarea",
+      "helper": "The big heading. Keep it short and clear.",
+      "placeholder": "A rolling bathtub for bathing at the bedside"
+    },
+    "Lead": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the heading.",
+      "placeholder": "See how the expandable design works and shop online."
+    },
+    "PrimaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the main button. The button only shows when it also has a link.",
+      "placeholder": "Buy Now"
+    },
+    "PrimaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "SecondaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the second button. The button only shows when it also has a link.",
+      "placeholder": "Watch How It Works"
+    },
+    "SecondaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "SecondaryButtonIcon": {
+      "type": "text",
+      "helper": "Optional. Enter a Font Awesome icon name, such as <code>fas fa-play-circle</code> or <code>fas fa-heartbeat</code>. <a href=\"https://fontawesome.com/v5/search?ic=free-collection\" target=\"_blank\" rel=\"noopener noreferrer\">Browse free icons on FontAwesome.com</a>.",
+      "placeholder": "fas fa-play-circle"
+    },
+    "Image": {
+      "type": "image",
+      "uploadfolder": "Content/",
+      "typeahead": {
+        "Folder": "Content/"
+      },
+      "helper": "Optional. The main photo. Uploads go to Content/. A wide photo at least 1200 pixels across works best."
+    },
+    "ImageAlt": {
+      "type": "text",
+      "helper": "Important for accessibility. Describe the photo for people who cannot see it. Leave this blank only if the photo is just decoration.",
+      "placeholder": "A blue rolling bathtub beside a hospital bed"
+    },
+    "ImageCaption": {
+      "type": "text",
+      "helper": "Optional. A short line shown under the photo.",
+      "placeholder": "The tub rolls right up to the bedside."
+    },
+    "Stats": {
+      "type": "accordion",
+      "titleField": "Label",
+      "helper": "Optional. Add short facts shown in a row under the buttons. Only the first four are shown.",
+      "items": {
+        "fields": {
+          "Label": {
+            "type": "text",
+            "helper": "The name of the fact.",
+            "placeholder": "Length range"
+          },
+          "Value": {
+            "type": "text",
+            "helper": "The fact itself. Keep it short.",
+            "placeholder": "48 in. to 63 in."
+          }
+        }
+      }
+    }
+  }
+}

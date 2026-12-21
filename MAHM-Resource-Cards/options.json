@@ -1,0 +1,97 @@
+{
+  "helper": "A grid of cards for articles, videos, customer stories, and downloads. Use it for the Resources page or for a strip of related content. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The title of this section.",
+      "placeholder": "Resources"
+    },
+    "Intro": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the heading.",
+      "placeholder": "Guides, videos, and stories to help you decide."
+    },
+    "ButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on a button shown under the cards. It only shows when it also has a link.",
+      "placeholder": "View all"
+    },
+    "ButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, or type a full web address that starts with http or https."
+    },
+    "Items": {
+      "type": "accordion",
+      "titleField": "Title",
+      "helper": "Add one item for each card. An item without a title is not shown.",
+      "items": {
+        "fields": {
+          "Type": {
+            "type": "select",
+            "optionLabels": [
+              "Article",
+              "Video",
+              "Customer story",
+              "Download"
+            ],
+            "optionValues": [
+              "article",
+              "video",
+              "story",
+              "download"
+            ],
+            "removeDefaultNone": true,
+            "sort": false,
+            "helper": "Choose what kind of content this is. A small label with an icon is shown on the card."
+          },
+          "Title": {
+            "type": "text",
+            "helper": "The card title. Required. It is also the link to the content.",
+            "placeholder": "Planning your bathroom"
+          },
+          "Summary": {
+            "type": "textarea",
+            "helper": "Optional. One or two sentences about the content.",
+            "placeholder": "A short guide to what to think about before you order."
+          },
+          "Image": {
+            "type": "image",
+            "uploadfolder": "Content/",
+            "typeahead": {
+              "Folder": "Content/"
+            },
+            "helper": "Optional. Uploads go to Content/. Use a wide image at least 800 by 450 pixels."
+          },
+          "ImageAlt": {
+            "type": "text",
+            "helper": "Describe the image for people who use screen readers. Leave it empty if the image is only decoration.",
+            "placeholder": "A bright, accessible bathroom"
+          },
+          "Url": {
+            "type": "url",
+            "helper": "Where the card goes. Optional. Pick a page on this site, or type a full web address that starts with http or https. Without a link, the card is shown as plain text."
+          },
+          "LinkText": {
+            "type": "text",
+            "helper": "Optional. The words shown at the bottom of the card, such as Read more or Watch. If you leave it empty, a default is used.",
+            "placeholder": "Read more"
+          },
+          "Date": {
+            "type": "text",
+            "helper": "Optional. A date or short note shown just as you type it.",
+            "placeholder": "December 2026"
+          }
+        }
+      }
+    }
+  }
+}

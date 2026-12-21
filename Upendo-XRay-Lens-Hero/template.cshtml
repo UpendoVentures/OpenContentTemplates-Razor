@@ -1,0 +1,115 @@
+@using System
+@using System.Globalization
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    public string GetSpacingClass(object setting, string prefix, string fallback)
+    {
+        var value = setting != null ? Convert.ToString(setting).Trim() : string.Empty;
+        var allowed = new[] { "0", "1", "2", "3", "4", "5", "auto" };
+        foreach (var size in allowed)
+        {
+            if (value == prefix + "-" + size)
+            {
+                return value;
+            }
+        }
+        return fallback;
+    }
+
+    public string GetColorSchemeClass(object setting)
+    {
+        var value = setting != null ? Convert.ToString(setting).Trim() : string.Empty;
+        var allowed = new[] { "midnight-sage", "xray-cyan", "blueprint", "ember", "violet-night", "ink-paper", "sand-forest", "mono-contrast", "brand" };
+        foreach (var item in allowed)
+        {
+            if (value == item)
+            {
+                return "oc-xray-lens-hero--scheme-" + value;
+            }
+        }
+        return "oc-xray-lens-hero--scheme-midnight-sage";
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+    RegisterScript("xray-lens-hero.js");
+
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-xray-lens-hero-" + moduleId;
+    var moduleAnchor = Model.ModuleAnchor != null ? Convert.ToString(Model.ModuleAnchor).Trim() : string.Empty;
+    var eyebrow = Model.Eyebrow != null ? Convert.ToString(Model.Eyebrow) : string.Empty;
+    var heading = Model.Heading != null ? Convert.ToString(Model.Heading) : string.Empty;
+    var lensHeading = Model.LensHeading != null ? Convert.ToString(Model.LensHeading) : string.Empty;
+    var descriptionText = Model.DescriptionText != null ? Convert.ToString(Model.DescriptionText) : string.Empty;
+    var backgroundImage = Model.BackgroundImage != null ? Convert.ToString(Model.BackgroundImage).Trim() : string.Empty;
+    var primaryCtaText = Model.PrimaryCtaText != null ? Convert.ToString(Model.PrimaryCtaText) : string.Empty;
+    var primaryCtaUrl = Model.PrimaryCtaUrl != null ? Convert.ToString(Model.PrimaryCtaUrl).Trim() : string.Empty;
+    var secondaryCtaText = Model.SecondaryCtaText != null ? Convert.ToString(Model.SecondaryCtaText) : string.Empty;
+    var secondaryCtaUrl = Model.SecondaryCtaUrl != null ? Convert.ToString(Model.SecondaryCtaUrl).Trim() : string.Empty;
+    var hasPrimaryCta = !String.IsNullOrWhiteSpace(primaryCtaText) && !String.IsNullOrWhiteSpace(primaryCtaUrl);
+    var hasSecondaryCta = !String.IsNullOrWhiteSpace(secondaryCtaText) && !String.IsNullOrWhiteSpace(secondaryCtaUrl);
+    var settings = Model.Settings;
+    var colorSchemeClass = GetColorSchemeClass(settings != null ? settings.ColorScheme : null);
+    var spacingClasses = String.Join(" ", new[] {
+        GetSpacingClass(settings != null ? settings.MarginTop : null, "mt", "mt-5"),
+        GetSpacingClass(settings != null ? settings.MarginBottom : null, "mb", "mb-5"),
+        GetSpacingClass(settings != null ? settings.PaddingTop : null, "pt", "pt-5"),
+        GetSpacingClass(settings != null ? settings.PaddingBottom : null, "pb", "pb-5")
+    });
+    var hasContent = !String.IsNullOrWhiteSpace(heading) || !String.IsNullOrWhiteSpace(lensHeading);
+    var lensText = !String.IsNullOrWhiteSpace(lensHeading) ? lensHeading : heading;
+}
+
+@if (!String.IsNullOrWhiteSpace(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+@if (hasContent)
+{
+    <section id="@sectionId" class="oc-xray-lens-hero @colorSchemeClass @spacingClasses" aria-labelledby="@(sectionId)-heading" data-oc-xlh-root>
+        @if (!String.IsNullOrWhiteSpace(backgroundImage))
+        {
+            <img class="oc-xray-lens-hero__image" src="@backgroundImage" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+        }
+        <div class="oc-xray-lens-hero__shade" aria-hidden="true"></div>
+        <div class="oc-xray-lens-hero__content container-xxl px-3 px-md-4">
+            @if (!String.IsNullOrWhiteSpace(eyebrow))
+            {
+                <p class="oc-xray-lens-hero__eyebrow">@eyebrow</p>
+            }
+            <h1 id="@(sectionId)-heading" class="oc-xray-lens-hero__heading">@heading</h1>
+            @if (!String.IsNullOrWhiteSpace(descriptionText))
+            {
+                <div class="oc-xray-lens-hero__description">@Html.Raw(TemplateHelper.RenderRichTextHtml(descriptionText))</div>
+            }
+            @if (hasPrimaryCta || hasSecondaryCta)
+            {
+                <div class="oc-xray-lens-hero__actions">
+                    @if (hasPrimaryCta)
+                    {
+                        <a class="btn btn-primary oc-xray-lens-hero__button oc-xray-lens-hero__button--primary" href="@primaryCtaUrl">@primaryCtaText</a>
+                    }
+                    @if (hasSecondaryCta)
+                    {
+                        <a class="btn oc-xray-lens-hero__button oc-xray-lens-hero__button--secondary" href="@secondaryCtaUrl">@secondaryCtaText</a>
+                    }
+                </div>
+            }
+        </div>
+        <div class="oc-xray-lens-hero__lens" data-oc-xlh-lens aria-hidden="true">
+            <div class="oc-xray-lens-hero__lens-content">
+                @if (!String.IsNullOrWhiteSpace(eyebrow))
+                {
+                    <p class="oc-xray-lens-hero__eyebrow">@eyebrow</p>
+                }
+                <span class="oc-xray-lens-hero__lens-heading">@lensText</span>
+            </div>
+        </div>
+        <p class="visually-hidden" data-oc-xlh-help>Move your pointer over this hero to explore the alternate headline. Your device motion settings are respected.</p>
+    </section>
+}
