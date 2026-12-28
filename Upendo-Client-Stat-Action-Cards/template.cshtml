@@ -14,6 +14,8 @@
     var eyebrow = Convert.ToString(Model.SectionEyebrow);
     var eyebrowColor = String.IsNullOrWhiteSpace(Convert.ToString(Model.SectionEyebrowColor)) ? "text-body-secondary" : Convert.ToString(Model.SectionEyebrowColor);
     var description = Convert.ToString(Model.SectionDescription);
+    var hiddenHeading = Convert.ToString(Model.SectionAriaLabel);
+    if (String.IsNullOrWhiteSpace(hiddenHeading)) { hiddenHeading = "Website activity"; }
     var footer = Convert.ToString(Model.SectionFooter);
     var alerts = new ArrayList();
     var alertValues = Model.Alerts as IEnumerable;
@@ -109,7 +111,7 @@
             }
             else
             {
-                <h2 id="oc-client-stat-heading-@Dnn.Module.ModuleID" class="visually-hidden">@Html.Raw(Convert.ToString(Model.SectionAriaLabel))</h2>
+                <h2 id="oc-client-stat-heading-@Dnn.Module.ModuleID" class="visually-hidden">@hiddenHeading</h2>
             }
             @if (!String.IsNullOrWhiteSpace(description))
             {
@@ -117,7 +119,7 @@
             }
         </div>
         <div class="oc-dashboard-statuses">
-            <button type="button" class="oc-brand-identity" data-brand-identity data-script="/DesktopModules/Upendo.OpenContentHelper/Scripts/brand-pdf/UpendoBrandPdf.umd.min.js" data-endpoint="/DesktopModules/OpenContentHelper/API/BrandIdentity/GetPdfData" aria-label="Brand Identity: download your brand PDF" hidden>
+            <button type="button" class="btn oc-brand-identity" data-brand-identity data-script="/DesktopModules/Upendo.OpenContentHelper/Scripts/brand-pdf/UpendoBrandPdf.umd.min.js" data-endpoint="/DesktopModules/OpenContentHelper/API/BrandIdentity/GetPdfData" aria-label="Brand Identity: download your brand PDF" hidden>
                 <span class="oc-brand-identity-mark" aria-hidden="true"><span class="oc-brand-identity-swatch"></span><span class="oc-brand-identity-swatch"></span><span class="oc-brand-identity-swatch"></span></span>
                 <span class="oc-brand-identity-copy"><strong>Brand Identity</strong><span data-brand-identity-hint>Download PDF</span></span>
                 <span class="oc-brand-identity-arrow fas fa-arrow-down" aria-hidden="true"></span>
@@ -152,7 +154,7 @@
     <div id="oc-client-stat-grid-@Dnn.Module.ModuleID" class="oc-dashboard-grid" data-dashboard-grid data-module-id="@Dnn.Module.ModuleID" data-tab-id="@Dnn.Module.TabID" data-endpoint="/DesktopModules/OpenContentHelper/API/ClientDashboard/GetSummary" aria-live="polite">
         <div class="oc-dashboard-loading" data-dashboard-loading><span class="placeholder"></span><span class="placeholder"></span><span class="placeholder"></span></div>
     </div>
-    <div class="oc-dashboard-expander-wrap d-none" data-dashboard-expander-wrap><button type="button" class="oc-dashboard-expander" data-dashboard-expander aria-expanded="false"><span class="me-2 fa fa-chevron-down" aria-hidden="true"></span><span data-dashboard-expander-label>Expand to see more activity tiles</span></button></div>
+    <div class="oc-dashboard-expander-wrap d-none" data-dashboard-expander-wrap><button type="button" class="btn oc-dashboard-expander" data-dashboard-expander aria-expanded="false"><span class="fa fa-chevron-down" aria-hidden="true"></span><span data-dashboard-expander-label>Expand to see more activity tiles</span></button></div>
     @if (!String.IsNullOrWhiteSpace(footer))
     {
         <footer class="oc-dashboard-footer">@Html.Raw(footer)</footer>
@@ -281,9 +283,7 @@
 
 <script>
 (function () {
-    var script = document.currentScript;
-    var root = script && script.previousElementSibling;
-    if (!root || !root.hasAttribute('data-dashboard-grid')) root = document.querySelector('[data-dashboard-grid]');
+    var root = document.getElementById('oc-client-stat-grid-@Dnn.Module.ModuleID');
     if (!root || root.dataset.loaded === 'true') return;
     root.dataset.loaded = 'true';
     var section = root.closest('.oc-client-stat-cards');
@@ -298,6 +298,7 @@
     var tabId = root.getAttribute('data-tab-id');
     var endpoint = root.getAttribute('data-endpoint');
     var expanded = false;
+    var dashboardCards = [];
     var metadata = {
         membership:{icon:'fa-id-card',className:'membership',action:'Review membership'},
         directory:{icon:'fa-address-book',className:'directory',action:'Review updates'},
@@ -329,7 +330,7 @@
         if (!newsletterStatus) return;
         newsletterStatus.classList.toggle('is-connected', connected);
         newsletterStatus.querySelector('[data-newsletter-status-title]').textContent = connected ? 'Newsletter: ' + (provider || 'Newsletter') : 'Newsletter not Connected';
-        newsletterStatus.setAttribute('aria-label', connected ? 'Newsletter status: connected' : 'Newsletter status: not connected');
+        newsletterStatus.setAttribute('aria-label', connected ? 'Newsletter: ' + (provider || 'Newsletter') + ' (connected, opens in a new tab)' : 'Newsletter not Connected');
         newsletterStatus.href = connected ? '/subscribe' : 'mailto:solutions@upendoventures.com?subject=runsonUpendo%20Newsletter%20Selection%20Request';
         if (connected) {
             newsletterStatus.target = '_blank';
@@ -343,7 +344,7 @@
         if (!status) return;
         status.classList.toggle('is-connected', connected);
         status.querySelector('[data-crm-status-title]').textContent = connected ? 'CRM Connected' : 'CRM not Connected';
-        status.setAttribute('aria-label', connected ? 'CRM status: connected' : 'CRM status: not connected');
+        status.setAttribute('aria-label', connected ? 'CRM Connected' : 'CRM not Connected');
     }
     function loadBrandPdfScript(src) {
         if (window.UpendoBrandPdf) return Promise.resolve(window.UpendoBrandPdf);
@@ -385,15 +386,15 @@
             });
     }
     if (brandButton) brandButton.addEventListener('click', downloadBrandIdentity);
-    expander.addEventListener('click', function () { expanded = !expanded; render(window.__ocDashboardCards || []); });
+    expander.addEventListener('click', function () { expanded = !expanded; render(dashboardCards); });
     fetch(endpoint, {credentials:'same-origin', headers:{'Accept':'application/json', 'moduleid':moduleId, 'tabid':tabId}})
         .then(function (response) { if (!response.ok) throw new Error('Dashboard request failed.'); return response.json(); })
         .then(function (payload) {
-            window.__ocDashboardCards = payload.Cards || payload.cards || [];
+            dashboardCards = payload.Cards || payload.cards || [];
             updateNewsletterStatus(payload.NewsletterConnected === true || payload.newsletterConnected === true, payload.NewsletterProvider || payload.newsletterProvider);
             updateCrmStatus(payload.CrmConnected === true || payload.crmConnected === true);
             if (brandButton) brandButton.hidden = !(payload.BrandIdentityAvailable === true || payload.brandIdentityAvailable === true);
-            render(window.__ocDashboardCards);
+            render(dashboardCards);
         })
         .catch(function () { root.innerHTML = '<div class="oc-dashboard-error" role="alert">Dashboard activity is temporarily unavailable. Please try again later.</div>'; });
 }());

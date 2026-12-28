@@ -1,0 +1,231 @@
+/* Upendo-Dashboard-Header, for Porto (Bootstrap 5.0) and runsonUpendo (Bootstrap 5.3) themes.
+
+   The theme supplies the font and the button color (.btn-primary). This file supplies size, spacing, and shape,
+   because the themes disagree on those. Do not use --bs-primary here: Porto leaves it at Bootstrap's default blue.
+   Selectors are doubled up on purpose so a theme's .btn rules do not change the layout. */
+
+.oc-dash-header,
+.oc-dash-header *,
+.oc-dash-header *::before,
+.oc-dash-header *::after {
+    box-sizing: border-box;
+}
+
+.oc-dash-header {
+    container: oc-dash-header / inline-size;
+}
+
+/* ---------- Referral notice ---------- */
+
+.oc-dash-header .oc-dash-header__notice.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+}
+
+.oc-dash-header .oc-dash-header__notice-icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.oc-dash-header .oc-dash-header__notice-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    min-width: 0;
+}
+
+.oc-dash-header .oc-dash-header__notice-text {
+    flex: 1 1 20rem;
+    min-width: 0;
+    margin: 0;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.oc-dash-header .oc-dash-header__notice.alert .btn-close {
+    position: static;
+    flex: none;
+    box-sizing: content-box;
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    padding: 0.5rem;
+}
+
+/* ---------- Welcome panel ---------- */
+
+.oc-dash-header .oc-dash-header__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.25rem;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.oc-dash-header .oc-dash-header__summary {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.oc-dash-header .oc-dash-header__title.oc-dash-header__title {
+    margin: 0 0 0.25rem;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: normal;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+.oc-dash-header .oc-dash-header__meta.oc-dash-header__meta {
+    margin: 0;
+    color: #5c636a;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.oc-dash-header .oc-dash-header__title i,
+.oc-dash-header .oc-dash-header__meta i {
+    width: 1.25em;
+    margin: 0 0.375rem 0 0;
+    font-size: 1em;
+    text-align: center;
+}
+
+/* ---------- Buttons: shared by the notice and the group ---------- */
+
+.oc-dash-header .oc-dash-header__btn.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.oc-dash-header .oc-dash-header__btn.btn i {
+    flex: none;
+    width: 1.25em;
+    margin: 0;
+    color: inherit;
+    font-size: 1em;
+    line-height: 1;
+    text-align: center;
+}
+
+/* ---------- Connected button group ---------- */
+
+.oc-dash-header .oc-dash-header__actions {
+    display: inline-flex;
+    max-width: 100%;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.15);
+}
+
+.oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn {
+    position: relative;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn:first-child {
+    border-start-start-radius: 0.5rem;
+    border-end-start-radius: 0.5rem;
+}
+
+.oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn:last-child {
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+}
+
+/* The divider uses the button's own text color, so it shows on light and dark theme colors. */
+.oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn + .oc-dash-header__btn::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: auto;
+    background: currentColor;
+    opacity: 0.3;
+}
+
+/* The ring sits inside the button so the neighboring buttons do not cover it. */
+.oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+    box-shadow: none;
+}
+
+/* ---------- Medium: one full-width row, with each icon above its label ---------- */
+
+@container oc-dash-header (max-width: 780px) {
+    .oc-dash-header .oc-dash-header__actions {
+        display: flex;
+        width: 100%;
+    }
+
+    .oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn {
+        flex: 1 1 auto;
+        flex-direction: column;
+        padding: 0.625rem 0.5rem;
+        white-space: normal;
+    }
+}
+
+/* ---------- Narrow: the group stays connected, stacked top to bottom ---------- */
+
+@container oc-dash-header (max-width: 620px) {
+    .oc-dash-header .oc-dash-header__actions {
+        flex-direction: column;
+    }
+
+    .oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 0.5rem 0.75rem;
+        text-align: start;
+    }
+
+    .oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn:first-child {
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+
+    .oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn:last-child {
+        border-radius: 0 0 0.5rem 0.5rem;
+    }
+
+    .oc-dash-header .oc-dash-header__actions .oc-dash-header__btn.btn + .oc-dash-header__btn::before {
+        inset-block: 0 auto;
+        inset-inline: 0;
+        width: auto;
+        height: 1px;
+    }
+}

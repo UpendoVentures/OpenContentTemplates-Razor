@@ -2,7 +2,10 @@
 @using DotNetNuke.Entities.Controllers
 @using DotNetNuke.Common
 @using System
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
 @{
+    RegisterStyleSheet("template.css");
+
     // Read HostSettings directly (no local function)
     var ticketsUrlRaw   = HostController.Instance.GetString("Upendo.Support.TicketsUrl", string.Empty);
     var supportEmailRaw = HostController.Instance.GetString("Upendo.Support.Email", string.Empty);
@@ -67,7 +70,7 @@
     var voiceMemoUrl = "https://runsonupendo.com/resources/support/voice-memo?email=" + Uri.EscapeDataString(userEmail);
 
     var hdrId = "support-header-" + (user != null ? user.UserID.ToString() : DateTime.UtcNow.Ticks.ToString());
-    var referLink = "mailto:?cc=solutions@upendoventures.com&subject=Quick%20intro%3A%20Will%20at%20Upendo%20Ventures&amp;body=Hi%20%5BFriend%E2%80%99s%20first%20name%5D%2C%0D%0A%0D%0AThought%20of%20you%20for%20this.%20I%20work%20with%20Upendo%20Ventures%20(local%2C%20small-business%20friendly).%20They%20help%20with%20websites%2C%20support%2C%20and%20everyday%20tech%20questions.%0D%0A%0D%0AIf%20you%20decide%20to%20sign%20up%2C%20you%E2%80%99ll%20also%20get%2015%25%20off%20their%20site%20migration%20service%20with%20the%20code%3A%20FRIENDSOFUPENDO.%0D%0A%0D%0AThanks!%0D%0A%5BYour%20name%5D";
+    var referLink = "mailto:?cc=solutions@upendoventures.com&subject=Quick%20intro%3A%20Will%20at%20Upendo%20Ventures&body=Hi%20%5BFriend%E2%80%99s%20first%20name%5D%2C%0D%0A%0D%0AThought%20of%20you%20for%20this.%20I%20work%20with%20Upendo%20Ventures%20(local%2C%20small-business%20friendly).%20They%20help%20with%20websites%2C%20support%2C%20and%20everyday%20tech%20questions.%0D%0A%0D%0AIf%20you%20decide%20to%20sign%20up%2C%20you%E2%80%99ll%20also%20get%2015%25%20off%20their%20site%20migration%20service%20with%20the%20code%3A%20FRIENDSOFUPENDO.%0D%0A%0D%0AThanks!%0D%0A%5BYour%20name%5D";
 }
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -81,103 +84,102 @@
   <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
 </symbol>
 </svg>
-<div class="alert alert-success mb-5 d-flex align-items-center justify-content-between" role="alert">
-  <div>
-    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Info:">
-      <use xlink:href="#info-fill"/>
-    </svg>
-    Know of someone who could also benefit from our services? If you 
+<div class="oc-dash-header">
+<div class="alert alert-success oc-dash-header__notice" role="alert">
+  <svg class="bi oc-dash-header__notice-icon" width="24" height="24" role="img" aria-label="Info:">
+    <use xlink:href="#info-fill"/>
+  </svg>
+  <div class="oc-dash-header__notice-body">
+    <p class="oc-dash-header__notice-text">Know of someone who could also benefit from our services? If you 
     <a href="@referLink" class="alert-link track-client" data-plugin-tooltip="tooltip" data-toggle="tooltip" data-placement="top" title="Click here to make referring a colleague to us super-easy!">refer them</a> and they become a client, 
-    we'll give you <strong>a month of service free!</strong><br />  
-    <a href="@referLink" class="btn btn-sm btn-primary btn-outline mx-5 mt-2 track-client" data-plugin-tooltip="tooltip" data-toggle="tooltip" data-placement="top" 
-      title="Click here for a prefilled email to make referring to us super easy!"><i class="fas fa-envelope me-2" aria-hidden="true"></i>Refer a Friend</a>
+    we'll give you <strong>a month of service free!</strong></p>
+    <a href="@referLink" class="btn btn-primary btn-outline oc-dash-header__btn track-client" data-plugin-tooltip="tooltip" data-toggle="tooltip" data-placement="top" 
+      title="Click here for a prefilled email to make referring to us super easy!"><i class="fas fa-envelope" aria-hidden="true"></i>Refer a Friend</a>
   </div>
 
-  <button type="button" class="btn-close ms-3" data-bs-dismiss="alert" aria-label="Close"></button>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
 
-
-<section class="mb-0 p-3 pb-0" aria-labelledby="@hdrId">
-  <div class="card shadow-sm border-0">
-    <div class="card-body d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 text-dark">
-      <div class="flex-grow-1">
-        <h1 id="@hdrId" class="h5 mb-1 heading-primary">
-          <i class="fas fa-heart me-2 text-danger" aria-hidden="true"></i>
+<section aria-labelledby="@hdrId">
+    <div class="oc-dash-header__panel text-dark">
+      <div class="oc-dash-header__summary">
+        <h1 id="@hdrId" class="h5 heading-primary oc-dash-header__title">
+          <i class="fas fa-heart text-danger" aria-hidden="true"></i>
           Welcome back, <span class="fw-bold">@displayName</span>
         </h1>
-        <p class="mb-0 text-muted">
-          <i class="far fa-clock me-2" aria-hidden="true"></i>
+        <p class="oc-dash-header__meta">
+          <i class="far fa-clock" aria-hidden="true"></i>
           Last visit: <span aria-live="polite">@lastVisitText</span>
         </p>
       </div>
 
-      <div class="ms-md-auto d-flex flex-wrap gap-2" role="group" aria-label="Support quick links">
+      <div class="oc-dash-header__actions" role="group" aria-label="Support quick links">
 
         @if (!(string.IsNullOrEmpty(supportEmail) || supportEmail.Trim().Length == 0))
         {
-          <a class="btn btn-sm btn-primary track-client" 
+          <a class="btn btn-primary oc-dash-header__btn track-client" 
              href="mailto:@supportEmail?subject=@domainName: Support Inquiry" 
-             aria-label="Email support at @supportEmail"
+             aria-label="Email Support at @supportEmail"
              data-bs-toggle="tooltip" data-bs-placement="top"
              title="Email our support team directly for help.">
-            <i class="far fa-envelope me-2" aria-hidden="true"></i>Email Support
+            <i class="far fa-envelope" aria-hidden="true"></i>Email Support
           </a>
         }
         else
         {
-          <button type="button" class="btn btn-sm btn-secondary track-client" disabled="disabled" aria-disabled="true"
+          <button type="button" class="btn btn-primary oc-dash-header__btn track-client" disabled="disabled" aria-disabled="true"
                   data-bs-toggle="tooltip" data-bs-placement="top"
                   title="Support email is not configured. Please contact your administrator.">
-            <i class="far fa-envelope me-2" aria-hidden="true"></i>Support email not configured
+            <i class="far fa-envelope" aria-hidden="true"></i>Support email not configured
           </button>
         }
 
-        <a class="btn btn-sm btn-primary track-client" 
+        <a class="btn btn-primary oc-dash-header__btn track-client" 
            href="@voiceMemoUrl"
            target="_blank" rel="noopener noreferrer" 
-           aria-label="Send a voice memo to Upendo Support"
+           aria-label="Send Voice Memo to Upendo Support (opens in a new tab)"
            data-bs-toggle="tooltip" data-bs-placement="top"
            title="Send a voice memo to us right away">
-          <i class="fas fa-microphone me-2" aria-hidden="true"></i>Send Voice Memo
+          <i class="fas fa-microphone" aria-hidden="true"></i>Send Voice Memo
         </a>
 
-        <a class="btn btn-sm btn-secondary track-client" 
+        <a class="btn btn-primary oc-dash-header__btn track-client" 
            href="https://upendoventures.com/schedule-us" 
            target="_blank" rel="noopener noreferrer" 
-           aria-label="Schedule a meeting w/ Upendo Support"
+           aria-label="Need to Meet? Schedule a meeting with Upendo Support (opens in a new tab)"
            data-bs-toggle="tooltip" data-bs-placement="top"
            title="Schedule a meeting with us right away">
-          <i class="far fa-calendar-alt me-2" aria-hidden="true"></i>Need to Meet?
+          <i class="far fa-calendar-alt" aria-hidden="true"></i>Need to Meet?
         </a>
 
         <!--
-        <a class="btn btn-sm btn-primary track-client" href="@ticketsUrl" target="_blank" rel="noopener" 
+        <a class="btn btn-primary oc-dash-header__btn track-client" href="@ticketsUrl" target="_blank" rel="noopener" 
            aria-label="Open My Tickets in a new tab"
            data-bs-toggle="tooltip" data-bs-placement="top"
            title="Create or manage your support tickets.">
-          <i class="fas fa-ticket-alt me-2" aria-hidden="true"></i>New Ticket
+          <i class="fas fa-ticket-alt" aria-hidden="true"></i>New Ticket
         </a>
         -->
 
-        <a class="btn btn-sm btn-secondary track-client" 
+        <a class="btn btn-primary oc-dash-header__btn track-client" 
            href="https://swisstransfer.com/" 
            target="_blank" rel="noopener noreferrer" 
-           aria-label="Send files via SwissTransfer"
+           aria-label="Send Files via SwissTransfer (opens in a new tab)"
            data-bs-toggle="tooltip" data-bs-placement="top"
            title="Securely send us files through SwissTransfer.">
-          <i class="fas fa-file-upload me-2" aria-hidden="true"></i>Send Files
+          <i class="fas fa-file-upload" aria-hidden="true"></i>Send Files
         </a>
 
-        <a class="btn btn-sm btn-secondary" 
+        <a class="btn btn-primary oc-dash-header__btn" 
            href="@docsUrl" target="_blank" rel="noopener noreferrer" 
-           aria-label="View documentation in a new tab"
+           aria-label="Documentation (opens in a new tab)"
            data-bs-toggle="tooltip" data-bs-placement="top"
            title="Browse our documentation to find answers quickly.">
-          <i class="fas fa-book me-2" aria-hidden="true"></i>Documentation
+          <i class="fas fa-book" aria-hidden="true"></i>Documentation
         </a>
       </div>
     </div>
-  </div>
 
   <hr class="my-4" />
 </section>
+</div>
