@@ -1,0 +1,35 @@
+{
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Heading": {
+      "type": "wysihtml",
+      "helper": "Enter the heading. Keep it short and clear. You can make some words bold or italic."
+    },
+    "SubHeading": {
+      "type": "text",
+      "helper": "Optional. Enter a short line to show below the heading."
+    },
+    "Label": {
+      "type": "text",
+      "helper": "Optional. Enter one to three words to show in small text above the heading, such as a topic or category.",
+      "placeholder": "Our Services"
+    },
+    "Icon": {
+      "type": "text",
+      "placeholder": "fas fa-heartbeat",
+      "helper": "Optional. Enter a Font Awesome icon name, such as <code>fas fa-heartbeat</code>, to show it before the heading. If the name is not written this way, no icon shows. <a href=\"https://fontawesome.com/v5/search?ic=free-collection\" target=\"_blank\" rel=\"noopener noreferrer\">Browse free icons on FontAwesome.com</a>."
+    },
+    "Url": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, or type a full web address that starts with http or https. The heading becomes a link. Links to other sites open in a new tab. If the address is not valid, the heading shows without a link."
+    }
+  }
+}

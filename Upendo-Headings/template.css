@@ -1,0 +1,235 @@
+/* Upendo-Heading: a heading with an optional label, icon, link, subtitle, and line.
+   Selectors are doubled up on purpose so the theme's heading and paragraph styles do not change the layout.
+   Font, size, and color come from the theme unless a setting changes them. */
+
+/* ---------- Layout ---------- */
+
+.oc-heading,
+.oc-heading *,
+.oc-heading *::before,
+.oc-heading *::after {
+    box-sizing: border-box;
+}
+
+.oc-heading {
+    position: relative;
+    width: 100%;
+}
+
+.oc-heading__card {
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.oc-heading__card.is-card {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+.oc-heading__card.is-align-start { text-align: start; }
+.oc-heading__card.is-align-center { text-align: center; }
+.oc-heading__card.is-align-end { text-align: end; }
+
+/* ---------- Heading ---------- */
+
+.oc-heading .oc-heading__card .oc-heading__title {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: inherit;
+    text-wrap: balance;
+}
+
+.oc-heading .oc-heading__card .oc-heading__title.is-case-as-typed { text-transform: none; }
+.oc-heading .oc-heading__card .oc-heading__title.is-case-uppercase { text-transform: uppercase; }
+.oc-heading .oc-heading__card .oc-heading__title.is-case-capitalize { text-transform: capitalize; }
+
+.oc-heading__icon {
+    margin-inline-end: 0.25em;
+}
+
+.oc-heading .oc-heading__card .oc-heading__title .oc-heading__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.oc-heading .oc-heading__card .oc-heading__title .oc-heading__link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.15em;
+}
+
+.oc-heading .oc-heading__card .oc-heading__title .oc-heading__link:focus-visible {
+    border-radius: 0.125rem;
+    outline: 2px solid currentColor;
+    outline-offset: 0.25rem;
+}
+
+/* ---------- Label and subtitle ---------- */
+
+.oc-heading .oc-heading__card .oc-heading__label {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-align: inherit;
+    text-transform: uppercase;
+}
+
+.oc-heading .oc-heading__card .oc-heading__subtitle {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    text-align: inherit;
+}
+
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-size-small { font-size: 0.875rem; }
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-size-normal { font-size: 1rem; }
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-size-large { font-size: 1.25rem; }
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-size-extra-large { font-size: 1.5rem; }
+
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-space-tight { margin-top: 0.25rem; }
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-space-normal { margin-top: 0.75rem; }
+.oc-heading .oc-heading__card .oc-heading__subtitle.is-space-roomy { margin-top: 1.5rem; }
+
+/* ---------- Line ---------- */
+
+.oc-heading__row {
+    --oc-heading-line-color: var(--bs-border-color, #dee2e6);
+    --oc-heading-line-size: 1px;
+}
+
+/* Soft gray can disappear on a colored background, so the line follows the text there. */
+.oc-heading.has-tone .oc-heading__row,
+.oc-heading__card.has-tone .oc-heading__row {
+    --oc-heading-line-color: currentColor;
+}
+
+.oc-heading .oc-heading__card .oc-heading__row.oc-heading-color {
+    --oc-heading-line-color: var(--oc-heading-color);
+}
+
+.oc-heading__row.is-line-bold { --oc-heading-line-size: 3px; }
+.oc-heading__row.is-line-bolder { --oc-heading-line-size: 5px; }
+
+.oc-heading__row.is-line-bottom {
+    padding-bottom: 0.625rem;
+    border-bottom: var(--oc-heading-line-size) solid var(--oc-heading-line-color);
+}
+
+/* A double line needs at least 3px to show both lines. */
+.oc-heading__row.is-line-bottom-double {
+    padding-bottom: 0.625rem;
+    border-bottom: calc(var(--oc-heading-line-size) + 2px) double var(--oc-heading-line-color);
+}
+
+.oc-heading__row.is-line-middle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.oc-heading__row.is-line-middle::before,
+.oc-heading__row.is-line-middle::after {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    border-top: var(--oc-heading-line-size) solid var(--oc-heading-line-color);
+    content: "";
+}
+
+.is-align-start > .oc-heading__row.is-line-middle::before,
+.is-align-end > .oc-heading__row.is-line-middle::after {
+    content: none;
+}
+
+/* ---------- Colors ---------- */
+
+.oc-heading-color--primary { --oc-heading-color: var(--bs-primary, #0d6efd); }
+.oc-heading-color--secondary { --oc-heading-color: var(--bs-secondary, #6c757d); }
+.oc-heading-color--tertiary { --oc-heading-color: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+.oc-heading-color--quaternary { --oc-heading-color: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+.oc-heading-color--success { --oc-heading-color: var(--bs-success, #198754); }
+.oc-heading-color--danger { --oc-heading-color: var(--bs-danger, #dc3545); }
+.oc-heading-color--warning { --oc-heading-color: var(--bs-warning, #ffc107); }
+.oc-heading-color--info { --oc-heading-color: var(--bs-info, #0dcaf0); }
+.oc-heading-color--light { --oc-heading-color: var(--bs-light, #f8f9fa); }
+.oc-heading-color--dark { --oc-heading-color: var(--bs-dark, #212529); }
+
+/* On a colored background, text follows the readable text color instead of the theme's heading color. */
+.has-tone :is(.oc-heading__title, .oc-heading__label, .oc-heading__subtitle):is(.oc-heading__title, .oc-heading__label, .oc-heading__subtitle) {
+    color: inherit;
+}
+
+/* A color picked in the settings always wins. */
+.oc-heading .oc-heading__card :is(.oc-heading__title, .oc-heading__label, .oc-heading__subtitle, .oc-heading__icon).oc-heading-color {
+    color: var(--oc-heading-color);
+}
+
+/* ---------- Background colors ---------- */
+
+/* Theme and shared portal colors that Bootstrap does not include. */
+:is(.oc-heading, .oc-heading__card).bg-primary-scoped { background-color: var(--primary, var(--bs-primary, #0d6efd)); }
+:is(.oc-heading, .oc-heading__card).bg-secondary-scoped { background-color: var(--secondary, var(--bs-secondary, #6c757d)); }
+:is(.oc-heading, .oc-heading__card).bg-tertiary { background-color: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+:is(.oc-heading, .oc-heading__card).bg-quaternary { background-color: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+:is(.oc-heading, .oc-heading__card).bg-h5 { background-color: var(--h5-color, #383f48); }
+:is(.oc-heading, .oc-heading__card).bg-h6 { background-color: var(--h6-color, #383f48); }
+:is(.oc-heading, .oc-heading__card).bg-off-white { background-color: #f8f7f3; }
+:is(.oc-heading, .oc-heading__card).bg-warm-white { background-color: #f7f3ed; }
+:is(.oc-heading, .oc-heading__card).bg-cream { background-color: #f4efe6; }
+:is(.oc-heading, .oc-heading__card).bg-soft-beige { background-color: #e9ddd1; }
+:is(.oc-heading, .oc-heading__card).bg-sand { background-color: #ddd0bf; }
+:is(.oc-heading, .oc-heading__card).bg-light-sage { background-color: #dfe8dd; }
+:is(.oc-heading, .oc-heading__card).bg-sage { background-color: #b8c6b1; }
+:is(.oc-heading, .oc-heading__card).bg-pale-green { background-color: #e5eee3; }
+:is(.oc-heading, .oc-heading__card).bg-mist { background-color: #edf1ef; }
+:is(.oc-heading, .oc-heading__card).bg-soft-gray { background-color: #f1f1ee; }
+:is(.oc-heading, .oc-heading__card).bg-forest-green { background-color: #173f35; }
+
+/* Fallbacks for themes built on a Bootstrap version without these classes. */
+:is(.oc-heading, .oc-heading__card).bg-black { background-color: #000; }
+:is(.oc-heading, .oc-heading__card).bg-primary-subtle { background-color: var(--bs-primary-bg-subtle, #cfe2ff); }
+:is(.oc-heading, .oc-heading__card).bg-secondary-subtle { background-color: var(--bs-secondary-bg-subtle, #e2e3e5); }
+:is(.oc-heading, .oc-heading__card).bg-success-subtle { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+:is(.oc-heading, .oc-heading__card).bg-danger-subtle { background-color: var(--bs-danger-bg-subtle, #f8d7da); }
+:is(.oc-heading, .oc-heading__card).bg-warning-subtle { background-color: var(--bs-warning-bg-subtle, #fff3cd); }
+:is(.oc-heading, .oc-heading__card).bg-info-subtle { background-color: var(--bs-info-bg-subtle, #cff4fc); }
+:is(.oc-heading, .oc-heading__card).bg-light-subtle { background-color: var(--bs-light-bg-subtle, #fcfcfd); }
+:is(.oc-heading, .oc-heading__card).bg-dark-subtle { background-color: var(--bs-dark-bg-subtle, #ced4da); }
+
+/* Bootstrap's text-bg-* classes use !important and win over these when they apply. */
+.has-tone--dark:is(.oc-heading, .oc-heading__card) {
+    color: #fff;
+}
+
+.has-tone--light:is(.oc-heading, .oc-heading__card) {
+    color: #212529;
+}
+
+.has-tone--auto:is(.oc-heading, .oc-heading__card) {
+    color: var(--bs-body-color, #212529);
+}
+
+/* Each theme defines these colors, and some are light. Pick black or white text from the color itself. */
+@supports (color: oklch(from red l c h)) {
+    :is(.oc-heading, .oc-heading__card):is(.bg-primary-scoped, .bg-secondary-scoped, .bg-tertiary, .bg-quaternary) {
+        color: oklch(from var(--oc-heading-background) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+    }
+
+    .bg-primary-scoped:is(.oc-heading, .oc-heading__card) { --oc-heading-background: var(--primary, var(--bs-primary, #0d6efd)); }
+    .bg-secondary-scoped:is(.oc-heading, .oc-heading__card) { --oc-heading-background: var(--secondary, var(--bs-secondary, #6c757d)); }
+    .bg-tertiary:is(.oc-heading, .oc-heading__card) { --oc-heading-background: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+    .bg-quaternary:is(.oc-heading, .oc-heading__card) { --oc-heading-background: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-heading .oc-heading__card.oc-heading__card {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
