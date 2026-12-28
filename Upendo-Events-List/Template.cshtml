@@ -8,6 +8,7 @@
 @using Upendo.Libraries.RunsOnUpendoCore.Features.Events
 @using Upendo.Libraries.RunsOnUpendoCore.Features.Events.Helpers
 @using Upendo.Libraries.RunsOnUpendoCore.Features.Events.Models
+@using Upendo.Libraries.RunsOnUpendoCore.Features.Events.Notifications
 @using Upendo.Libraries.RunsOnUpendoCore.Helpers
 @inherits Satrabel.OpenContent.Components.OpenContentWebPage
 
@@ -156,6 +157,11 @@
     bool showTopCategories = true;
     bool showTopTags = true;
     bool showTopOrganizers = true;
+    EventNotificationOptions notificationOptions = new EventNotificationOptions
+    {
+        ModuleId = Dnn.Module.ModuleID,
+        TabId = Dnn.Module.TabID
+    };
 
     if (Model != null)
     {
@@ -204,6 +210,27 @@
                 showTopOrganizers = parsed;
             }
         }
+
+        if (Model.OfferNotifications != null)
+        {
+            bool parsed;
+            if (bool.TryParse(Convert.ToString(Model.OfferNotifications), out parsed))
+            {
+                notificationOptions.IsOffered = parsed;
+            }
+        }
+
+        if (Model.NotificationSnoozeDays != null)
+        {
+            int parsedSnoozeDays;
+            if (int.TryParse(Convert.ToString(Model.NotificationSnoozeDays), out parsedSnoozeDays) && parsedSnoozeDays >= 0)
+            {
+                notificationOptions.SnoozeDays = parsedSnoozeDays;
+            }
+        }
+
+        notificationOptions.PromptTitle = Convert.ToString(Model.NotificationPromptTitle);
+        notificationOptions.PromptText = Convert.ToString(Model.NotificationPromptText);
     }
 
     var httpRequest = HttpContext.Current != null ? HttpContext.Current.Request : null;
@@ -266,6 +293,10 @@
     string sectionHeading = GetSectionHeading(request);
     string resultsSummary = GetResultsSummary(results);
 
+    notificationOptions.ListPagePath = listPagePath;
+    notificationOptions.DetailPagePath = detailPagePath;
+    string notificationButton = EventNotifications.Render(notificationOptions);
+
     RegisterStyleSheet("template.css");
 }
 
@@ -273,6 +304,10 @@
     <div class="row mb-4">
         <h1 class="mb-2">@sectionHeading</h1>
         <p class="text-secondary mb-0">@resultsSummary</p>
+        @if (!string.IsNullOrEmpty(notificationButton))
+        {
+            <div class="mt-2">@Html.Raw(notificationButton)</div>
+        }
     </div>
     @if (canAddEvent)
     {

@@ -30,6 +30,27 @@
       "title": "Show Top Organizers",
       "type": "boolean",
       "default": true
+    },
+    "OfferNotifications": {
+      "title": "Offer Browser Notifications",
+      "type": "boolean",
+      "default": false
+    },
+    "NotificationPromptTitle": {
+      "title": "Notification Prompt Heading",
+      "type": "string",
+      "maxLength": 60
+    },
+    "NotificationPromptText": {
+      "title": "Notification Prompt Message",
+      "type": "string",
+      "maxLength": 200
+    },
+    "NotificationSnoozeDays": {
+      "title": "Ask Again After",
+      "type": "string",
+      "enum": ["7", "30", "90", "0"],
+      "default": "30"
     }
   }
 }

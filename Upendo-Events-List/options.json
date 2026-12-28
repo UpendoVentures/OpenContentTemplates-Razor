@@ -30,6 +30,26 @@
       "type": "checkbox",
       "helper": "Turn this setting on or off to control show top organizers."
     },
+    "OfferNotifications": {
+      "type": "checkbox",
+      "helper": "Ask visitors if they want a message from their browser when you add a new event. After you save, look at this page once while you are signed in to apply your change. If your website has more than one events list, turn this on in only one of them. This works only on a page that everyone can open."
+    },
+    "NotificationPromptTitle": {
+      "type": "text",
+      "placeholder": "Get notified about new events?",
+      "helper": "Optional. The heading of the question visitors see. Use 60 letters or fewer. Leave it blank to use the standard wording."
+    },
+    "NotificationPromptText": {
+      "type": "textarea",
+      "placeholder": "We'll send a browser notification when a new event is announced. You can turn it off at any time.",
+      "helper": "Optional. The message below the heading. Use 200 letters or fewer. Leave it blank to use the standard wording."
+    },
+    "NotificationSnoozeDays": {
+      "type": "select",
+      "optionLabels": ["7 days", "30 days", "90 days", "Never"],
+      "removeDefaultNone": true,
+      "helper": "Choose how long to wait before asking again when a visitor picks Not now."
+    },
     "RelatedEventCount": {
       "type": "number",
       "helper": "Enter a number for related event count. Use a value that fits the choices and layout shown on the page."
