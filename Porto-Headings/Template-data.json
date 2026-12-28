@@ -1,10 +1,13 @@
 {
-    "HeadingType": "h3" , 
+    "HeadingType": "h3",
     "HeadingColor": "",
     "Uppercase": "text-uppercase",
-    "EnableHeadingBorder": false, 
-    "MarginTop": "mt-auto",
-    "MarginBottom": "mb-auto",
-    "PaddingTop": "pt-auto",
-    "PaddingBottom": "pb-auto"
+    "EnableHeadingBorder": false,
+    "BorderStyle": "heading-bottom-border",
+    "BorderSize": "",
+    "BorderColor": "heading-primary",
+    "MarginTop": "mt-5",
+    "MarginBottom": "mb-5",
+    "PaddingTop": "pt-5",
+    "PaddingBottom": "pb-5"
 }
