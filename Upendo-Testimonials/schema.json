@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Content": {
+      "type": "string",
+      "title": "Testimonial (required)",
+      "required": true
+    },
+    "Image": {
+      "type": "string",
+      "title": "Photo"
+    },
+    "Fullname": {
+      "type": "string",
+      "title": "Full Name"
+    },
+    "Text": {
+      "type": "string",
+      "title": "Job Title"
+    },
+    "Text1": {
+      "type": "string",
+      "title": "Second Job Title"
+    }
+  }
+}

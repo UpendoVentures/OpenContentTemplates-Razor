@@ -1,0 +1,395 @@
+/* Upendo-Testimonials, for Bootstrap 5.3+.
+
+   1. Defaults: low specificity on purpose, so a theme that styles .testimonial wins.
+   2. Extensions: higher specificity, so layout and readable text are the same in every theme. */
+
+/* ---------- 1. Defaults the theme can override ---------- */
+
+:where(.oc-testimonials__item) .oc-testimonials__quote {
+    background-color: var(--bs-primary, #0d6efd);
+}
+
+:where(.oc-testimonials__item) .oc-testimonials__arrow {
+    border-top-color: var(--bs-primary, #0d6efd);
+}
+
+:where(.testimonial-secondary) .oc-testimonials__quote {
+    background-color: var(--bs-secondary, #6c757d);
+}
+
+:where(.testimonial-secondary) .oc-testimonials__arrow {
+    border-top-color: var(--bs-secondary, #6c757d);
+}
+
+:where(.testimonial-tertiary) .oc-testimonials__quote {
+    background-color: var(--uv-porto-tertiary, var(--tertiary, #1d747a));
+}
+
+:where(.testimonial-tertiary) .oc-testimonials__arrow {
+    border-top-color: var(--uv-porto-tertiary, var(--tertiary, #1d747a));
+}
+
+:where(.testimonial-quaternary) .oc-testimonials__quote {
+    background-color: var(--uv-porto-quaternary, var(--quaternary, #383f48));
+}
+
+:where(.testimonial-quaternary) .oc-testimonials__arrow {
+    border-top-color: var(--uv-porto-quaternary, var(--quaternary, #383f48));
+}
+
+:where(.oc-testimonials__item--bubble, .oc-testimonials__item--style-2) .oc-testimonials__quote p {
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+:where(.oc-testimonials__item--style-5) .oc-testimonials__quote p {
+    font-size: 1.2em;
+}
+
+.oc-testimonials__author span {
+    font-size: 0.875em;
+}
+
+/* Theme and shared portal colors that Bootstrap does not include. */
+:is(.oc-testimonials, .oc-testimonials__card).bg-primary-scoped { background-color: var(--primary, var(--bs-primary, #0d6efd)); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-secondary-scoped { background-color: var(--secondary, var(--bs-secondary, #6c757d)); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-tertiary { background-color: var(--tertiary, #1d747a); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-quaternary { background-color: var(--quaternary, #383f48); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-h5 { background-color: var(--h5-color, #383f48); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-h6 { background-color: var(--h6-color, #383f48); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-off-white { background-color: #f8f7f3; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-warm-white { background-color: #f7f3ed; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-cream { background-color: #f4efe6; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-soft-beige { background-color: #e9ddd1; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-sand { background-color: #ddd0bf; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-light-sage { background-color: #dfe8dd; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-sage { background-color: #b8c6b1; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-pale-green { background-color: #e5eee3; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-mist { background-color: #edf1ef; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-soft-gray { background-color: #f1f1ee; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-forest-green { background-color: #173f35; }
+
+/* Fallbacks for themes built on a Bootstrap version without these classes. */
+:is(.oc-testimonials, .oc-testimonials__card).bg-black { background-color: #000; }
+:is(.oc-testimonials, .oc-testimonials__card).bg-primary-subtle { background-color: var(--bs-primary-bg-subtle, #cfe2ff); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-secondary-subtle { background-color: var(--bs-secondary-bg-subtle, #e2e3e5); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-success-subtle { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-danger-subtle { background-color: var(--bs-danger-bg-subtle, #f8d7da); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-warning-subtle { background-color: var(--bs-warning-bg-subtle, #fff3cd); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-info-subtle { background-color: var(--bs-info-bg-subtle, #cff4fc); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-light-subtle { background-color: var(--bs-light-bg-subtle, #fcfcfd); }
+:is(.oc-testimonials, .oc-testimonials__card).bg-dark-subtle { background-color: var(--bs-dark-bg-subtle, #ced4da); }
+
+/* ---------- 2. Extensions: text color on backgrounds ---------- */
+
+/* Bootstrap's text-bg-* classes use !important and win over these when they apply. */
+.has-tone--dark:is(.oc-testimonials, .oc-testimonials__card) {
+    color: #fff;
+}
+
+.has-tone--light:is(.oc-testimonials, .oc-testimonials__card) {
+    color: #212529;
+}
+
+.has-tone--auto:is(.oc-testimonials, .oc-testimonials__card) {
+    color: var(--bs-body-color, #212529);
+}
+
+/* Each theme defines these colors, and some are light. Pick black or white text from the color itself. */
+@supports (color: oklch(from red l c h)) {
+    :is(.oc-testimonials, .oc-testimonials__card):is(.bg-primary-scoped, .bg-secondary-scoped, .bg-tertiary, .bg-quaternary) {
+        color: oklch(from var(--oc-testimonials-background) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+    }
+
+    .bg-primary-scoped:is(.oc-testimonials, .oc-testimonials__card) { --oc-testimonials-background: var(--primary, var(--bs-primary, #0d6efd)); }
+    .bg-secondary-scoped:is(.oc-testimonials, .oc-testimonials__card) { --oc-testimonials-background: var(--secondary, var(--bs-secondary, #6c757d)); }
+    .bg-tertiary:is(.oc-testimonials, .oc-testimonials__card) { --oc-testimonials-background: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+    .bg-quaternary:is(.oc-testimonials, .oc-testimonials__card) { --oc-testimonials-background: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+}
+
+.has-tone .oc-testimonials__item.testimonial,
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__quote.oc-testimonials__quote,
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__author.testimonial-author,
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__author.testimonial-author :is(p, strong, span),
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__quote.oc-testimonials__quote p,
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__quote.oc-testimonials__quote::before,
+.has-tone .oc-testimonials__item.testimonial .oc-testimonials__quote.oc-testimonials__quote::after {
+    color: inherit;
+    opacity: 1;
+}
+
+/* ---------- 2. Extensions: layout ---------- */
+
+.oc-testimonials,
+.oc-testimonials *,
+.oc-testimonials *::before,
+.oc-testimonials *::after {
+    box-sizing: border-box;
+}
+
+.oc-testimonials {
+    position: relative;
+    width: 100%;
+}
+
+.oc-testimonials__card.is-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem 3.25rem;
+    border: 0;
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+/* Quote marks */
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote::before,
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote::after {
+    position: absolute;
+    right: auto;
+    left: auto;
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    font-style: normal;
+    line-height: 1;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote::before {
+    top: 0;
+    inset-inline-start: 0.625rem;
+    content: "\201C";
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__quote::after {
+    bottom: -0.5em;
+    inset-inline-end: 0.625rem;
+    content: "\201D";
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-3, .oc-testimonials__item--style-4) .oc-testimonials__quote {
+    padding: 0.75rem 1.875rem;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-3, .oc-testimonials__item--style-4) .oc-testimonials__quote::before,
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-3, .oc-testimonials__item--style-4) .oc-testimonials__quote::after {
+    font-size: 2.1875rem;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-3, .oc-testimonials__item--style-4) .oc-testimonials__quote::before {
+    top: 0.3125rem;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-3, .oc-testimonials__item--style-4) .oc-testimonials__quote::after {
+    bottom: -0.3125rem;
+}
+
+/* Speech bubble arrow */
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__arrow {
+    width: 0;
+    height: 0;
+    margin: 0;
+    margin-inline-start: 1.0625rem;
+    border-right: 0.9375rem solid transparent;
+    border-bottom: 0;
+    border-left: 0.9375rem solid transparent;
+    border-top-width: 0.9375rem;
+    border-top-style: solid;
+}
+
+/* Author */
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author::before,
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author::after {
+    display: none;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author.testimonial-author p {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author :is(strong, span) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author .oc-testimonials__thumbnail {
+    flex: 0 0 auto;
+    float: none;
+    margin: 0;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial .oc-testimonials__author .oc-testimonials__image {
+    display: block;
+    width: 3.4375rem;
+    max-width: none;
+    height: auto;
+    max-height: 5rem;
+    margin: 0;
+    object-fit: cover;
+}
+
+/* ---------- 2. Extensions: styles ---------- */
+
+/* Speech bubble */
+.oc-testimonials .oc-testimonials__item--bubble.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote p,
+.oc-testimonials .oc-testimonials__item--bubble.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::before,
+.oc-testimonials .oc-testimonials__item--bubble.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::after {
+    color: #fff;
+}
+
+/* Bubble colors that each theme defines, and that can be light. */
+@supports (color: oklch(from red l c h)) {
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-tertiary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote p,
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-tertiary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::before,
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-tertiary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::after,
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-quaternary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote p,
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-quaternary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::before,
+    .oc-testimonials .oc-testimonials__item--bubble.testimonial.testimonial-quaternary .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::after {
+        color: oklch(from var(--oc-testimonials-bubble) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+    }
+
+    .oc-testimonials__item.testimonial-tertiary { --oc-testimonials-bubble: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+    .oc-testimonials__item.testimonial-quaternary { --oc-testimonials-bubble: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+}
+
+/* No bubble. The theme uses !important here too. */
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-4, .oc-testimonials__item--style-5) .oc-testimonials__quote {
+    background: transparent !important;
+    /* Themes color the quote for a bubble. Without one, it has to match the text around it. */
+    color: inherit;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-4, .oc-testimonials__item--style-5) .oc-testimonials__arrow {
+    display: none;
+}
+
+/* Centered with a round photo, and centered with a line */
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) {
+    text-align: center;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) .oc-testimonials__quote {
+    padding: 0.375rem 1.25rem;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) .oc-testimonials__quote::before,
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) .oc-testimonials__quote::after {
+    display: none;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) .oc-testimonials__author {
+    flex-direction: column;
+}
+
+.oc-testimonials .oc-testimonials__item.testimonial:is(.oc-testimonials__item--style-2, .oc-testimonials__item--style-5) .oc-testimonials__author.testimonial-author p {
+    text-align: center;
+}
+
+.oc-testimonials .oc-testimonials__item--style-2.testimonial .oc-testimonials__author .oc-testimonials__image {
+    height: 3.4375rem;
+}
+
+.oc-testimonials .oc-testimonials__item--style-5.testimonial .oc-testimonials__author {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+/* Light gray speech bubble. It has its own background, so its text does not follow the section. */
+.oc-testimonials .oc-testimonials__item--style-3.testimonial .oc-testimonials__quote {
+    background: var(--bs-secondary-bg, #e9ecef) !important;
+}
+
+.oc-testimonials .oc-testimonials__item--style-3.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote p,
+.oc-testimonials .oc-testimonials__item--style-3.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::before,
+.oc-testimonials .oc-testimonials__item--style-3.testimonial .oc-testimonials__quote.oc-testimonials__quote.oc-testimonials__quote::after {
+    color: var(--bs-body-color, #212529);
+}
+
+.oc-testimonials .oc-testimonials__item--style-3.testimonial .oc-testimonials__arrow {
+    border-top: 0.625rem solid var(--bs-secondary-bg, #e9ecef) !important;
+}
+
+/* Box with a border */
+.oc-testimonials .oc-testimonials__item--style-4.testimonial {
+    padding: 0.5rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+    box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+}
+
+.oc-testimonials .oc-testimonials__item--style-4.testimonial .oc-testimonials__author {
+    margin: 0 1.875rem 0.9375rem;
+}
+
+/* ---------- 2. Extensions: animation level ---------- */
+
+.oc-testimonials__card {
+    transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+/* Let the hover movement work after the theme's reveal animation ends. */
+.oc-testimonials__card.appear-animation.appear-animation-visible {
+    animation-fill-mode: none !important;
+}
+
+.oc-testimonials[data-animation-level="light"] .oc-testimonials__card:hover {
+    transform: translateY(-0.1rem);
+}
+
+.oc-testimonials[data-animation-level="medium"] .oc-testimonials__card:hover {
+    transform: translateY(-0.25rem);
+}
+
+.oc-testimonials[data-animation-level="high"] .oc-testimonials__card:hover {
+    transform: translateY(-0.4rem);
+}
+
+.oc-testimonials[data-animation-level="light"] .oc-testimonials__card.is-card:hover {
+    box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+}
+
+.oc-testimonials:is([data-animation-level="medium"], [data-animation-level="high"]) .oc-testimonials__card.is-card:hover {
+    box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+@media (scripting: none) {
+    .oc-testimonials .oc-testimonials__card.appear-animation {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-testimonials .oc-testimonials__card.oc-testimonials__card {
+        opacity: 1 !important;
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

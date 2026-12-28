@@ -1,0 +1,223 @@
+@using System
+@using System.Globalization
+@using System.Text.RegularExpressions
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    // Returns the allowed value that matches, or the fallback. Settings never reach markup unchecked.
+    public string AllowList(string value, string fallback, params string[] allowedValues)
+    {
+        if (!String.IsNullOrWhiteSpace(value))
+        {
+            var trimmed = value.Trim();
+            foreach (var allowedValue in allowedValues)
+            {
+                if (String.Equals(trimmed, allowedValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    return allowedValue;
+                }
+            }
+        }
+
+        return fallback;
+    }
+
+    // Only allow known spacing classes; fall back to the default otherwise.
+    public string GetSpacingClass(string value, string prefix, string fallback)
+    {
+        return AllowList(value, fallback, prefix + "-0", prefix + "-1", prefix + "-2", prefix + "-3", prefix + "-4", prefix + "-5", prefix + "-auto");
+    }
+
+    public string GetBackgroundClass(string value)
+    {
+        return AllowList(value, String.Empty,
+            "bg-primary", "bg-primary-scoped", "bg-secondary", "bg-secondary-scoped", "bg-tertiary", "bg-quaternary", "bg-h5", "bg-h6",
+            "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark", "bg-black", "bg-white", "bg-body", "bg-transparent",
+            "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle", "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle",
+            "bg-off-white", "bg-warm-white", "bg-cream", "bg-soft-beige", "bg-sand", "bg-light-sage", "bg-sage", "bg-pale-green", "bg-mist", "bg-soft-gray", "bg-forest-green");
+    }
+
+    // Adds the text tone that keeps text readable on the background, plus the theme's own class for theme-only colors.
+    public string GetBackgroundClasses(string backgroundClass)
+    {
+        switch (backgroundClass)
+        {
+            case "":
+            case "bg-transparent":
+                return backgroundClass;
+
+            // Bootstrap 5.3 text-bg-* picks the text color that the theme was compiled with.
+            case "bg-primary":
+            case "bg-secondary":
+            case "bg-success":
+            case "bg-danger":
+            case "bg-dark":
+                return backgroundClass + " text-" + backgroundClass + " has-tone has-tone--dark";
+
+            case "bg-warning":
+            case "bg-info":
+            case "bg-light":
+                return backgroundClass + " text-" + backgroundClass + " has-tone has-tone--light";
+
+            case "bg-primary-scoped":
+                return backgroundClass + " background-color-primary has-tone has-tone--dark";
+            case "bg-secondary-scoped":
+                return backgroundClass + " background-color-secondary has-tone has-tone--dark";
+            case "bg-tertiary":
+                return backgroundClass + " background-color-tertiary has-tone has-tone--dark";
+            case "bg-quaternary":
+                return backgroundClass + " background-color-quaternary has-tone has-tone--dark";
+
+            case "bg-h5":
+            case "bg-h6":
+            case "bg-black":
+            case "bg-forest-green":
+                return backgroundClass + " has-tone has-tone--dark";
+
+            // These follow the Bootstrap color mode, so the text has to follow it too.
+            case "bg-body":
+            case "bg-primary-subtle":
+            case "bg-secondary-subtle":
+            case "bg-success-subtle":
+            case "bg-danger-subtle":
+            case "bg-warning-subtle":
+            case "bg-info-subtle":
+            case "bg-light-subtle":
+            case "bg-dark-subtle":
+                return backgroundClass + " has-tone has-tone--auto";
+
+            default:
+                return backgroundClass + " has-tone has-tone--light";
+        }
+    }
+
+    // Built-in theme animation names. The visible class is set in the markup, so no theme script is needed to start it.
+    public string GetAnimationName(string level)
+    {
+        if (level == "none")
+        {
+            return null;
+        }
+
+        if (level == "high")
+        {
+            return "zoomIn";
+        }
+
+        return level == "medium" ? "fadeInUp" : "fadeIn";
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+
+    var settings = Model.Settings;
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-testimonials-" + moduleId;
+
+    string moduleAnchor = TemplateHelper.GetDynamicString(Model, "ModuleAnchor").Trim();
+    if (!Regex.IsMatch(moduleAnchor, @"^[A-Za-z0-9\-]+$"))
+    {
+        moduleAnchor = String.Empty;
+    }
+
+    string content = TemplateHelper.GetDynamicString(Model, "Content").Trim();
+    string image = TemplateHelper.GetDynamicString(Model, "Image").Trim();
+    string fullname = TemplateHelper.GetDynamicString(Model, "Fullname").Trim();
+    string text = TemplateHelper.GetDynamicString(Model, "Text").Trim();
+    string text1 = TemplateHelper.GetDynamicString(Model, "Text1").Trim();
+
+    // "Text & Text1" only when both exist; otherwise show the one that exists.
+    var titleLine = !String.IsNullOrEmpty(text) && !String.IsNullOrEmpty(text1) ? text + " & " + text1 : text + text1;
+
+    string styleSetting = TemplateHelper.GetDynamicString(settings, "Style");
+    string colorSetting = TemplateHelper.GetDynamicString(settings, "Color");
+    string backgroundSetting = TemplateHelper.GetDynamicString(settings, "BackgroundColorClass");
+    string cardBackgroundSetting = TemplateHelper.GetDynamicString(settings, "CardBackgroundColorClass");
+    string animationSetting = TemplateHelper.GetDynamicString(settings, "AnimationLevel");
+    string marginTopSetting = TemplateHelper.GetDynamicString(settings, "MarginTop");
+    string marginBottomSetting = TemplateHelper.GetDynamicString(settings, "MarginBottom");
+    string paddingTopSetting = TemplateHelper.GetDynamicString(settings, "PaddingTop");
+    string paddingBottomSetting = TemplateHelper.GetDynamicString(settings, "PaddingBottom");
+
+    var style = AllowList(styleSetting, String.Empty, "testimonial-style-2", "testimonial-style-3", "testimonial-style-4", "testimonial-style-5");
+    var color = AllowList(colorSetting, "testimonial-primary", "testimonial-primary", "testimonial-secondary", "testimonial-tertiary", "testimonial-quaternary");
+    var backgroundClass = GetBackgroundClass(backgroundSetting);
+    var cardBackgroundClass = GetBackgroundClass(cardBackgroundSetting);
+    var animationLevel = AllowList(animationSetting, "light", "none", "light", "medium", "high");
+
+    // Null values make Razor leave the attribute out.
+    var animationName = GetAnimationName(animationLevel);
+
+    var sectionClass = String.Join(" ", new[]
+    {
+        "oc-testimonials",
+        GetBackgroundClasses(backgroundClass),
+        GetSpacingClass(marginTopSetting, "mt", "mt-5"),
+        GetSpacingClass(marginBottomSetting, "mb", "mb-5"),
+        GetSpacingClass(paddingTopSetting, "pt", "pt-5"),
+        GetSpacingClass(paddingBottomSetting, "pb", "pb-5")
+    });
+
+    var cardClass = "oc-testimonials__card"
+        + (String.IsNullOrEmpty(cardBackgroundClass) ? String.Empty : " is-card " + GetBackgroundClasses(cardBackgroundClass))
+        + (animationName == null ? String.Empty : " appear-animation appear-animation-visible " + animationName);
+
+    // The testimonial-* classes keep the theme's own testimonial design; the oc-testimonials classes extend it.
+    var itemClass = "testimonial " + color + " " + style + " oc-testimonials__item oc-testimonials__item--"
+        + (style == String.Empty ? "bubble" : style.Replace("testimonial-", String.Empty));
+
+    var hasImage = style != "testimonial-style-5" && UrlValidationHelper.IsLocalOrExternalHttpUrl(image);
+    var hasAuthorText = !String.IsNullOrEmpty(fullname) || !String.IsNullOrEmpty(titleLine);
+}
+
+@if (!String.IsNullOrEmpty(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+@if (!String.IsNullOrEmpty(content))
+{
+    <div id="@sectionId" class="@sectionClass" data-animation-level="@animationLevel">
+        <div class="container-xxl">
+            <div class="@cardClass" data-appear-animation="@animationName">
+                <figure class="@itemClass">
+                    <blockquote class="oc-testimonials__quote">
+                        <p>@content</p>
+                    </blockquote>
+                    <div class="testimonial-arrow-down oc-testimonials__arrow"></div>
+                    @if (hasImage || hasAuthorText)
+                    {
+                        <figcaption class="testimonial-author oc-testimonials__author">
+                            @if (hasImage && style == "testimonial-style-2")
+                            {
+                                <img class="oc-testimonials__image rounded-circle" src="@image" alt="@fullname" loading="lazy" decoding="async" />
+                            }
+                            else if (hasImage)
+                            {
+                                <div class="testimonial-author-thumbnail img-thumbnail oc-testimonials__thumbnail">
+                                    <img class="oc-testimonials__image" src="@image" alt="@fullname" loading="lazy" decoding="async" />
+                                </div>
+                            }
+                            @if (hasAuthorText)
+                            {
+                                <p>
+                                    @if (!String.IsNullOrEmpty(fullname))
+                                    {
+                                        <strong>@fullname</strong>
+                                    }
+                                    @if (!String.IsNullOrEmpty(titleLine))
+                                    {
+                                        <span>@titleLine</span>
+                                    }
+                                </p>
+                            }
+                        </figcaption>
+                    }
+                </figure>
+            </div>
+        </div>
+    </div>
+}
