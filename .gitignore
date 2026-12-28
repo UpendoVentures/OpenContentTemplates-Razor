@@ -1,2 +1,4 @@
-.codegraph/
-.atl/
+.codegraph/*
+.atl/*
+design/*
+odd/*
