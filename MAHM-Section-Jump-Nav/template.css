@@ -1,0 +1,97 @@
+/* MAHM-Section-Jump-Nav: in-page navigation row.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes).
+   When sticky, the script keeps the nav below the theme's sticky header (header.sticky-top). A theme can set
+   --oc-mahm-jump-nav-top on :root to choose the offset itself. */
+
+.oc-mahm-section-jump-nav {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-section-jump-nav--sticky {
+    position: sticky;
+    top: var(--oc-mahm-jump-nav-top, 0);
+    z-index: 20;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* The outermost DNN wrapper around a sticky nav (set by the script): a sticky element can't leave its parent,
+   so the wrapper is what stays pinned. It stays below the theme header (Bootstrap's sticky-top is 1020). */
+.oc-mahm-section-jump-nav-host {
+    position: sticky;
+    top: var(--oc-mahm-jump-nav-top, 0);
+    z-index: 20;
+}
+
+.oc-mahm-section-jump-nav__list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.oc-mahm-section-jump-nav__item {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* Center only when everything fits; auto margins never push links off the left edge. */
+.oc-mahm-section-jump-nav--align-center .oc-mahm-section-jump-nav__item:first-child {
+    margin-left: auto;
+}
+
+.oc-mahm-section-jump-nav--align-center .oc-mahm-section-jump-nav__item:last-child {
+    margin-right: auto;
+}
+
+.oc-mahm-section-jump-nav__link,
+.oc-mahm-section-jump-nav__link:visited {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 3px solid transparent;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.oc-mahm-section-jump-nav__link:hover {
+    border-bottom-color: currentColor;
+    color: inherit;
+    text-decoration: none;
+}
+
+.oc-mahm-section-jump-nav__link.is-active,
+.oc-mahm-section-jump-nav__link[aria-current="true"] {
+    border-bottom-color: currentColor;
+    font-weight: 700;
+}
+
+.oc-mahm-section-jump-nav__link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -3px;
+}
+
+.oc-mahm-section-jump-nav.is-filled a {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-section-jump-nav *,
+    .oc-mahm-section-jump-nav .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

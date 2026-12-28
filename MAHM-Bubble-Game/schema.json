@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Eyebrow": {
+      "type": "string",
+      "title": "Eyebrow"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "PrimaryButtonText": {
+      "type": "string",
+      "title": "Primary Button Text"
+    },
+    "PrimaryButtonUrl": {
+      "type": "string",
+      "title": "Primary Button Link"
+    },
+    "SecondaryButtonText": {
+      "type": "string",
+      "title": "Secondary Button Text"
+    },
+    "SecondaryButtonUrl": {
+      "type": "string",
+      "title": "Secondary Button Link"
+    },
+    "Instructions": {
+      "type": "string",
+      "title": "Game Instructions"
+    },
+    "StartButtonText": {
+      "type": "string",
+      "title": "Start Button Text"
+    },
+    "WinMessage": {
+      "type": "string",
+      "title": "Finish Message"
+    },
+    "AgainButtonText": {
+      "type": "string",
+      "title": "Play Again Button Text"
+    }
+  }
+}

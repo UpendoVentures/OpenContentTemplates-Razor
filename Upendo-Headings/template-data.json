@@ -1,0 +1,22 @@
+{
+  "HeadingType": "h2",
+  "HeadingSize": "",
+  "HeadingColor": "",
+  "TextCase": "as-typed",
+  "TextAlign": "start",
+  "SubHeadingColor": "",
+  "SubHeadingSize": "normal",
+  "SubHeadingSpacing": "normal",
+  "AccentColor": "",
+  "BorderStyle": "none",
+  "BorderSize": "simple",
+  "BorderColor": "",
+  "BackgroundColorClass": "",
+  "CardBackgroundColorClass": "",
+  "ContainerWidth": "standard",
+  "AnimationLevel": "light",
+  "MarginTop": "mt-5",
+  "MarginBottom": "mb-5",
+  "PaddingTop": "pt-5",
+  "PaddingBottom": "pb-5"
+}

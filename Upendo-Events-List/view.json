@@ -5,6 +5,12 @@
         "bindings": {
             "ModuleTitle": "#pos_1_1",
             "ModuleAnchor": "#pos_1_1",
+            "ListPagePath": "#pos_1_1",
+            "DetailPagePath": "#pos_1_1",
+            "OfferNotifications": "#pos_1_1",
+            "NotificationPromptTitle": "#pos_1_1",
+            "NotificationPromptText": "#pos_1_1",
+            "NotificationSnoozeDays": "#pos_1_1",
             "DetailBasePath": "#pos_1_1",
             "DefaultPageSize": "#pos_1_1",
             "ShowTopCategories": "#pos_1_1",

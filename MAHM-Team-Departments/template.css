@@ -1,0 +1,193 @@
+/* MAHM-Team-Departments: people grouped by department.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-team-departments {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-team-departments__header {
+    max-width: 48rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.oc-mahm-team-departments__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-team-departments__intro {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-team-departments__group + .oc-mahm-team-departments__group {
+    margin-top: 2.5rem;
+}
+
+.oc-mahm-team-departments__department {
+    display: inline-block;
+    margin: 0 0 1.25rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    background-color: var(--bs-warning);
+    color: var(--bs-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.oc-mahm-team-departments__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 36rem) {
+    .oc-mahm-team-departments__list--cols-2,
+    .oc-mahm-team-departments__list--cols-3,
+    .oc-mahm-team-departments__list--cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 62rem) {
+    .oc-mahm-team-departments__list--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .oc-mahm-team-departments__list--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.oc-mahm-team-departments__item {
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.oc-mahm-team-departments__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    color: var(--bs-body-color);
+}
+
+.oc-mahm-team-departments__photo,
+.oc-mahm-team-departments__initials {
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+}
+
+.oc-mahm-team-departments__photo {
+    object-fit: cover;
+}
+
+.oc-mahm-team-departments__initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bs-primary);
+    color: var(--bs-white, #fff);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.oc-mahm-team-departments__name {
+    margin: 0;
+    color: var(--bs-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.oc-mahm-team-departments__role {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.oc-mahm-team-departments__bio {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-team-departments__contacts {
+    margin: auto 0 0;
+    padding: 1rem 0 0;
+    list-style: none;
+}
+
+.oc-mahm-team-departments__contacts li {
+    margin: 0;
+}
+
+.oc-mahm-team-departments__contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--bs-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+}
+
+.oc-mahm-team-departments__contact:hover {
+    text-decoration-thickness: 2px;
+}
+
+.oc-mahm-team-departments__contact:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+}
+
+.oc-mahm-team-departments__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Section headings inherit the band's text color on filled backgrounds. */
+.oc-mahm-team-departments.is-filled .oc-mahm-team-departments__heading,
+.oc-mahm-team-departments.is-filled .oc-mahm-team-departments__intro {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-team-departments *,
+    .oc-mahm-team-departments .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

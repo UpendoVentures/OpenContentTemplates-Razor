@@ -1,0 +1,15 @@
+{
+  "fields": {
+    "ModuleTitle": { "type": "text", "helper": "Used to sync with the system's module title. This does not display to site visitors.", "placeholder": "Try entering anything that's somewhat unique" },
+    "ModuleAnchor": { "type": "text", "helper": "Optional. Use only letters, numbers, and hyphens to link directly to this section.", "placeholder": "xray-hero" },
+    "Eyebrow": { "type": "text", "helper": "Optional. A short label shown above the headline. Basic formatted text is allowed.", "placeholder": "A different point of view" },
+    "Heading": { "type": "text", "helper": "Required. The headline visitors can always read. Keep it short for the strongest hero layout.", "placeholder": "See what is usually hidden." },
+    "LensHeading": { "type": "text", "helper": "Optional. The alternate headline revealed inside the circular lens. If empty, the visible heading is repeated.", "placeholder": "Look beneath the surface." },
+    "DescriptionText": { "type": "textarea", "helper": "Optional. One or two short sentences shown below the headline.", "placeholder": "Move across the hero to reveal another perspective." },
+    "BackgroundImage": { "type": "image", "uploadfolder": "Content/Heros/", "typeahead": { "Folder": "Content/Heros/" }, "helper": "Optional. Use a wide image with the main subject near the center. It is decorative, so visitors using a screen reader do not need alternative text." },
+    "PrimaryCtaText": { "type": "text", "helper": "Optional. The primary button appears only when both its text and link are filled in.", "placeholder": "Explore the lens" },
+    "PrimaryCtaUrl": { "type": "url", "helper": "Optional. The page the primary button opens." },
+    "SecondaryCtaText": { "type": "text", "helper": "Optional. A quieter second button appears only when both its text and link are filled in.", "placeholder": "Learn more" },
+    "SecondaryCtaUrl": { "type": "url", "helper": "Optional. The page the secondary button opens." }
+  }
+}

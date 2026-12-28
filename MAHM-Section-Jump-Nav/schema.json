@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "NavLabel": {
+      "type": "string",
+      "title": "Menu Name"
+    },
+    "Items": {
+      "type": "array",
+      "title": "Links",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Text": {
+            "type": "string",
+            "title": "Link Text"
+          },
+          "Anchor": {
+            "type": "string",
+            "title": "Section Anchor",
+            "pattern": "^$|^[A-Za-z0-9\\-]+$"
+          }
+        }
+      }
+    }
+  }
+}

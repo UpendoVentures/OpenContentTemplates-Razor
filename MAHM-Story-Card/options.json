@@ -1,0 +1,50 @@
+{
+  "helper": "A card with a short story, a photo, and a link. Use it to tell visitors where the company came from. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Eyebrow": {
+      "type": "text",
+      "helper": "Optional. A few words shown above the heading, like a label.",
+      "placeholder": "Our story"
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The main title of the card. Keep it short.",
+      "placeholder": "Inspired by a family's own experience"
+    },
+    "Text": {
+      "type": "wysihtml",
+      "helper": "Optional. A short story in one or two paragraphs. You can use bold text and links."
+    },
+    "Image": {
+      "type": "image",
+      "uploadfolder": "Content/",
+      "typeahead": {
+        "Folder": "Content/"
+      },
+      "helper": "Optional. A photo for the card, such as a founder or family photo. Uploads go to Content/. If you leave it empty, no photo is shown."
+    },
+    "ImageAlt": {
+      "type": "text",
+      "helper": "Describe the photo for visitors who cannot see it. For example, say who is in the photo and what they are doing. Do this whenever you add a photo.",
+      "placeholder": "The founders sitting together at their kitchen table"
+    },
+    "LinkText": {
+      "type": "text",
+      "helper": "Optional. The words for the link. The link only shows when it also has an address.",
+      "placeholder": "Our Story"
+    },
+    "LinkUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    }
+  }
+}

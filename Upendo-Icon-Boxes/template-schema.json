@@ -1,0 +1,147 @@
+{
+  "type": "object",
+  "properties": {
+    "IconBoxesType": {
+      "title": "Layout",
+      "type": "string",
+      "enum": ["Classic", "Simple", "Full"],
+      "default": "Classic",
+      "required": true
+    },
+    "DisplayWidth": {
+      "title": "Display Width",
+      "type": "string",
+      "enum": ["full", "partial", "half"],
+      "default": "full"
+    },
+    "DisplayAxis": {
+      "title": "Display Direction",
+      "type": "string",
+      "enum": ["vertically", "horizontally"],
+      "default": "horizontally"
+    },
+    "Columns": {
+      "title": "Boxes per Row",
+      "type": "string",
+      "enum": ["2", "3", "4"],
+      "default": "3"
+    },
+    "IconPosition": {
+      "title": "Icon Position",
+      "type": "string",
+      "enum": ["top", "left", "right"],
+      "default": "top"
+    },
+    "IconSize": {
+      "title": "Icon Size",
+      "type": "string",
+      "enum": ["xs", "sm", "md", "lg", "xl"],
+      "default": "md"
+    },
+    "TextAlign": {
+      "title": "Text Alignment",
+      "type": "string",
+      "enum": ["start", "center", "end"],
+      "default": "center"
+    },
+    "Color": {
+      "title": "Box Color",
+      "type": "string",
+      "enum": ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"],
+      "default": "primary"
+    },
+    "BoxStyle": {
+      "title": "Box Style",
+      "type": "string",
+      "enum": ["bordered", "shadow", "subtle", "plain"],
+      "default": "bordered"
+    },
+    "HoverEffect": {
+      "title": "Hover Effect",
+      "type": "string",
+      "enum": ["none", "lift"],
+      "default": "none"
+    },
+    "TitleTag": {
+      "title": "Title Heading Level",
+      "type": "string",
+      "enum": ["h2", "h3", "h4"],
+      "default": "h3"
+    },
+    "UppercaseTitle": {
+      "title": "Uppercase Title",
+      "type": "boolean",
+      "default": false
+    },
+    "AddTopDivider": {
+      "title": "Add Title Divider",
+      "type": "boolean",
+      "default": false
+    },
+    "AddBottomDivider": {
+      "title": "Add Button Divider",
+      "type": "boolean",
+      "default": false
+    },
+    "ButtonColor": {
+      "title": "Button Color",
+      "type": "string",
+      "enum": ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark", "link"],
+      "default": "primary"
+    },
+    "ButtonSize": {
+      "title": "Button Size",
+      "type": "string",
+      "enum": ["xs", "sm", "md", "lg", "xl"],
+      "default": "md"
+    },
+    "EnableAnimations": {
+      "title": "Enable Animations",
+      "type": "boolean",
+      "default": false
+    },
+    "AnimationType": {
+      "title": "Animation Type",
+      "type": "string",
+      "enum": ["bounceIn", "fadeIn", "fadeInUp"],
+      "default": "fadeIn"
+    },
+    "AnimationDelay": {
+      "title": "Animation Delay",
+      "type": "string",
+      "enum": ["0", "300", "600", "900", "1200"],
+      "default": "300"
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "string",
+      "enum": ["mt-0", "mt-1", "mt-2", "mt-3", "mt-4", "mt-5", "mt-auto"],
+      "default": "mt-5"
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "string",
+      "enum": ["mb-0", "mb-1", "mb-2", "mb-3", "mb-4", "mb-5", "mb-auto"],
+      "default": "mb-5"
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "string",
+      "enum": ["pt-0", "pt-1", "pt-2", "pt-3", "pt-4", "pt-5", "pt-auto"],
+      "default": "pt-5"
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "string",
+      "enum": ["pb-0", "pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-auto"],
+      "default": "pb-5"
+    }
+  },
+  "dependencies": {
+    "Columns": ["DisplayAxis"],
+    "TextAlign": ["IconPosition"],
+    "BoxStyle": ["IconBoxesType"],
+    "AnimationType": ["EnableAnimations"],
+    "AnimationDelay": ["EnableAnimations"]
+  }
+}

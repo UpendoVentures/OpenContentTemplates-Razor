@@ -1,0 +1,198 @@
+/* MAHM-Product-Hero: top-of-page section with text, buttons, optional facts, and a framed photo.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-product-hero {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-product-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.oc-mahm-product-hero__text {
+    min-width: 0;
+}
+
+.oc-mahm-product-hero__eyebrow {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-product-hero__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: none;
+}
+
+.oc-mahm-product-hero__lead {
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    color: inherit;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-product-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.oc-mahm-product-hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+/* The outline button follows the section's text color, so it stays readable on any background.
+   Bootstrap's .btn reads its colors from --bs-btn-* variables, so set those too: otherwise the result depends on
+   whether the theme's CSS or this file loads last. The parent selector keeps this ahead of .btn and .btn:hover. */
+.oc-mahm-product-hero .oc-mahm-product-hero__button--outline,
+.oc-mahm-product-hero .oc-mahm-product-hero__button--outline:visited {
+    --bs-btn-color: currentColor;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-color: currentColor;
+    --bs-btn-hover-color: currentColor;
+    --bs-btn-hover-bg: rgba(var(--bs-body-bg-rgb, 255, 255, 255), 0.15);
+    --bs-btn-hover-border-color: currentColor;
+    --bs-btn-active-color: currentColor;
+    --bs-btn-active-bg: rgba(var(--bs-body-bg-rgb, 255, 255, 255), 0.25);
+    --bs-btn-active-border-color: currentColor;
+    border: 2px solid currentColor;
+    background-color: transparent;
+    color: inherit;
+}
+
+.oc-mahm-product-hero .oc-mahm-product-hero__button--outline:hover,
+.oc-mahm-product-hero .oc-mahm-product-hero__button--outline:focus-visible,
+.oc-mahm-product-hero .oc-mahm-product-hero__button--outline:active {
+    border-color: currentColor;
+    background-color: rgba(var(--bs-body-bg-rgb, 255, 255, 255), 0.15);
+    color: inherit;
+}
+
+.oc-mahm-product-hero__button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.oc-mahm-product-hero[data-animation-level="medium"] .oc-mahm-product-hero__button:hover,
+.oc-mahm-product-hero[data-animation-level="high"] .oc-mahm-product-hero__button:hover {
+    transform: translateY(-2px);
+}
+
+.oc-mahm-product-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem 1.5rem;
+    max-width: 40rem;
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid currentColor;
+}
+
+.oc-mahm-product-hero__stat {
+    margin: 0;
+}
+
+.oc-mahm-product-hero__stat-label {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    opacity: 0.9;
+}
+
+.oc-mahm-product-hero__stat-value {
+    margin: 0.15rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.oc-mahm-product-hero__media {
+    min-width: 0;
+    margin: 0;
+}
+
+/* A white rounded frame, like a printed photo. */
+.oc-mahm-product-hero__frame {
+    padding: 0.625rem;
+    border-radius: 1.5rem;
+    background-color: var(--bs-white, #fff);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+}
+
+.oc-mahm-product-hero__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.oc-mahm-product-hero__caption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.oc-mahm-product-hero--single .oc-mahm-product-hero__grid {
+    max-width: 52rem;
+}
+
+@media (min-width: 62rem) {
+    .oc-mahm-product-hero__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+
+    .oc-mahm-product-hero--single .oc-mahm-product-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .oc-mahm-product-hero--image-left .oc-mahm-product-hero__media {
+        order: -1;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .oc-mahm-product-hero__actions {
+        width: 100%;
+    }
+
+    .oc-mahm-product-hero__button {
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-product-hero *,
+    .oc-mahm-product-hero .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

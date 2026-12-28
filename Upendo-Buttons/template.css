@@ -1,0 +1,124 @@
+/* Upendo-Buttons: built on Bootstrap 5.3 button CSS variables so the active theme stays in control. */
+
+.oc-buttons__btn {
+    text-decoration: none;
+}
+
+.oc-buttons__btn:focus-visible {
+    outline: 3px solid var(--bs-focus-ring-color, rgba(13, 110, 253, 0.5));
+    outline-offset: 2px;
+}
+
+.oc-buttons__icon {
+    line-height: 1;
+}
+
+/* Sizes beyond Bootstrap's sm and lg. */
+.oc-buttons__btn--xs {
+    --bs-btn-padding-y: 0.125rem;
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-font-size: 0.75rem;
+    --bs-btn-border-radius: var(--bs-border-radius-sm);
+}
+
+.oc-buttons__btn--xl {
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-padding-x: 1.75rem;
+    --bs-btn-font-size: 1.5rem;
+    --bs-btn-border-radius: var(--bs-border-radius-xl);
+}
+
+/* Soft style: a light tint of the theme color, using Bootstrap 5.3 subtle and emphasis tokens. */
+.oc-buttons__btn--soft {
+    --bs-btn-color: var(--oc-buttons-emphasis);
+    --bs-btn-bg: var(--oc-buttons-subtle-bg);
+    --bs-btn-border-color: var(--oc-buttons-subtle-border);
+    --bs-btn-hover-color: var(--oc-buttons-emphasis);
+    --bs-btn-hover-bg: var(--oc-buttons-subtle-border);
+    --bs-btn-hover-border-color: var(--oc-buttons-subtle-border);
+    --bs-btn-active-color: var(--oc-buttons-emphasis);
+    --bs-btn-active-bg: var(--oc-buttons-subtle-border);
+    --bs-btn-active-border-color: var(--oc-buttons-emphasis);
+    --bs-btn-disabled-color: var(--oc-buttons-emphasis);
+    --bs-btn-disabled-bg: var(--oc-buttons-subtle-bg);
+    --bs-btn-disabled-border-color: var(--oc-buttons-subtle-border);
+}
+
+.oc-buttons__btn--soft-primary {
+    --oc-buttons-emphasis: var(--bs-primary-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-primary-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-primary-border-subtle);
+}
+
+.oc-buttons__btn--soft-secondary {
+    --oc-buttons-emphasis: var(--bs-secondary-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-secondary-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-secondary-border-subtle);
+}
+
+.oc-buttons__btn--soft-success {
+    --oc-buttons-emphasis: var(--bs-success-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-success-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-success-border-subtle);
+}
+
+.oc-buttons__btn--soft-danger {
+    --oc-buttons-emphasis: var(--bs-danger-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-danger-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-danger-border-subtle);
+}
+
+.oc-buttons__btn--soft-warning {
+    --oc-buttons-emphasis: var(--bs-warning-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-warning-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-warning-border-subtle);
+}
+
+.oc-buttons__btn--soft-info {
+    --oc-buttons-emphasis: var(--bs-info-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-info-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-info-border-subtle);
+}
+
+.oc-buttons__btn--soft-light {
+    --oc-buttons-emphasis: var(--bs-light-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-light-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-light-border-subtle);
+}
+
+.oc-buttons__btn--soft-dark {
+    --oc-buttons-emphasis: var(--bs-dark-text-emphasis);
+    --oc-buttons-subtle-bg: var(--bs-dark-bg-subtle);
+    --oc-buttons-subtle-border: var(--bs-dark-border-subtle);
+}
+
+/* 3D style: a raised bottom edge that presses down when clicked. */
+.oc-buttons__btn--3d {
+    box-shadow: inset 0 -0.25rem 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.oc-buttons__btn--3d:hover {
+    transform: translateY(-1px);
+}
+
+.oc-buttons__btn--3d:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.2);
+}
+
+.oc-buttons__notice {
+    max-width: 44rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-buttons__btn,
+    .oc-buttons__btn--3d {
+        transition: none;
+    }
+
+    .oc-buttons__btn--3d:hover,
+    .oc-buttons__btn--3d:active {
+        transform: none;
+    }
+}

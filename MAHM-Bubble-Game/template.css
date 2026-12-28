@@ -1,0 +1,630 @@
+/* MAHM-Bubble-Game: a timed bubble-popping game, with a choice to play without the timer.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-bubble-game {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-bubble-game__inner {
+    max-width: 60rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.oc-mahm-bubble-game__eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-bubble-game__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-bubble-game__text {
+    max-width: 44rem;
+    margin: 0.75rem auto 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-bubble-game__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.oc-mahm-bubble-game .btn {
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.oc-mahm-bubble-game .btn:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* The game needs its script, which removes the hidden attribute. */
+.oc-mahm-bubble-game__game {
+    margin-top: 2rem;
+}
+
+.oc-mahm-bubble-game [hidden] {
+    display: none !important;
+}
+
+/* Game frame */
+.oc-mahm-bubble-game__card {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: #fff;
+    color: var(--bs-body-color);
+    box-shadow: 0 0 0 1px rgba(3, 12, 73, 0.12), 0 1.25rem 2.5rem rgba(3, 12, 73, 0.16);
+}
+
+.oc-mahm-bubble-game__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.875rem 1.25rem;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__score {
+    margin: 0;
+    color: inherit;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.oc-mahm-bubble-game__scores {
+    text-align: left;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__best {
+    margin: 0;
+    color: inherit;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+}
+
+.oc-mahm-bubble-game__meter {
+    display: flex;
+    flex: 1 1 8rem;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.oc-mahm-bubble-game__clock {
+    min-width: 3.25rem;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: right;
+}
+
+.is-ending .oc-mahm-bubble-game__clock {
+    color: #b3261e;
+}
+
+.is-ending .oc-mahm-bubble-game__progress span {
+    background-color: #b3261e;
+}
+
+.oc-mahm-bubble-game__progress {
+    flex: 1 1 8rem;
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background-color: #dcecf0;
+}
+
+.oc-mahm-bubble-game__progress span {
+    display: block;
+    width: calc(var(--oc-mbg-bar, 0) * 1%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: #2f93b3;
+    transition: width 200ms linear;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__outline {
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__outline:hover {
+    background-color: rgba(127, 150, 180, 0.18);
+}
+
+@media (max-width: 35.98rem) {
+    .oc-mahm-bubble-game__bar {
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .oc-mahm-bubble-game .oc-mahm-bubble-game__score {
+        font-size: 1rem;
+    }
+
+    .oc-mahm-bubble-game .oc-mahm-bubble-game__bar .btn {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .oc-mahm-bubble-game__meter {
+        flex-basis: 100%;
+        order: 3;
+    }
+}
+
+/* Playing area. "clip" also stops keyboard focus from scrolling it. */
+.oc-mahm-bubble-game__stage {
+    position: relative;
+    height: clamp(27rem, 62vh, 36rem);
+    overflow: hidden;
+    overflow: clip;
+    color: var(--bs-body-color);
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -6px;
+}
+
+/* Bathroom: soft tiled wall, round window, towel and floor. */
+.oc-mahm-bubble-game__room {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.5) 2px, transparent 2px) 0 0 / 100% 4rem,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.5) 2px, transparent 2px) 50% 0 / 4rem 100%,
+        linear-gradient(#cfeff3, #e9f8fa);
+}
+
+.oc-mahm-bubble-game__window {
+    position: absolute;
+    top: 2.25rem;
+    left: 7%;
+    width: 8.5rem;
+    height: 8.5rem;
+    border: 0.6rem solid #fff;
+    border-radius: 50%;
+    background:
+        linear-gradient(90deg, transparent calc(50% - 3px), #fff calc(50% - 3px), #fff calc(50% + 3px), transparent calc(50% + 3px)),
+        linear-gradient(transparent calc(50% - 3px), #fff calc(50% - 3px), #fff calc(50% + 3px), transparent calc(50% + 3px)),
+        radial-gradient(circle at 72% 28%, #ffe043 0, #ffe043 14%, transparent 15%),
+        radial-gradient(circle at 28% 104%, #b9ddc9 0, #b9ddc9 38%, transparent 39%),
+        radial-gradient(circle at 82% 110%, #a3d0b8 0, #a3d0b8 42%, transparent 43%),
+        #a9e0ee;
+    box-shadow: 0 0.35rem 1rem rgba(3, 12, 73, 0.12);
+}
+
+.oc-mahm-bubble-game__towel {
+    position: absolute;
+    top: 4rem;
+    right: 8%;
+    width: 7.5rem;
+    height: 0.6rem;
+    border-radius: 1rem;
+    background-color: #8fa3b5;
+}
+
+.oc-mahm-bubble-game__towel::after {
+    position: absolute;
+    top: -0.15rem;
+    left: 1.25rem;
+    width: 5rem;
+    height: 7.5rem;
+    border-radius: 0.4rem 0.4rem 0.25rem 0.25rem;
+    background: linear-gradient(transparent 74%, #fff 74%, #fff 79%, transparent 79%, transparent 84%, #fff 84%, #fff 87%, transparent 87%), linear-gradient(90deg, #ffc933, #ffb500);
+    box-shadow: 0 0.35rem 0.75rem rgba(3, 12, 73, 0.12);
+    content: "";
+}
+
+.oc-mahm-bubble-game__floor {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4.25rem;
+    border-top: 0.5rem solid #fff;
+    background: linear-gradient(#cddcd6, #e2ebe7);
+}
+
+@media (max-width: 35.98rem) {
+    .oc-mahm-bubble-game__window {
+        top: 1.25rem;
+        left: 1rem;
+        width: 5.5rem;
+        height: 5.5rem;
+        border-width: 0.4rem;
+    }
+
+    .oc-mahm-bubble-game__towel {
+        top: 1.75rem;
+        right: 1rem;
+        width: 5rem;
+        height: 0.4rem;
+    }
+
+    .oc-mahm-bubble-game__towel::after {
+        left: 0.85rem;
+        width: 3.3rem;
+        height: 5rem;
+    }
+}
+
+/* Bathtub: the water and foam rise as bubbles are popped. */
+.oc-mahm-bubble-game__tub {
+    position: absolute;
+    right: 0;
+    bottom: 1.25rem;
+    left: 0;
+    width: min(82%, 31rem);
+    margin: 0 auto;
+    pointer-events: none;
+}
+
+.oc-mahm-bubble-game__tub > svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.oc-mahm-bubble-game__water {
+    transform: translateY(calc((100 - var(--oc-mbg-fill, 0)) * 1.12px));
+    transition: transform 500ms ease;
+}
+
+.oc-mahm-bubble-game__foam {
+    transform: translateY(calc((100 - var(--oc-mbg-fill, 0)) * 0.55px));
+    transition: transform 500ms ease;
+}
+
+.oc-mahm-bubble-game__wave {
+    animation: oc-mbg-wave 4s linear infinite;
+}
+
+.oc-mahm-bubble-game__wave--back {
+    animation-duration: 6s;
+    animation-direction: reverse;
+}
+
+.is-paused .oc-mahm-bubble-game__wave {
+    animation-play-state: paused;
+}
+
+.oc-mahm-bubble-game__winner {
+    position: absolute;
+    bottom: 82%;
+    left: 50%;
+    width: 6.5rem;
+    height: 6.5rem;
+    margin-left: -3.25rem;
+    animation: oc-mbg-bob 2.4s ease-in-out 4;
+}
+
+.oc-mahm-bubble-game__winner svg,
+.oc-mahm-bubble-game__art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Bubbles are real buttons, so they work with a mouse, touch, a keyboard and a switch device.
+   They carry the "btn" class because themes restyle plain buttons, and every value that "btn" sets is reset here. */
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage .oc-mahm-bubble-game__bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--oc-mbg-size, 72px);
+    min-width: 0;
+    height: var(--oc-mbg-size, 72px);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #4a5f8f;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 70% 76%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 20%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.18) 48%, rgba(79, 179, 208, 0.35) 58%, rgba(255, 150, 205, 0.6) 66%, rgba(255, 224, 67, 0.65) 71%);
+    background-clip: padding-box;
+    box-shadow: inset 0 0 0.75rem rgba(255, 255, 255, 0.9), 0 0.4rem 0.9rem rgba(3, 12, 73, 0.14);
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: none;
+    transform: translateY(var(--oc-mbg-from, 0));
+    /* Scaling happens around the starting point, so a new bubble grows where it leaves the tub. */
+    transform-origin: 50% calc(var(--oc-mbg-from, 0px) + var(--oc-mbg-size, 72px) / 2);
+    translate: var(--oc-mbg-x, 0);
+    animation:
+        oc-mbg-rise var(--oc-mbg-duration, 12s) linear forwards,
+        oc-mbg-spread var(--oc-mbg-duration, 12s) ease-in-out forwards,
+        oc-mbg-grow 600ms ease-out;
+}
+
+/* Curved highlight */
+.oc-mahm-bubble-game__bubble::before {
+    position: absolute;
+    top: 9%;
+    left: 9%;
+    width: 78%;
+    height: 78%;
+    border: 0.3rem solid transparent;
+    border-left-color: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: rotate(38deg);
+    content: "";
+}
+
+/* A bubble waits while it is pointed at or focused, so nobody has to chase it.
+   The z-index keeps other bubbles from drifting over it. */
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage .oc-mahm-bubble-game__bubble:hover,
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage .oc-mahm-bubble-game__bubble:active,
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage .oc-mahm-bubble-game__bubble:focus-visible {
+    z-index: 1;
+    border-color: #030c49;
+    animation-play-state: paused, paused, running;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage.is-paused .oc-mahm-bubble-game__bubble {
+    animation-play-state: paused, paused, running;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage .oc-mahm-bubble-game__bubble:focus-visible {
+    outline: 4px solid #030c49;
+    outline-offset: 3px;
+}
+
+.oc-mahm-bubble-game__choices {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__relaxed {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__relaxed:hover {
+    text-decoration-thickness: 3px;
+}
+
+/* Keyboard help. Hidden on touch screens, where it doesn't apply. */
+.oc-mahm-bubble-game .oc-mahm-bubble-game__keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__keys kbd {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid #4a5f8f;
+    border-bottom-width: 3px;
+    border-radius: 0.375rem;
+    background-color: #f3f8fa;
+    color: #030c49;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .oc-mahm-bubble-game .oc-mahm-bubble-game__keys {
+        display: none;
+    }
+}
+
+.oc-mahm-bubble-game__bubble svg {
+    width: 62%;
+    height: 62%;
+    pointer-events: none;
+}
+
+/* Popped bubble: droplets and the points earned */
+.oc-mahm-bubble-game__pop {
+    position: absolute;
+    color: #030c49;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.oc-mahm-bubble-game__points {
+    position: absolute;
+    top: -0.75rem;
+    left: -1.5rem;
+    width: 3rem;
+    text-align: center;
+    animation: oc-mbg-points 800ms ease-out forwards;
+}
+
+.oc-mahm-bubble-game__drop {
+    position: absolute;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin: -0.3rem;
+    border-radius: 50%;
+    background-color: #2f93b3;
+    animation: oc-mbg-drop 480ms ease-out forwards;
+}
+
+@keyframes oc-mbg-rise {
+    from {
+        transform: translateY(var(--oc-mbg-from, 0));
+    }
+
+    to {
+        transform: translateY(calc(var(--oc-mbg-size, 72px) * -1.1));
+    }
+}
+
+@keyframes oc-mbg-spread {
+    from {
+        translate: var(--oc-mbg-start, 0);
+    }
+
+    to {
+        translate: var(--oc-mbg-x, 0);
+    }
+}
+
+@keyframes oc-mbg-grow {
+    from {
+        scale: 0.2;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+@keyframes oc-mbg-points {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-2.5rem);
+    }
+}
+
+@keyframes oc-mbg-drop {
+    from {
+        opacity: 1;
+        transform: rotate(var(--oc-mbg-angle, 0deg)) translateX(calc(var(--oc-mbg-size, 72px) * 0.3));
+    }
+
+    to {
+        opacity: 0;
+        transform: rotate(var(--oc-mbg-angle, 0deg)) translateX(calc(var(--oc-mbg-size, 72px) * 0.85)) scale(0.4);
+    }
+}
+
+@keyframes oc-mbg-wave {
+    to {
+        transform: translateX(160px);
+    }
+}
+
+@keyframes oc-mbg-bob {
+    50% {
+        transform: translateY(0.4rem) rotate(-4deg);
+    }
+}
+
+/* Start and finish message */
+.oc-mahm-bubble-game__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 11rem;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.oc-mahm-bubble-game__dialog {
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-radius: 1.25rem;
+    background-color: #fff;
+    box-shadow: 0 1rem 2rem rgba(3, 12, 73, 0.18);
+}
+
+.oc-mahm-bubble-game__art {
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 0.5rem;
+}
+
+.oc-mahm-bubble-game .oc-mahm-bubble-game__message {
+    margin: 0 0 1.125rem;
+    color: inherit;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+@media (max-width: 35.98rem) {
+    .oc-mahm-bubble-game__panel {
+        bottom: 8rem;
+    }
+}
+
+.oc-mahm-bubble-game.is-filled .oc-mahm-bubble-game__heading,
+.oc-mahm-bubble-game.is-filled .oc-mahm-bubble-game__eyebrow,
+.oc-mahm-bubble-game.is-filled .oc-mahm-bubble-game__text {
+    color: inherit;
+}
+
+/* Reduced motion: bubbles appear in place and stay put until they are popped. */
+.oc-mahm-bubble-game .oc-mahm-bubble-game__stage.is-still .oc-mahm-bubble-game__bubble,
+.oc-mahm-bubble-game__stage.is-still * {
+    animation: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-bubble-game *,
+    .oc-mahm-bubble-game .appear-animation {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "ModuleTitle": "Upendo What Is My IP",
+  "ModuleAnchor": "what-is-my-ip",
+  "Items": [
+    {
+      "Title": "Privacy note",
+      "Summary": "Your public IP can reveal an approximate region. Avoid presenting the location as an exact address.",
+      "Url": ""
+    },
+    {
+      "Title": "IP address basics",
+      "Summary": "Learn the difference between public and private addresses in plain language.",
+      "Url": ""
+    },
+    {
+      "Title": "How accurate is this?",
+      "Summary": "IP geolocation is approximate and may be less reliable for VPNs, proxies, and mobile networks.",
+      "Url": ""
+    }
+  ]
+}

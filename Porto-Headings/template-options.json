@@ -12,7 +12,7 @@
         "h6"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the heading type from the available options."
+      "helper": "Choose the heading level. Use h1 only once per page, for the page title."
     },
     "HeadingColor": {
       "title": "Heading Color",
@@ -22,11 +22,11 @@
         "Primary",
         "Secondary",
         "Tertiary",
-        "quaternary",
-        "light"
+        "Quaternary",
+        "Light"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the heading color from the available options."
+      "helper": "Choose the color of the heading text. Pick a color that is easy to read on the background."
     },
     "Uppercase": {
       "title": "Uppercase",
@@ -36,13 +36,13 @@
         "Disabled"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the uppercase from the available options."
+      "helper": "Choose \"Enabled\" to show the heading in ALL CAPITALS. Choose \"Disabled\" to show it the way you typed it."
     },
     "EnableHeadingBorder": {
       "label": "Enable Heading Border",
       "type": "checkbox",
       "removeDefaultNone": true,
-      "helper": "Turn this setting on or off to control enable heading border."
+      "helper": "Turn this on to show a line with the heading."
     },
     "BorderStyle": {
       "title": "Border Style",
@@ -52,11 +52,10 @@
         "Double Border Bottom",
         "Left Heading With Border",
         "Right Heading With Border",
-        "Center Heading With Border",
         "Center Heading With Border"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the border style from the available options."
+      "helper": "Choose where the line shows and which side the heading sits on."
     },
     "BorderSize": {
       "title": "Border Size",
@@ -67,7 +66,7 @@
         "Bolder"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the border size from the available options."
+      "helper": "Choose how thick the line is."
     },
     "BorderColor": {
       "title": "Border Color",
@@ -76,11 +75,11 @@
         "Primary",
         "Secondary",
         "Tertiary",
-        "quaternary",
-        "light"
+        "Quaternary",
+        "Light"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the border color from the available options."
+      "helper": "Choose the color of the border."
     },
     "MarginTop": {
       "title": "Margin (top)",
@@ -95,7 +94,7 @@
         "mt-auto"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the margin (top) from the available options."
+      "helper": "Choose the space outside the top of this section. A bigger number adds more space."
     },
     "MarginBottom": {
       "title": "Margin (bottom)",
@@ -110,7 +109,7 @@
         "mb-auto"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the margin (bottom) from the available options."
+      "helper": "Choose the space outside the bottom of this section. A bigger number adds more space."
     },
     "PaddingTop": {
       "title": "Padding (top)",
@@ -125,7 +124,7 @@
         "pt-auto"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the padding (top) from the available options."
+      "helper": "Choose the space inside the top of this section. A bigger number adds more space."
     },
     "PaddingBottom": {
       "title": "Padding (bottom)",
@@ -140,7 +139,7 @@
         "pb-auto"
       ],
       "removeDefaultNone": true,
-      "helper": "Choose the padding (bottom) from the available options."
+      "helper": "Choose the space inside the bottom of this section. A bigger number adds more space."
     }
   }
 }

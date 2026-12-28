@@ -15,7 +15,7 @@
   "PaLabel": "Contact us to get started",
   "PaIcon": "fas fa-paper-plane",
   "SaText": "Learn More",
-  "SaUrl": "#",
+  "SaUrl": "/about",
   "SaCssClass": "",
   "SaLabel": "Learn more about our services",
   "SaIcon": "fas fa-info-circle"

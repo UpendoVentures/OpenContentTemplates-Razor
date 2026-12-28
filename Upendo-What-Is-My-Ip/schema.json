@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Items": {
+      "type": "array",
+      "title": "Information Cards",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "Summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "Url": {
+            "type": "string",
+            "title": "Link"
+          }
+        }
+      }
+    }
+  }
+}

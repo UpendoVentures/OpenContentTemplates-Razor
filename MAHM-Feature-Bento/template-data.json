@@ -1,0 +1,11 @@
+{
+  "BackgroundColorClass": "bg-white",
+  "AnimationLevel": "light",
+  "MarginTop": "mt-0",
+  "MarginBottom": "mb-0",
+  "PaddingTop": "pt-5",
+  "PaddingBottom": "pb-5",
+  "HeadingLevel": "h2",
+  "CardBackgroundColorClass": "bg-light",
+  "WideCardBackgroundColorClass": "bg-primary"
+}

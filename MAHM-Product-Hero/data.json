@@ -1,0 +1,29 @@
+{
+  "ModuleTitle": "MAHM Product Hero",
+  "ModuleAnchor": "",
+  "Eyebrow": "Rolling Expandable Bathtub",
+  "Heading": "A rolling bathtub for bathing at the bedside",
+  "Lead": "See how the expandable design works and shop online.",
+  "PrimaryButtonText": "Buy Now",
+  "PrimaryButtonUrl": "https://shopify.com",
+  "SecondaryButtonText": "Watch How It Works",
+  "SecondaryButtonUrl": "#how-it-works",
+  "SecondaryButtonIcon": "fas fa-play-circle",
+  "Image": "",
+  "ImageAlt": "A blue rolling bathtub beside a hospital bed",
+  "ImageCaption": "",
+  "Stats": [
+    {
+      "Label": "Length range",
+      "Value": "48 in. to 63 in."
+    },
+    {
+      "Label": "Height range",
+      "Value": "31.5 in. to 51 in."
+    },
+    {
+      "Label": "Frame",
+      "Value": "Rolling, with locking casters"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+@using System
+@using System.Globalization
+@using System.Text.RegularExpressions
+@using Upendo.Libraries.RunsOnUpendoCore.Helpers
+@inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    // Offsite http(s) links open in a new tab. Site paths, #anchors, mailto: and tel: links stay in the same tab.
+    public bool OpensInNewTab(string url)
+    {
+        if (String.IsNullOrWhiteSpace(url))
+        {
+            return false;
+        }
+
+        var trimmed = url.Trim();
+        if (!trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return TemplateHelper.IsOffsiteLink(trimmed);
+    }
+
+    // Null values make Razor leave the attribute out.
+    public string LinkTarget(string url)
+    {
+        return OpensInNewTab(url) ? "_blank" : null;
+    }
+
+    public string LinkRel(string url)
+    {
+        return OpensInNewTab(url) ? "noopener noreferrer" : null;
+    }
+
+    // Tells screen reader users that the link opens a new tab.
+    public System.Web.IHtmlString NewTabNote(string url)
+    {
+        return new System.Web.HtmlString(OpensInNewTab(url) ? "<span class=\"visually-hidden\"> (opens in a new tab)</span>" : String.Empty);
+    }
+
+    // Returns the allowed value that matches, or the fallback. Settings never reach markup unchecked.
+    public string AllowList(string value, string fallback, params string[] allowedValues)
+    {
+        if (!String.IsNullOrWhiteSpace(value))
+        {
+            var trimmed = value.Trim();
+            foreach (var allowedValue in allowedValues)
+            {
+                if (String.Equals(trimmed, allowedValue, StringComparison.OrdinalIgnoreCase))
+                {
+                    return allowedValue;
+                }
+            }
+        }
+
+        return fallback;
+    }
+
+    // A link is usable when it is a site path, an http(s) address, or a #anchor on this page.
+    public bool IsUsableLink(string value)
+    {
+        if (String.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        var trimmed = value.Trim();
+        if (Regex.IsMatch(trimmed, @"^#[A-Za-z0-9\-]+$"))
+        {
+            return true;
+        }
+
+        return UrlValidationHelper.IsLocalOrExternalHttpUrl(trimmed);
+    }
+
+    // Bootstrap theme colors get text-bg-* so the theme chooses a readable text color.
+    public string GetBackgroundClasses(string backgroundClass)
+    {
+        if (String.IsNullOrEmpty(backgroundClass))
+        {
+            return String.Empty;
+        }
+
+        var themeColors = new[] { "primary", "secondary", "success", "danger", "warning", "info", "light", "dark" };
+        foreach (var color in themeColors)
+        {
+            if (backgroundClass == "bg-" + color)
+            {
+                return "text-bg-" + color + " is-filled";
+            }
+        }
+
+        return backgroundClass;
+    }
+
+    public string GetAnimationName(string level)
+    {
+        if (level == "high")
+        {
+            return "zoomIn";
+        }
+
+        if (level == "medium")
+        {
+            return "fadeInUp";
+        }
+
+        return "fadeIn";
+    }
+}
+
+@{
+    TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+    RegisterStyleSheet("template.css");
+
+    var settings = Model.Settings;
+    var moduleId = Dnn.Module.ModuleID.ToString(CultureInfo.InvariantCulture);
+    var sectionId = "oc-mahm-action-band-" + moduleId;
+    var headingId = sectionId + "-heading";
+
+    var moduleAnchor = TemplateHelper.GetDynamicString(Model, "ModuleAnchor").Trim();
+    if (!Regex.IsMatch(moduleAnchor, @"^[A-Za-z0-9\-]+$"))
+    {
+        moduleAnchor = String.Empty;
+    }
+
+    var layout = AllowList(TemplateHelper.GetDynamicString(Model, "Layout"), "heading", "heading", "quote");
+    var eyebrow = TemplateHelper.GetDynamicString(Model, "Eyebrow").Trim();
+    var heading = TemplateHelper.GetDynamicString(Model, "Heading").Trim();
+    var text = TemplateHelper.GetDynamicString(Model, "Text").Trim();
+    var primaryText = TemplateHelper.GetDynamicString(Model, "PrimaryButtonText").Trim();
+    var primaryUrl = TemplateHelper.GetDynamicString(Model, "PrimaryButtonUrl").Trim();
+    var secondaryText = TemplateHelper.GetDynamicString(Model, "SecondaryButtonText").Trim();
+    var secondaryUrl = TemplateHelper.GetDynamicString(Model, "SecondaryButtonUrl").Trim();
+
+    var hasPrimary = !String.IsNullOrEmpty(primaryText) && IsUsableLink(primaryUrl);
+    var hasSecondary = !String.IsNullOrEmpty(secondaryText) && IsUsableLink(secondaryUrl);
+    var hasContent = !String.IsNullOrEmpty(eyebrow) || !String.IsNullOrEmpty(heading) || !String.IsNullOrEmpty(text) || hasPrimary || hasSecondary;
+
+    var backgroundClass = AllowList(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass"), "bg-primary",
+        "", "bg-white", "bg-body", "bg-transparent", "bg-primary", "bg-secondary", "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark",
+        "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle", "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle");
+    var animationLevel = AllowList(TemplateHelper.GetDynamicString(settings, "AnimationLevel"), "light", "none", "light", "medium", "high");
+    var animationName = GetAnimationName(animationLevel);
+    var primaryButtonColor = AllowList(TemplateHelper.GetDynamicString(settings, "PrimaryButtonColor"), "btn-warning", "btn-warning", "btn-primary", "btn-light", "btn-dark");
+
+    var marginTop = AllowList(TemplateHelper.GetDynamicString(settings, "MarginTop"), "mt-0", "mt-0", "mt-1", "mt-2", "mt-3", "mt-4", "mt-5", "mt-auto");
+    var marginBottom = AllowList(TemplateHelper.GetDynamicString(settings, "MarginBottom"), "mb-0", "mb-0", "mb-1", "mb-2", "mb-3", "mb-4", "mb-5", "mb-auto");
+    var paddingTop = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingTop"), "pt-5", "pt-0", "pt-1", "pt-2", "pt-3", "pt-4", "pt-5", "pt-auto");
+    var paddingBottom = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingBottom"), "pb-5", "pb-0", "pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-auto");
+
+    var sectionClass = "oc-mahm-action-band oc-mahm-action-band--" + layout + " " + GetBackgroundClasses(backgroundClass) + " " + marginTop + " " + marginBottom + " " + paddingTop + " " + paddingBottom;
+    // Null values make Razor leave the attribute out.
+    string ariaLabelledBy = !String.IsNullOrEmpty(heading) ? headingId : null;
+    string ariaLabel = String.IsNullOrEmpty(heading) && !String.IsNullOrEmpty(eyebrow) ? eyebrow : null;
+    string appearAnimation = animationLevel == "none" ? null : animationName;
+    var innerClass = "oc-mahm-action-band__inner" + (animationLevel == "none" ? String.Empty : " appear-animation appear-animation-visible " + animationName);
+}
+
+@if (!String.IsNullOrEmpty(moduleAnchor))
+{
+    <div id="@moduleAnchor"></div>
+}
+
+@if (hasContent)
+{
+    <section id="@sectionId"
+             class="@sectionClass"
+             data-animation-level="@animationLevel"
+             aria-labelledby="@ariaLabelledBy"
+             aria-label="@ariaLabel">
+        <div class="container-xxl">
+            <div class="@innerClass" data-appear-animation="@appearAnimation">
+                <div class="oc-mahm-action-band__content">
+                    @if (!String.IsNullOrEmpty(eyebrow))
+                    {
+                        <p class="oc-mahm-action-band__eyebrow">@eyebrow</p>
+                    }
+
+                    @if (!String.IsNullOrEmpty(heading))
+                    {
+                        if (layout == "quote")
+                        {
+                            <blockquote class="oc-mahm-action-band__quote">
+                                <p id="@headingId" class="oc-mahm-action-band__heading">&ldquo;@heading&rdquo;</p>
+                            </blockquote>
+                        }
+                        else
+                        {
+                            <h2 id="@headingId" class="oc-mahm-action-band__heading">@heading</h2>
+                        }
+                    }
+
+                    @if (!String.IsNullOrEmpty(text))
+                    {
+                        <p class="oc-mahm-action-band__text">@text</p>
+                    }
+                </div>
+
+                @if (hasPrimary || hasSecondary)
+                {
+                    <div class="oc-mahm-action-band__actions">
+                        @if (hasPrimary)
+                        {
+                            <a class="btn @primaryButtonColor rounded-pill oc-mahm-action-band__button" href="@primaryUrl" target="@LinkTarget(primaryUrl)" rel="@LinkRel(primaryUrl)">@(primaryText)@NewTabNote(primaryUrl)</a>
+                        }
+
+                        @if (hasSecondary)
+                        {
+                            <a class="btn rounded-pill oc-mahm-action-band__button oc-mahm-action-band__button--outline" href="@secondaryUrl" target="@LinkTarget(secondaryUrl)" rel="@LinkRel(secondaryUrl)">@(secondaryText)@NewTabNote(secondaryUrl)</a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

@@ -1,0 +1,13 @@
+{
+  "ButtonColor": "primary",
+  "ButtonStyle": "solid",
+  "ButtonShape": "rounded",
+  "ButtonSize": "md",
+  "ButtonWidth": "auto",
+  "ButtonAlign": "start",
+  "IconPosition": "end",
+  "MarginTop": "mt-5",
+  "MarginBottom": "mb-5",
+  "PaddingTop": "pt-5",
+  "PaddingBottom": "pb-5"
+}

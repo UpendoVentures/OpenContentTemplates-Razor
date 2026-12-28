@@ -1,0 +1,76 @@
+{
+  "helper": "A section with a short message and a demonstration video. The video loads only when a visitor presses play. A written walkthrough sits under the video so people can follow along without sound. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only). Buttons elsewhere on the page can link to this section with # and this name."
+    },
+    "Eyebrow": {
+      "type": "text",
+      "helper": "Optional. A few words shown above the heading, like a label.",
+      "placeholder": "See it in action"
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The main heading for this section. Keep it short.",
+      "placeholder": "See how it rolls, lowers, and expands"
+    },
+    "Text": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the heading. Plain text only.",
+      "placeholder": "Watch a short demonstration. The video has captions, and the full steps are written out below it."
+    },
+    "VideoUrl": {
+      "type": "url",
+      "helper": "The video to show. Paste a YouTube or Vimeo address, or a link to an .mp4 file that starts with / or https. Any other kind of link is ignored and no video shows.",
+      "placeholder": "https://www.youtube.com/watch?v=..."
+    },
+    "PosterImage": {
+      "type": "image",
+      "uploadfolder": "Content/",
+      "typeahead": {
+        "Folder": "Content/"
+      },
+      "helper": "Optional. The picture shown before the video plays. Uploads go to Content/. Use a wide picture at least 1280 by 720 pixels."
+    },
+    "PosterImageAlt": {
+      "type": "text",
+      "helper": "Describe the poster picture for visitors who use a screen reader. Keep it short.",
+      "placeholder": "The bathtub lowered to the floor with its sides open"
+    },
+    "CaptionsUrl": {
+      "type": "url",
+      "helper": "Optional. A captions file that ends in .vtt. It is used only when the video is an .mp4 file. YouTube and Vimeo videos use their own captions.",
+      "placeholder": "/Portals/0/Content/demo-captions.vtt"
+    },
+    "VideoTitle": {
+      "type": "text",
+      "helper": "Required for the video to show. A short name for the video. Screen readers read it out, and it is shown on the play bar.",
+      "placeholder": "Open demonstration and written walkthrough (captions included)"
+    },
+    "TranscriptHeading": {
+      "type": "text",
+      "helper": "The title of the written walkthrough that opens and closes under the video.",
+      "placeholder": "Written walkthrough"
+    },
+    "Transcript": {
+      "type": "ckeditor",
+      "configset": "basic",
+      "helper": "Optional. Write out what the video shows and says, step by step, so people can follow without sound. Use short sentences and a numbered list."
+    },
+    "ButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the button. The button only shows when it also has a link.",
+      "placeholder": "Buy Now"
+    },
+    "ButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    }
+  }
+}

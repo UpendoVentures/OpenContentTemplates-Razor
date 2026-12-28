@@ -1,0 +1,91 @@
+{
+  "helper": "A heading, a short intro, an optional button, and a grid of feature cards. Cards can be Large, Small, or Wide. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The section heading shown above the cards.",
+      "placeholder": "Get to know the bathtub"
+    },
+    "Intro": {
+      "type": "textarea",
+      "helper": "Optional. One short line under the heading.",
+      "placeholder": "Built around the practical questions caregivers ask first."
+    },
+    "ButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the button. The button only shows when it also has a link.",
+      "placeholder": "Watch How It Works"
+    },
+    "ButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "ButtonIcon": {
+      "type": "text",
+      "helper": "Optional. Enter a Font Awesome icon name, such as <code>fas fa-play-circle</code> or <code>fas fa-heartbeat</code>. <a href=\"https://fontawesome.com/v5/search?ic=free-collection\" target=\"_blank\" rel=\"noopener noreferrer\">Browse free icons on FontAwesome.com</a>.",
+      "placeholder": "fas fa-play-circle"
+    },
+    "Items": {
+      "type": "accordion",
+      "titleField": "Title",
+      "helper": "Add as many cards as you need. A Large card takes the most room. Small cards stack beside it. Wide cards show the photo on the left and the words on the right.",
+      "items": {
+        "fields": {
+          "Title": {
+            "type": "text",
+            "helper": "The card heading. Keep it short.",
+            "placeholder": "Expandable design (48 in. to 63 in.)"
+          },
+          "Text": {
+            "type": "textarea",
+            "helper": "Optional. One or two short sentences about this feature.",
+            "placeholder": "Contracts for tight spaces and extends when full length is needed."
+          },
+          "Badge": {
+            "type": "text",
+            "helper": "Optional. A short label shown on the card.",
+            "placeholder": "Length Adjusts"
+          },
+          "Image": {
+            "type": "image",
+            "uploadfolder": "Content/",
+            "typeahead": {
+              "Folder": "Content/"
+            },
+            "helper": "Optional. A photo for this card. Uploads go to Content/."
+          },
+          "ImageAlt": {
+            "type": "text",
+            "helper": "Important for accessibility. Describe the photo for people who cannot see it. Leave this blank only if the photo is just decoration.",
+            "placeholder": "The bathtub frame in its shortest position"
+          },
+          "Size": {
+            "type": "select",
+            "optionLabels": [
+              "Large",
+              "Small",
+              "Wide"
+            ],
+            "optionValues": [
+              "large",
+              "small",
+              "wide"
+            ],
+            "removeDefaultNone": true,
+            "sort": false,
+            "helper": "Choose how big this card is. Large cards are tall, small cards stack beside them, and wide cards run across the grid."
+          }
+        }
+      }
+    }
+  }
+}

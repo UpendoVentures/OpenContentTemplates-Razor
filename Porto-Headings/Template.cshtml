@@ -1,9 +1,110 @@
+@using System
+@using System.Text.RegularExpressions
 @using DotNetNuke.Entities.Modules
 @using Upendo.Libraries.RunsOnUpendoCore.Helpers
 @inherits Satrabel.OpenContent.Components.OpenContentWebPage
+
+@functions {
+    // Returns the allowed value that matches, or the fallback. Missing or unknown settings never reach the markup.
+    public string AllowList(string value, string fallback, params string[] allowedValues)
+    {
+        var trimmed = (value ?? String.Empty).Trim();
+        foreach (var allowedValue in allowedValues)
+        {
+            if (String.Equals(trimmed, allowedValue, StringComparison.OrdinalIgnoreCase))
+            {
+                return allowedValue;
+            }
+        }
+
+        return fallback;
+    }
+
+    public string GetSpacingClass(string value, string prefix)
+    {
+        return AllowList(value, String.Empty, prefix + "-0", prefix + "-1", prefix + "-2", prefix + "-3", prefix + "-4", prefix + "-5", prefix + "-auto");
+    }
+
+    public string GetColorClass(string value)
+    {
+        return AllowList(value, String.Empty, "heading-primary", "heading-secondary", "heading-tertiary", "heading-quaternary", "heading-light");
+    }
+
+    // Keeps only inline formatting, so the editor's paragraphs or lists never end up inside the heading tag.
+    // Run this after the Core sanitizer. It limits the tags; it does not make unsafe HTML safe.
+    public string KeepInlineHtml(string html)
+    {
+        const string tagPattern = "<(/?)([a-zA-Z][a-zA-Z0-9]*)((?:\"[^\"]*\"|'[^']*'|[^'\">])*)>";
+        var inlineTags = new[] { "strong", "b", "em", "i", "u", "s", "small", "mark", "sub", "sup", "span", "code", "br", "a" };
+        var blockTags = new[] { "p", "div", "li", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6" };
+
+        var result = Regex.Replace(html ?? String.Empty, tagPattern, delegate(Match match)
+        {
+            var tagName = match.Groups[2].Value.ToLowerInvariant();
+            if (Array.IndexOf(inlineTags, tagName) >= 0)
+            {
+                return match.Value;
+            }
+
+            // The end of a paragraph becomes a line break.
+            return match.Groups[1].Value == "/" && Array.IndexOf(blockTags, tagName) >= 0 ? "<br />" : String.Empty;
+        });
+
+        return Regex.Replace(result, @"^(?:\s|&nbsp;|<br\s*/?>)+|(?:\s|&nbsp;|<br\s*/?>)+$", String.Empty, RegexOptions.IgnoreCase);
+    }
+}
+
 @{
     // Update or create the "hideadminborder" setting with the value "True"
     TemplateHelper.HideAdminBorder(Dnn.Module.ModuleID, Dnn.Module.TabID);
+
+    string headingSource = TemplateHelper.GetDynamicString(Model, "Heading");
+    string subHeading = TemplateHelper.GetDynamicString(Model, "SubHeading").Trim();
+    var headingHtml = KeepInlineHtml(RichTextSanitizer.SanitizeBlogContent(headingSource));
+    var hasSubHeading = !String.IsNullOrEmpty(subHeading);
+
+    var settings = Model.Settings;
+    string headingTypeSetting = TemplateHelper.GetDynamicString(settings, "HeadingType");
+    string headingColorSetting = TemplateHelper.GetDynamicString(settings, "HeadingColor");
+    string uppercaseSetting = TemplateHelper.GetDynamicString(settings, "Uppercase");
+    string enableBorderSetting = TemplateHelper.GetDynamicString(settings, "EnableHeadingBorder");
+    string borderStyleSetting = TemplateHelper.GetDynamicString(settings, "BorderStyle");
+    string borderSizeSetting = TemplateHelper.GetDynamicString(settings, "BorderSize");
+    string borderColorSetting = TemplateHelper.GetDynamicString(settings, "BorderColor");
+    string marginTopSetting = TemplateHelper.GetDynamicString(settings, "MarginTop");
+    string marginBottomSetting = TemplateHelper.GetDynamicString(settings, "MarginBottom");
+    string paddingTopSetting = TemplateHelper.GetDynamicString(settings, "PaddingTop");
+    string paddingBottomSetting = TemplateHelper.GetDynamicString(settings, "PaddingBottom");
+
+    var headingTag = AllowList(headingTypeSetting, "h3", "h1", "h2", "h3", "h4", "h5", "h6");
+    var hasBorder = String.Equals(enableBorderSetting, "true", StringComparison.OrdinalIgnoreCase);
+
+    // "Disabled" is saved as "text-capitalize". It adds no class, so the text shows the way it was typed.
+    var uppercaseClass = AllowList(uppercaseSetting, String.Empty, "text-uppercase");
+
+    var rowClass = String.Join(" ", new[]
+    {
+        "row",
+        GetSpacingClass(marginTopSetting, "mt"),
+        GetSpacingClass(marginBottomSetting, "mb"),
+        GetSpacingClass(paddingTopSetting, "pt"),
+        GetSpacingClass(paddingBottomSetting, "pb")
+    });
+
+    var wrapperClass = String.Empty;
+    if (hasBorder)
+    {
+        var borderStyle = AllowList(borderStyleSetting, "heading-bottom-border",
+            "heading-bottom-border",
+            "heading-bottom-double-border",
+            "heading-middle-border",
+            "heading-middle-border heading-middle-border-reverse",
+            "heading-middle-border heading-middle-border-center");
+        var borderSize = AllowList(borderSizeSetting, String.Empty, "heading-border-lg", "heading-border-xl");
+        wrapperClass = String.Join(" ", new[] { "heading", GetColorClass(borderColorSetting), "heading-border", borderStyle, borderSize });
+    }
+
+    var titleClass = String.Join(" ", new[] { hasSubHeading ? "mb-0" : String.Empty, uppercaseClass, GetColorClass(headingColorSetting) }).Trim();
 }
 
 @if (!string.IsNullOrEmpty(Model.ModuleAnchor))
@@ -11,26 +112,16 @@
     <div id="@Model.ModuleAnchor"></div>
 }
 <div class="container">
-    <div class="row @Model.Settings.MarginTop @Model.Settings.MarginBottom @Model.Settings.PaddingTop @Model.Settings.PaddingBottom">
-    @if (Model.Settings.EnableHeadingBorder)
-    {
-        <div class="heading @Model.Settings.BorderColor heading-border @Model.Settings.BorderStyle @Model.Settings.BorderSize">
-            <@Model.Settings.HeadingType class="@(Model.SubHeading != null ? "mb-none" : "") @Model.Settings.Uppercase @Model.Settings.HeadingColor">@Model.Heading</@Model.Settings.HeadingType>
-
-            @if (Model.SubHeading != null)
-            {
-                <p class="mb-xlg mt-sm">@Model.SubHeading</p>
-            }
+    <div class="@rowClass">
+        <div class="col-12">
+            <div class="@wrapperClass">
+                @* Razor prints a dynamic closing tag as plain text inside a code block, so both tags are written out. The tag name is allow-listed. *@
+                @Html.Raw("<" + headingTag + " class=\"" + titleClass + "\">" + headingHtml + "</" + headingTag + ">")
+                @if (hasSubHeading)
+                {
+                    <p class="mb-5 mt-2">@subHeading</p>
+                }
+            </div>
         </div>
-    }
-    else
-    {
-        <@Model.Settings.HeadingType class="@(Model.SubHeading != null ? "mb-none" : "") @Model.Settings.Uppercase @Model.Settings.HeadingColor">@Model.Heading</@Model.Settings.HeadingType>
-
-            if (Model.SubHeading != null)
-            {
-                <p class="mb-xlg mt-sm">@Model.SubHeading</p>
-            }
-    }
     </div>
 </div>

@@ -1,0 +1,172 @@
+{
+  "fields": {
+    "IconBoxesType": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Classic (boxes)", "Simple (light boxes)", "Full (solid color tiles)"],
+      "helper": "Choose the overall look. \"Classic\" shows each item in its own box. \"Simple\" is a lighter version that works well with the \"Plain\" box style. \"Full\" fills each item with your box color and places the tiles edge to edge."
+    },
+    "DisplayWidth": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Full Width", "Partial Width, Centered", "Half Width, Centered"],
+      "helper": "Choose how much of the page width the boxes use. On phones, the boxes always use the full width."
+    },
+    "DisplayAxis": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Stacked (one box per row)", "Side by side (boxes in a row)"],
+      "helper": "Choose whether the boxes stack on top of each other or sit side by side. On phones, the boxes always stack."
+    },
+    "Columns": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["2 boxes", "3 boxes", "4 boxes"],
+      "dependencies": {
+        "DisplayAxis": ["horizontally"]
+      },
+      "helper": "Choose how many boxes fit in one row on large screens. Tablets show 2 boxes per row, and phones show 1."
+    },
+    "IconPosition": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Above the title", "Left of the text", "Right of the text"],
+      "helper": "Choose where the icon sits in each box. On right-to-left language pages, left and right are swapped automatically."
+    },
+    "IconSize": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Extra Small", "Small", "Medium", "Large", "Extra Large"],
+      "helper": "Choose how big the icon circle is."
+    },
+    "TextAlign": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Left", "Center", "Right"],
+      "dependencies": {
+        "IconPosition": ["top"]
+      },
+      "helper": "Choose how the icon, title, text, and button line up inside each box. On right-to-left language pages, left and right are swapped automatically."
+    },
+    "Color": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Primary", "Secondary", "Success (green)", "Danger (red)", "Warning (yellow)", "Info (light blue)", "Light", "Dark"],
+      "helper": "Choose the main color for the icons and dividers. In the \"Full\" layout, this is also the tile color. These colors come from your site's theme."
+    },
+    "BoxStyle": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Thin border", "Soft shadow", "Light gray background", "Plain (no box)"],
+      "dependencies": {
+        "IconBoxesType": ["Classic", "Simple"]
+      },
+      "helper": "Choose how the edge of each box looks. \"Plain\" removes the box so only the icon and text show."
+    },
+    "HoverEffect": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["None", "Lift up slightly"],
+      "helper": "Choose whether a box rises a little when a visitor points at it. Visitors who turn off motion in their device settings will not see it move."
+    },
+    "TitleTag": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Heading 2", "Heading 3", "Heading 4"],
+      "helper": "Choose the heading level for the box titles. Pick one step below the heading above this module, such as \"Heading 3\" under a \"Heading 2\". This helps people who use screen readers."
+    },
+    "UppercaseTitle": {
+      "type": "checkbox",
+      "rightLabel": "Show titles in capital letters",
+      "helper": "Turn this on to show every box title in capital letters."
+    },
+    "AddTopDivider": {
+      "type": "checkbox",
+      "rightLabel": "Show a short line under each title",
+      "helper": "Turn this on to add a short colored line between each title and its text."
+    },
+    "AddBottomDivider": {
+      "type": "checkbox",
+      "rightLabel": "Show a short line above each button",
+      "helper": "Turn this on to add a short colored line above each button. It only shows on boxes that have a button."
+    },
+    "ButtonColor": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Primary", "Secondary", "Success (green)", "Danger (red)", "Warning (yellow)", "Info (light blue)", "Light", "Dark", "Plain Link"],
+      "helper": "Choose the button color. These colors come from your site's theme. \"Plain Link\" looks like a text link instead of a button. In the \"Full\" layout, pick a color that stands out from the tile color."
+    },
+    "ButtonSize": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Extra Small", "Small", "Medium", "Large", "Extra Large"],
+      "helper": "Choose how big the buttons are."
+    },
+    "EnableAnimations": {
+      "type": "checkbox",
+      "rightLabel": "Animate the boxes",
+      "helper": "Turn this on to make every box move onto the screen when a visitor scrolls to it. A box with its own animation uses that one instead."
+    },
+    "AnimationType": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["Bounce In", "Fade In", "Fade In, Up"],
+      "dependencies": {
+        "EnableAnimations": true
+      },
+      "helper": "Choose how the boxes move onto the screen."
+    },
+    "AnimationDelay": {
+      "type": "select",
+      "sort": false,
+      "removeDefaultNone": true,
+      "optionLabels": ["No wait", "0.3 seconds", "0.6 seconds", "0.9 seconds", "1.2 seconds"],
+      "dependencies": {
+        "EnableAnimations": true
+      },
+      "helper": "Choose how long to wait before the animation starts."
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "select",
+      "optionLabels": ["mt-0", "mt-1", "mt-2", "mt-3", "mt-4", "mt-5", "mt-auto"],
+      "removeDefaultNone": true,
+      "helper": "Choose the space outside the top of this module. A bigger number adds more space."
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "select",
+      "optionLabels": ["mb-0", "mb-1", "mb-2", "mb-3", "mb-4", "mb-5", "mb-auto"],
+      "removeDefaultNone": true,
+      "helper": "Choose the space outside the bottom of this module. A bigger number adds more space."
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "select",
+      "optionLabels": ["pt-0", "pt-1", "pt-2", "pt-3", "pt-4", "pt-5", "pt-auto"],
+      "removeDefaultNone": true,
+      "helper": "Choose the space inside the top of this module. A bigger number adds more space."
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "select",
+      "optionLabels": ["pb-0", "pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-auto"],
+      "removeDefaultNone": true,
+      "helper": "Choose the space inside the bottom of this module. A bigger number adds more space."
+    }
+  }
+}

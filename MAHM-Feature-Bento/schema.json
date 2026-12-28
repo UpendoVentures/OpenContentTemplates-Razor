@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Intro": {
+      "type": "string",
+      "title": "Intro"
+    },
+    "ButtonText": {
+      "type": "string",
+      "title": "Button Text"
+    },
+    "ButtonUrl": {
+      "type": "string",
+      "title": "Button Link"
+    },
+    "ButtonIcon": {
+      "type": "string",
+      "title": "Button Icon",
+      "pattern": "^[A-Za-z0-9 _-]*$"
+    },
+    "Items": {
+      "type": "array",
+      "title": "Feature Cards",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "Text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "Badge": {
+            "type": "string",
+            "title": "Badge"
+          },
+          "Image": {
+            "type": "string",
+            "title": "Image"
+          },
+          "ImageAlt": {
+            "type": "string",
+            "title": "Image Description"
+          },
+          "Size": {
+            "type": "string",
+            "title": "Card Size",
+            "enum": [
+              "large",
+              "small",
+              "wide"
+            ],
+            "default": "small"
+          }
+        }
+      }
+    }
+  }
+}

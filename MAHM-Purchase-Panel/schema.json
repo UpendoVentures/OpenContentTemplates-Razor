@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Badge": {
+      "type": "string",
+      "title": "Badge"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "Details": {
+      "type": "array",
+      "title": "Details",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "Value": {
+            "type": "string",
+            "title": "Value"
+          }
+        }
+      }
+    },
+    "PrimaryButtonText": {
+      "type": "string",
+      "title": "Main Button Text"
+    },
+    "PrimaryButtonUrl": {
+      "type": "string",
+      "title": "Main Button Link"
+    },
+    "SecondaryButtonText": {
+      "type": "string",
+      "title": "Second Button Text"
+    },
+    "SecondaryButtonUrl": {
+      "type": "string",
+      "title": "Second Button Link"
+    },
+    "Note": {
+      "type": "string",
+      "title": "Note"
+    },
+    "EvidenceHeading": {
+      "type": "string",
+      "title": "Evidence Heading"
+    },
+    "EvidenceQuote": {
+      "type": "string",
+      "title": "Evidence Quote"
+    },
+    "EvidenceAttribution": {
+      "type": "string",
+      "title": "Evidence Attribution"
+    }
+  }
+}

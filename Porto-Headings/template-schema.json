@@ -11,7 +11,8 @@
 				"h4",
 				"h5",
 				"h6"
-            ]
+            ],
+            "default": "h3"
         },
         "HeadingColor": {
             "title": "Heading Color",
@@ -46,7 +47,8 @@
                 "heading-middle-border",
                 "heading-middle-border heading-middle-border-reverse",
                 "heading-middle-border heading-middle-border-center"                
-            ]
+            ],
+            "default": "heading-bottom-border"
         },
         "BorderSize": {
             "title": "Border Size",
@@ -66,7 +68,8 @@
 				"heading-tertiary",
 				"heading-quaternary",
 				"heading-light"
-            ]
+            ],
+            "default": "heading-primary"
         },      
         "MarginTop": {
             "title": "Margin (top)",
@@ -79,7 +82,8 @@
 				"mt-4",
 				"mt-5",
 				"mt-auto"
-            ]
+            ],
+            "default": "mt-5"
         },
         "MarginBottom": {
             "title": "Margin (bottom)",
@@ -92,7 +96,8 @@
 				"mb-4",
 				"mb-5",
 				"mb-auto"
-            ]
+            ],
+            "default": "mb-5"
         },
         "PaddingTop": {
             "title": "Padding (top)",
@@ -105,7 +110,8 @@
 				"pt-4",
 				"pt-5",
 				"pt-auto"
-            ]
+            ],
+            "default": "pt-5"
         },
         "PaddingBottom": {
             "title": "Padding (bottom)",
@@ -118,7 +124,8 @@
 				"pb-4",
 				"pb-5",
 				"pb-auto"
-            ]
+            ],
+            "default": "pb-5"
         }
     },
     "dependencies": {

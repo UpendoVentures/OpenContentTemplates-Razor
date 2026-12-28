@@ -1,0 +1,189 @@
+{
+  "fields": {
+    "BackgroundColorClass": {
+      "title": "Section background color",
+      "type": "select",
+      "optionLabels": [
+        "Theme default (no background)",
+        "White",
+        "Page background",
+        "Transparent",
+        "Primary (main brand color)",
+        "Secondary",
+        "Success",
+        "Danger (use sparingly)",
+        "Warning (accent color)",
+        "Info",
+        "Light",
+        "Dark",
+        "Primary, soft",
+        "Secondary, soft",
+        "Success, soft",
+        "Danger, soft",
+        "Warning, soft",
+        "Info, soft",
+        "Light, soft",
+        "Dark, soft"
+      ],
+      "optionValues": [
+        "",
+        "bg-white",
+        "bg-body",
+        "bg-transparent",
+        "bg-primary",
+        "bg-secondary",
+        "bg-success",
+        "bg-danger",
+        "bg-warning",
+        "bg-info",
+        "bg-light",
+        "bg-dark",
+        "bg-primary-subtle",
+        "bg-secondary-subtle",
+        "bg-success-subtle",
+        "bg-danger-subtle",
+        "bg-warning-subtle",
+        "bg-info-subtle",
+        "bg-light-subtle",
+        "bg-dark-subtle"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose the color behind this whole section. The colors come from the site's theme, and the text color changes to stay easy to read."
+    },
+    "AnimationLevel": {
+      "title": "Animation level",
+      "type": "select",
+      "optionLabels": [
+        "None",
+        "Light",
+        "Medium",
+        "High"
+      ],
+      "optionValues": [
+        "none",
+        "light",
+        "medium",
+        "high"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose how much this section moves when it appears. Visitors who turn off motion on their device never see it move."
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "select",
+      "optionLabels": [
+        "mt-0",
+        "mt-1",
+        "mt-2",
+        "mt-3",
+        "mt-4",
+        "mt-5",
+        "mt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above this section. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "mb-0",
+        "mb-1",
+        "mb-2",
+        "mb-3",
+        "mb-4",
+        "mb-5",
+        "mb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below this section. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "select",
+      "optionLabels": [
+        "pt-0",
+        "pt-1",
+        "pt-2",
+        "pt-3",
+        "pt-4",
+        "pt-5",
+        "pt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above this section. Padding is space inside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "pb-0",
+        "pb-1",
+        "pb-2",
+        "pb-3",
+        "pb-4",
+        "pb-5",
+        "pb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below this section. Padding is space inside the background color. 0 is none and 5 is the most."
+    },
+    "HeadingLevel": {
+      "title": "Heading level",
+      "type": "select",
+      "optionLabels": [
+        "Heading 2 (main section heading)",
+        "Heading 3 (sub-section heading)"
+      ],
+      "optionValues": [
+        "h2",
+        "h3"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose h2 if this is a main section on the page. Choose h3 if it sits under another heading. This helps people who use screen readers."
+    },
+    "CardBackgroundColorClass": {
+      "title": "Card background color",
+      "type": "select",
+      "optionLabels": [
+        "Primary (main brand color)",
+        "Dark",
+        "Secondary",
+        "Light",
+        "White",
+        "Info, soft"
+      ],
+      "optionValues": [
+        "bg-primary",
+        "bg-dark",
+        "bg-secondary",
+        "bg-light",
+        "bg-white",
+        "bg-info-subtle"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose the color of the card. The colors come from the site's theme, and the text color changes to stay easy to read."
+    },
+    "ImagePosition": {
+      "title": "Image position",
+      "type": "select",
+      "optionLabels": [
+        "Below the text",
+        "Above the text",
+        "Beside the text"
+      ],
+      "optionValues": [
+        "bottom",
+        "top",
+        "side"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose where the photo sits on the card. Beside the text works best when the card is wide. On small screens the photo always sits below the text."
+    }
+  }
+}

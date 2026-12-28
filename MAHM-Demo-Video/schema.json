@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Eyebrow": {
+      "type": "string",
+      "title": "Eyebrow"
+    },
+    "Heading": {
+      "type": "string",
+      "title": "Heading"
+    },
+    "Text": {
+      "type": "string",
+      "title": "Text"
+    },
+    "VideoUrl": {
+      "type": "string",
+      "title": "Video Link"
+    },
+    "PosterImage": {
+      "type": "string",
+      "title": "Poster Image"
+    },
+    "PosterImageAlt": {
+      "type": "string",
+      "title": "Poster Image Alt Text"
+    },
+    "CaptionsUrl": {
+      "type": "string",
+      "title": "Captions File"
+    },
+    "VideoTitle": {
+      "type": "string",
+      "title": "Video Title"
+    },
+    "TranscriptHeading": {
+      "type": "string",
+      "title": "Walkthrough Heading"
+    },
+    "Transcript": {
+      "type": "string",
+      "title": "Written Walkthrough"
+    },
+    "ButtonText": {
+      "type": "string",
+      "title": "Button Text"
+    },
+    "ButtonUrl": {
+      "type": "string",
+      "title": "Button Link"
+    }
+  }
+}

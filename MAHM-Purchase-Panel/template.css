@@ -1,0 +1,186 @@
+/* MAHM-Purchase-Panel: product card with details, buttons, and an optional customer quote.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-purchase-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.oc-mahm-purchase-panel__container {
+    height: 100%;
+}
+
+.oc-mahm-purchase-panel__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--bs-border-color, currentColor);
+    border-radius: 1.5rem;
+    color: var(--bs-body-color);
+}
+
+.oc-mahm-purchase-panel__badge {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.25rem 1rem;
+    border-radius: 50rem;
+    background-color: var(--bs-primary);
+    color: var(--bs-white);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.oc-mahm-purchase-panel__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-purchase-panel__description {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-purchase-panel__details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.oc-mahm-purchase-panel__detail-label {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-purchase-panel__detail-value {
+    margin: 0.25rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+.oc-mahm-purchase-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.oc-mahm-purchase-panel__button {
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+/* The outline button follows the card's text color, so it stays readable on any card color.
+   Bootstrap's .btn reads its colors from --bs-btn-* variables, so set those too: otherwise the result depends on
+   whether the theme's CSS or this file loads last. The parent selector keeps this ahead of .btn and .btn:hover. */
+.oc-mahm-purchase-panel .oc-mahm-purchase-panel__button--outline,
+.oc-mahm-purchase-panel .oc-mahm-purchase-panel__button--outline:visited {
+    --bs-btn-color: currentColor;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-color: currentColor;
+    --bs-btn-hover-color: currentColor;
+    --bs-btn-hover-bg: rgba(var(--bs-primary-rgb), 0.1);
+    --bs-btn-hover-border-color: currentColor;
+    --bs-btn-active-color: currentColor;
+    --bs-btn-active-bg: rgba(var(--bs-primary-rgb), 0.15);
+    --bs-btn-active-border-color: currentColor;
+    border: 2px solid currentColor;
+    background-color: transparent;
+    color: inherit;
+}
+
+.oc-mahm-purchase-panel .oc-mahm-purchase-panel__button--outline:hover,
+.oc-mahm-purchase-panel .oc-mahm-purchase-panel__button--outline:focus-visible,
+.oc-mahm-purchase-panel .oc-mahm-purchase-panel__button--outline:active {
+    border-color: currentColor;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: inherit;
+}
+
+.oc-mahm-purchase-panel__button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.oc-mahm-purchase-panel[data-animation-level="medium"] .oc-mahm-purchase-panel__button:hover,
+.oc-mahm-purchase-panel[data-animation-level="high"] .oc-mahm-purchase-panel__button:hover {
+    transform: translateY(-2px);
+}
+
+.oc-mahm-purchase-panel__note {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.oc-mahm-purchase-panel__evidence {
+    margin-top: auto;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--bs-warning);
+    border-radius: 0.75rem;
+    background-color: rgba(var(--bs-primary-rgb), 0.06);
+}
+
+.oc-mahm-purchase-panel__evidence-heading {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.oc-mahm-purchase-panel__figure {
+    margin: 0;
+}
+
+.oc-mahm-purchase-panel__quote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.oc-mahm-purchase-panel__quote p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-purchase-panel__attribution {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+@media (max-width: 47.99rem) {
+    .oc-mahm-purchase-panel__button {
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-purchase-panel *,
+    .oc-mahm-purchase-panel .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "ModuleTitle": "MAHM Team and Departments",
+  "ModuleAnchor": "",
+  "Heading": "Meet the people who can help",
+  "Intro": "Our team is here to answer your questions. Find the group that matches what you need.",
+  "People": [
+    {
+      "Name": "Team member name",
+      "Role": "Founder",
+      "Department": "Founder story and sales",
+      "Bio": "Shares the story behind the company and helps you choose the right product.",
+      "Photo": "",
+      "PhotoAlt": "",
+      "Email": "",
+      "Phone": "",
+      "ContactText": "Contact"
+    },
+    {
+      "Name": "Team member name",
+      "Role": "Sales specialist",
+      "Department": "Founder story and sales",
+      "Bio": "Answers questions about options and ordering.",
+      "Photo": "",
+      "PhotoAlt": "",
+      "Email": "",
+      "Phone": "",
+      "ContactText": "Contact"
+    },
+    {
+      "Name": "Team member name",
+      "Role": "Funding specialist",
+      "Department": "Insurance, funding, and reimbursement",
+      "Bio": "Helps you find out what funding options may be available to you.",
+      "Photo": "",
+      "PhotoAlt": "",
+      "Email": "",
+      "Phone": "",
+      "ContactText": "Contact"
+    }
+  ]
+}

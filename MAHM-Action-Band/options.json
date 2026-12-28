@@ -1,0 +1,61 @@
+{
+  "helper": "A full-width band with a short message and up to two buttons. Use it for a call to action or to share a short quote. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Layout": {
+      "type": "select",
+      "optionLabels": [
+        "Heading (call to action)",
+        "Quote"
+      ],
+      "optionValues": [
+        "heading",
+        "quote"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Heading shows the main text as a section title. Quote shows it in quotation marks, like something a person said."
+    },
+    "Eyebrow": {
+      "type": "text",
+      "helper": "Optional. A few words shown above the main text, like a label.",
+      "placeholder": "Inspired by a family's own experience"
+    },
+    "Heading": {
+      "type": "textarea",
+      "helper": "The main text. Keep it short. For the Quote layout, type the words only; the quotation marks are added for you.",
+      "placeholder": "Have a question before you buy?"
+    },
+    "Text": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the main text.",
+      "placeholder": "Contact our team to learn more."
+    },
+    "PrimaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the main button. The button only shows when it also has a link.",
+      "placeholder": "Buy Now"
+    },
+    "PrimaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "SecondaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the second button. The button only shows when it also has a link.",
+      "placeholder": "Ask a Question"
+    },
+    "SecondaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    }
+  }
+}

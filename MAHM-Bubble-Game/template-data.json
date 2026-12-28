@@ -1,0 +1,12 @@
+{
+  "BackgroundColorClass": "bg-white",
+  "AnimationLevel": "light",
+  "MarginTop": "mt-0",
+  "MarginBottom": "mb-0",
+  "PaddingTop": "pt-5",
+  "PaddingBottom": "pb-5",
+  "RoundSeconds": "60",
+  "BubbleGoal": "20",
+  "BubbleSpeed": "slow",
+  "ButtonColor": "btn-warning"
+}

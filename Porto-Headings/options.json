@@ -12,11 +12,11 @@
     },
     "Heading": {
       "type": "wysihtml",
-      "helper": "Enter the formatted content for heading. Keep the text clear and easy to read."
+      "helper": "Enter the heading. Keep it short and clear. You can make some words bold or italic."
     },
     "SubHeading": {
       "type": "text",
-      "helper": "Enter the sub heading to use in this template. Use clear wording that visitors will understand."
+      "helper": "Optional. Enter a short line to show below the heading."
     }
   }
 }

@@ -1,0 +1,195 @@
+/* MAHM-Team-Departments: people grouped by department.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-mahm-resource-cards {
+    position: relative;
+    width: 100%;
+}
+
+.oc-mahm-resource-cards__header {
+    max-width: 48rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+.oc-mahm-resource-cards__heading {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: none;
+}
+
+.oc-mahm-resource-cards__intro {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-resource-cards__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 36rem) {
+    .oc-mahm-resource-cards__list--cols-2,
+    .oc-mahm-resource-cards__list--cols-3,
+    .oc-mahm-resource-cards__list--cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 62rem) {
+    .oc-mahm-resource-cards__list--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .oc-mahm-resource-cards__list--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.oc-mahm-resource-cards__item {
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.oc-mahm-resource-cards__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    color: var(--bs-body-color);
+    transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.oc-mahm-resource-cards__card.is-linked:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+.oc-mahm-resource-cards__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.oc-mahm-resource-cards__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.oc-mahm-resource-cards__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+}
+
+.oc-mahm-resource-cards__type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.75rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--bs-warning);
+    color: var(--bs-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.oc-mahm-resource-cards__title {
+    margin: 0;
+    color: var(--bs-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+/* The title link stretches over the whole card, so the card is one click target and one tab stop. */
+.oc-mahm-resource-cards__link,
+.oc-mahm-resource-cards__link:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.oc-mahm-resource-cards__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.oc-mahm-resource-cards__link:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.oc-mahm-resource-cards__card:focus-within {
+    box-shadow: 0 0 0 3px var(--bs-primary);
+}
+
+.oc-mahm-resource-cards__date {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.oc-mahm-resource-cards__summary {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.oc-mahm-resource-cards__cta {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    color: var(--bs-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.oc-mahm-resource-cards__footer {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.oc-mahm-resource-cards__button {
+    min-height: 2.75rem;
+    padding: 0.65rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.oc-mahm-resource-cards__button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Section headings inherit the band's text color on filled backgrounds. */
+.oc-mahm-resource-cards.is-filled .oc-mahm-resource-cards__heading,
+.oc-mahm-resource-cards.is-filled .oc-mahm-resource-cards__intro {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-mahm-resource-cards *,
+    .oc-mahm-resource-cards .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

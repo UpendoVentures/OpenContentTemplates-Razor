@@ -1,0 +1,8 @@
+{
+  "ModuleTitle": "Buttons",
+  "ModuleAnchor": "",
+  "Button": "Get Started",
+  "Link": "/contact",
+  "Icon": "fas fa-arrow-right",
+  "AdditionalCss": ""
+}
