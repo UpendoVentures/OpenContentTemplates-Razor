@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "ModuleTitle": {
+      "type": "string",
+      "title": "Module Title"
+    },
+    "ModuleAnchor": {
+      "type": "string",
+      "title": "Module Anchor",
+      "pattern": "^$|^[a-zA-Z0-9\\-]+$"
+    },
+    "Quote": {
+      "type": "string",
+      "title": "Testimonial (required)",
+      "required": true
+    },
+    "AuthorName": {
+      "type": "string",
+      "title": "Full Name (required)",
+      "required": true
+    },
+    "AuthorTagline": {
+      "type": "string",
+      "title": "Job Title or Tagline"
+    },
+    "Url": {
+      "type": "string",
+      "title": "Link"
+    }
+  }
+}

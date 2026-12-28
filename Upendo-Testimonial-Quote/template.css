@@ -1,0 +1,345 @@
+/* Upendo-Testimonial-Quote: an editorial quote with hanging quote marks and a line that leads to the name.
+   Selectors are doubled up on purpose so the theme's blockquote, figure, and link styles do not change the design. */
+
+/* ---------- Stage ---------- */
+
+.oc-testimonial-quote,
+.oc-testimonial-quote *,
+.oc-testimonial-quote *::before,
+.oc-testimonial-quote *::after {
+    box-sizing: border-box;
+}
+
+.oc-testimonial-quote {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.oc-testimonial-quote.is-roomy {
+    min-height: 25rem;
+}
+
+.oc-testimonial-quote__card {
+    --oc-tq-accent: currentColor;
+    --oc-tq-mark-opacity: 0.55;
+    --oc-tq-line-opacity: 0.2;
+    --oc-tq-muted-opacity: 0.75;
+    width: 100%;
+    max-width: 32.75rem;
+    margin: 0 auto;
+}
+
+.oc-testimonial-quote__card.is-card {
+    position: relative;
+    max-width: 38.75rem;
+    padding: clamp(1.75rem, 5vw, 3rem);
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+/* ---------- Quote ---------- */
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__figure {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    padding-inline-start: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+/* In a card, the whole card is the link. */
+.oc-testimonial-quote .oc-testimonial-quote__card.is-card .oc-testimonial-quote__figure {
+    position: static;
+}
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__quote {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.4;
+    text-align: start;
+}
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__quote::before,
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__quote::after {
+    content: none;
+}
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__quote p {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+
+/* Marks hang outside the text so the quote's left edge stays straight. */
+.oc-testimonial-quote__mark {
+    position: absolute;
+    color: var(--oc-tq-accent);
+    opacity: var(--oc-tq-mark-opacity);
+    user-select: none;
+}
+
+.oc-testimonial-quote__mark--open {
+    inset-inline-start: -0.75rem;
+}
+
+.oc-testimonial-quote__mark--close {
+    margin-inline-start: 0.125rem;
+}
+
+/* ---------- Author ---------- */
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__caption {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 0.875rem;
+    font-style: normal;
+    text-align: start;
+}
+
+.oc-testimonial-quote__author {
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__author.oc-testimonial-quote__author .oc-testimonial-quote__link.oc-testimonial-quote__link {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+}
+
+/* The link covers the whole testimonial, so only the figure or the card may be positioned around it. */
+.oc-testimonial-quote__link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__author.oc-testimonial-quote__author .oc-testimonial-quote__link.oc-testimonial-quote__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.oc-testimonial-quote__link:focus-visible {
+    outline: 0;
+}
+
+.oc-testimonial-quote__link:focus-visible::after {
+    border-radius: 0.25rem;
+    outline: 2px solid currentColor;
+    outline-offset: 0.5rem;
+}
+
+.is-card .oc-testimonial-quote__link:focus-visible::after {
+    border-radius: inherit;
+    outline-offset: -0.5rem;
+}
+
+.oc-testimonial-quote__tagline {
+    display: block;
+    margin-top: 0.25rem;
+    opacity: var(--oc-tq-muted-opacity);
+}
+
+.oc-testimonial-quote__comma {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__quote {
+        font-size: 1.5rem;
+        line-height: 1.3334;
+    }
+
+    .oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__caption {
+        width: auto;
+        min-width: 50%;
+        max-width: 100%;
+        margin-inline-start: auto;
+    }
+
+    /* Decorative line that fills the space before the name. */
+    .oc-testimonial-quote .oc-testimonial-quote__card .oc-testimonial-quote__caption::before {
+        flex: 1 0 auto;
+        min-width: 1.5rem;
+        height: 1px;
+        background-color: var(--oc-tq-accent);
+        content: "";
+        opacity: var(--oc-tq-line-opacity);
+    }
+
+    .oc-testimonial-quote__author {
+        text-align: end;
+    }
+
+    .oc-testimonial-quote__tagline {
+        display: inline;
+        margin-top: 0;
+    }
+
+    .oc-testimonial-quote__comma {
+        display: inline;
+    }
+}
+
+/* ---------- Accent colors: quote marks and line ---------- */
+
+[class*="oc-testimonial-quote__card--accent-"] {
+    --oc-tq-mark-opacity: 1;
+    --oc-tq-line-opacity: 1;
+}
+
+.oc-testimonial-quote__card--accent-primary { --oc-tq-accent: var(--bs-primary, #0d6efd); }
+.oc-testimonial-quote__card--accent-secondary { --oc-tq-accent: var(--bs-secondary, #6c757d); }
+.oc-testimonial-quote__card--accent-tertiary { --oc-tq-accent: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+.oc-testimonial-quote__card--accent-quaternary { --oc-tq-accent: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+.oc-testimonial-quote__card--accent-success { --oc-tq-accent: var(--bs-success, #198754); }
+.oc-testimonial-quote__card--accent-danger { --oc-tq-accent: var(--bs-danger, #dc3545); }
+.oc-testimonial-quote__card--accent-warning { --oc-tq-accent: var(--bs-warning, #ffc107); }
+.oc-testimonial-quote__card--accent-info { --oc-tq-accent: var(--bs-info, #0dcaf0); }
+.oc-testimonial-quote__card--accent-light { --oc-tq-accent: var(--bs-light, #f8f9fa); }
+.oc-testimonial-quote__card--accent-dark { --oc-tq-accent: var(--bs-dark, #212529); }
+
+/* ---------- Background colors ---------- */
+
+/* Theme and shared portal colors that Bootstrap does not include. */
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-primary-scoped { background-color: var(--primary, var(--bs-primary, #0d6efd)); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-secondary-scoped { background-color: var(--secondary, var(--bs-secondary, #6c757d)); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-tertiary { background-color: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-quaternary { background-color: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-h5 { background-color: var(--h5-color, #383f48); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-h6 { background-color: var(--h6-color, #383f48); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-off-white { background-color: #f8f7f3; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-warm-white { background-color: #f7f3ed; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-cream { background-color: #f4efe6; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-soft-beige { background-color: #e9ddd1; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-sand { background-color: #ddd0bf; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-light-sage { background-color: #dfe8dd; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-sage { background-color: #b8c6b1; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-pale-green { background-color: #e5eee3; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-mist { background-color: #edf1ef; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-soft-gray { background-color: #f1f1ee; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-forest-green { background-color: #173f35; }
+
+/* Fallbacks for themes built on a Bootstrap version without these classes. */
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-black { background-color: #000; }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-primary-subtle { background-color: var(--bs-primary-bg-subtle, #cfe2ff); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-secondary-subtle { background-color: var(--bs-secondary-bg-subtle, #e2e3e5); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-success-subtle { background-color: var(--bs-success-bg-subtle, #d1e7dd); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-danger-subtle { background-color: var(--bs-danger-bg-subtle, #f8d7da); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-warning-subtle { background-color: var(--bs-warning-bg-subtle, #fff3cd); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-info-subtle { background-color: var(--bs-info-bg-subtle, #cff4fc); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-light-subtle { background-color: var(--bs-light-bg-subtle, #fcfcfd); }
+:is(.oc-testimonial-quote, .oc-testimonial-quote__card).bg-dark-subtle { background-color: var(--bs-dark-bg-subtle, #ced4da); }
+
+/* Bootstrap's text-bg-* classes use !important and win over these when they apply. */
+.has-tone--dark:is(.oc-testimonial-quote, .oc-testimonial-quote__card) {
+    color: #fff;
+}
+
+.has-tone--light:is(.oc-testimonial-quote, .oc-testimonial-quote__card) {
+    color: #212529;
+}
+
+.has-tone--auto:is(.oc-testimonial-quote, .oc-testimonial-quote__card) {
+    color: var(--bs-body-color, #212529);
+}
+
+/* Each theme defines these colors, and some are light. Pick black or white text from the color itself. */
+@supports (color: oklch(from red l c h)) {
+    :is(.oc-testimonial-quote, .oc-testimonial-quote__card):is(.bg-primary-scoped, .bg-secondary-scoped, .bg-tertiary, .bg-quaternary) {
+        color: oklch(from var(--oc-tq-background) clamp(0, (0.57 - l) * 1000, 1) 0 0);
+    }
+
+    .bg-primary-scoped:is(.oc-testimonial-quote, .oc-testimonial-quote__card) { --oc-tq-background: var(--primary, var(--bs-primary, #0d6efd)); }
+    .bg-secondary-scoped:is(.oc-testimonial-quote, .oc-testimonial-quote__card) { --oc-tq-background: var(--secondary, var(--bs-secondary, #6c757d)); }
+    .bg-tertiary:is(.oc-testimonial-quote, .oc-testimonial-quote__card) { --oc-tq-background: var(--uv-porto-tertiary, var(--tertiary, #1d747a)); }
+    .bg-quaternary:is(.oc-testimonial-quote, .oc-testimonial-quote__card) { --oc-tq-background: var(--uv-porto-quaternary, var(--quaternary, #383f48)); }
+}
+
+/* White on a mid-tone color has no contrast to spare, so weight softens the title there instead of opacity. */
+.has-tone--dark:is(.oc-testimonial-quote, .oc-testimonial-quote__card) .oc-testimonial-quote__author {
+    font-weight: 600;
+}
+
+.has-tone--dark:is(.oc-testimonial-quote, .oc-testimonial-quote__card) .oc-testimonial-quote__tagline {
+    font-weight: 400;
+    opacity: 1;
+}
+
+/* A light card inside a dark section goes back to the normal look. */
+.oc-testimonial-quote__card:is(.has-tone--light, .has-tone--auto) .oc-testimonial-quote__author.oc-testimonial-quote__author {
+    font-weight: 500;
+}
+
+.oc-testimonial-quote__card:is(.has-tone--light, .has-tone--auto) .oc-testimonial-quote__tagline.oc-testimonial-quote__tagline {
+    font-weight: inherit;
+    opacity: var(--oc-tq-muted-opacity);
+}
+
+/* ---------- Animation level ---------- */
+
+.oc-testimonial-quote__card {
+    transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+/* Let the hover movement work after the theme's reveal animation ends. */
+.oc-testimonial-quote__card.appear-animation.appear-animation-visible {
+    animation-fill-mode: none !important;
+}
+
+.oc-testimonial-quote[data-animation-level="light"] .oc-testimonial-quote__card:hover {
+    transform: translateY(-0.1rem);
+}
+
+.oc-testimonial-quote[data-animation-level="medium"] .oc-testimonial-quote__card:hover {
+    transform: translateY(-0.25rem);
+}
+
+.oc-testimonial-quote[data-animation-level="high"] .oc-testimonial-quote__card:hover {
+    transform: translateY(-0.4rem);
+}
+
+.oc-testimonial-quote[data-animation-level="light"] .oc-testimonial-quote__card.is-card:hover {
+    box-shadow: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075));
+}
+
+.oc-testimonial-quote:is([data-animation-level="medium"], [data-animation-level="high"]) .oc-testimonial-quote__card.is-card:hover {
+    box-shadow: var(--bs-box-shadow, 0 0.5rem 1rem rgba(0, 0, 0, 0.15));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-testimonial-quote .oc-testimonial-quote__card.oc-testimonial-quote__card {
+        opacity: 1 !important;
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

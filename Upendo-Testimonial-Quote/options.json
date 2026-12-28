@@ -1,0 +1,30 @@
+{
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Quote": {
+      "type": "textarea",
+      "helper": "Enter what the person said. Do not type quote marks. The template adds them for you."
+    },
+    "AuthorName": {
+      "type": "text",
+      "helper": "Enter the name of the person who gave this testimonial."
+    },
+    "AuthorTagline": {
+      "type": "text",
+      "helper": "Optional. Enter the person's job title or a few words about them. It shows next to the name.",
+      "placeholder": "CEO at Acme"
+    },
+    "Url": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, or type a full web address that starts with http or https, such as the person's profile or original post. When filled in, the whole testimonial becomes a link. Links to other sites open in a new tab."
+    }
+  }
+}
