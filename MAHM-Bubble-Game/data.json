@@ -1,0 +1,15 @@
+{
+  "ModuleTitle": "MAHM Bubble Game",
+  "ModuleAnchor": "bubble-game",
+  "Eyebrow": "",
+  "Heading": "Pop a few bubbles while you're here",
+  "Text": "How many bubbles can you pop before time runs out? You can also use a button below to find your way back.",
+  "PrimaryButtonText": "Go to the Home Page",
+  "PrimaryButtonUrl": "/",
+  "SecondaryButtonText": "Contact Us",
+  "SecondaryButtonUrl": "/contact-us/",
+  "Instructions": "Pop as many bubbles as you can before time runs out. Ducks are worth 3!",
+  "StartButtonText": "Start Popping",
+  "WinMessage": "The tub is full. Nicely done!",
+  "AgainButtonText": "Play Again"
+}

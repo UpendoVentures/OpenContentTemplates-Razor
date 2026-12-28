@@ -1,0 +1,67 @@
+{
+  "helper": "A bubble-popping game with a timed round and a high score, plus a short message and up to two buttons. It works well on a page-not-found page. Visitors can also play without the timer. No visitor information is saved. Message fields left empty are hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only). Buttons elsewhere on the page can link to this section with # and this name."
+    },
+    "Eyebrow": {
+      "type": "text",
+      "helper": "Optional. A few words shown above the heading, like a label.",
+      "placeholder": "Page not found"
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "Optional. The main heading for this section. Keep it short.",
+      "placeholder": "Pop a few bubbles while you're here"
+    },
+    "Text": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the heading. Plain text only.",
+      "placeholder": "That page went down the drain. These links will get you back on track."
+    },
+    "PrimaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the first button. The button only shows when it also has a link.",
+      "placeholder": "Go to the Home Page"
+    },
+    "PrimaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Pick a page on this site, type a full web address that starts with http or https, or type #section-name to jump to a part of this page."
+    },
+    "SecondaryButtonText": {
+      "type": "text",
+      "helper": "Optional. The words on the second button. The button only shows when it also has a link.",
+      "placeholder": "Contact Us"
+    },
+    "SecondaryButtonUrl": {
+      "type": "url",
+      "helper": "Optional. Uses the same kinds of links as the first button."
+    },
+    "Instructions": {
+      "type": "text",
+      "helper": "The message shown in the game before it starts. If empty, a standard message is used.",
+      "placeholder": "Pop as many bubbles as you can before time runs out. Ducks are worth 3!"
+    },
+    "StartButtonText": {
+      "type": "text",
+      "helper": "The words on the button that starts the game. If empty, Start Popping is used.",
+      "placeholder": "Start Popping"
+    },
+    "WinMessage": {
+      "type": "text",
+      "helper": "The message shown when the tub is full in a game without the timer. Timed rounds show the score instead. If empty, a standard message is used.",
+      "placeholder": "The tub is full. Nicely done!"
+    },
+    "AgainButtonText": {
+      "type": "text",
+      "helper": "The words on the button that restarts the game. If empty, Play Again is used.",
+      "placeholder": "Play Again"
+    }
+  }
+}
