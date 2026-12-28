@@ -1,4 +1,4 @@
-<img width="1200" height="628" alt="runsonupendo-opencontent-templates-repo-banner-1200x630" src="https://github.com/user-attachments/assets/2c43a47e-f7cf-4815-aeb4-1d6862519be1" />
+<img width="1200" height="628" alt="runsonUpendo-OpenContent-templates-GitHub-banner" src="https://github.com/user-attachments/assets/5f08f08d-a2aa-48ac-ad46-53eb45590533" />  
 
 > These are templates that we commonly use for various projects. This repository replaces [the previous one which used Handlebars](https://github.com/UpendoVentures/OpenContentTemplates), instead of Razor.
 
