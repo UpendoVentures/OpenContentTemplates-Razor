@@ -16,7 +16,7 @@ More than 190 templates available, so far! 🤯
 ## ✅ Key Features  
 - **🔗 Bootstrap 5 Compatible**  
 - **🧩 Built for OpenContent & DNN 9+**  
-- **🛠️ 30+ Production-Ready Razor Templates**  
+- **🛠️ 190+ Production-Ready Razor Templates**  
 - **📦 Drop-in Ready for Rapid Development**  
 - **🧪 Thoroughly Tested in Real Deployments**  
 - **⏩ Saves you hours and hours of time building content**  
