@@ -8,7 +8,7 @@ Learn more about DNN CMS at [the official DNN community website](https://dncommu
 
 # 🚀 Open Content Templates for Razor  
 ### Supercharge Your DNN Sites with Developer-Friendly Templates  
-More than 160 templates available, so far! 🤯 
+More than 190 templates available, so far! 🤯 
 
 ---
 
