@@ -78,9 +78,15 @@ else
         .upendo-admin-template-panel__detail dd { margin: 0; font-weight: 700; }
         .upendo-admin-template-panel__body { padding: 1rem 1.25rem; }
         @@media (max-width: 575.98px) { .upendo-admin-template-panel__title { font-size: 1.15rem; } .upendo-admin-template-panel__body, .upendo-admin-template-panel__header { padding: .9rem; } }
+        /* Idle panels fade back until hovered, focused, or tapped. Touch devices keep a legible idle state. */
+        .upendo-admin-template-panel--quiet { opacity: .6; transition: opacity .2s ease-in-out; }
+        @@media (hover: hover) and (pointer: fine) { .upendo-admin-template-panel--quiet { opacity: .12; } }
+        .upendo-admin-template-panel--quiet:hover, .upendo-admin-template-panel--quiet:focus-within { opacity: 1; }
+        @@media (prefers-contrast: more) { .upendo-admin-template-panel--quiet { opacity: 1; } }
+        @@media (prefers-reduced-motion: reduce) { .upendo-admin-template-panel--quiet { transition: none; } }
     </style>
 
-    <section class="upendo-admin-template-panel" aria-labelledby="upendo-html-content-admin-title-@Model.Context.ModuleId">
+    <section class="upendo-admin-template-panel upendo-admin-template-panel--quiet" tabindex="-1" aria-labelledby="upendo-html-content-admin-title-@Model.Context.ModuleId">
         <div class="upendo-admin-template-panel__header">
             <div class="upendo-admin-template-panel__eyebrow" aria-label="Administrative module status">
                 <span class="upendo-admin-template-panel__badge upendo-admin-template-panel__badge--admin" tabindex="0" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Administrative module: configuration is intended for authorized editors."><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Admin module</span>
