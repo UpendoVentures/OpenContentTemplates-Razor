@@ -126,7 +126,7 @@
     "StatisticsToShow": {
       "title": "Statistics to show",
       "type": "checkbox",
-      "helper": "Choose which feature cards appear. All are selected by default. Zero-value cards remain visible as disabled cards, and cards beyond the first eight appear after expansion.",
+      "helper": "Choose which feature cards appear. All are selected by default. When new cards are added in an update, select them here to show them. A card stays hidden when its module is not installed. Zero-value cards remain visible as disabled cards, and cards beyond the first eight appear after expansion.",
       "optionLabels": [
         "Analytics",
         "Blog",
@@ -134,8 +134,12 @@
         "Events",
         "Forms",
         "Gallery",
+        "Help Desk",
+        "Knowledge Base",
         "Membership",
-        "Networking"
+        "Networking",
+        "Browser Notifications",
+        "QR Codes and Short Links"
       ],
       "optionValues": [
         "Analytics",
@@ -144,8 +148,12 @@
         "Events",
         "Forms",
         "Gallery",
+        "HelpDesk",
+        "KnowledgeBase",
         "Membership",
-        "Networking"
+        "Networking",
+        "Notifications",
+        "QrCodes"
       ],
       "removeDefaultNone": true
     }

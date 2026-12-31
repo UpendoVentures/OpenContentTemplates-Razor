@@ -12,7 +12,11 @@
     "Events",
     "Forms",
     "Gallery",
+    "HelpDesk",
+    "KnowledgeBase",
     "Membership",
-    "Networking"
+    "Networking",
+    "Notifications",
+    "QrCodes"
   ]
 }

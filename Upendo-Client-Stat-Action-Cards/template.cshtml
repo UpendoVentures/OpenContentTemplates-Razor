@@ -308,6 +308,10 @@
         networking:{icon:'fa-handshake',className:'networking',action:'Manage referrals'},
         analytics:{icon:'fa-chart-line',className:'analytics',action:'Inspect pages'},
         gallery:{icon:'fa-images',className:'gallery',action:'Organize media'},
+        notifications:{icon:'fa-bell',className:'notifications',action:''},
+        helpdesk:{icon:'fa-life-ring',className:'helpdesk',action:'Answer requests'},
+        knowledgebase:{icon:'fa-book-open',className:'knowledgebase',action:'Manage articles'},
+        qrcodes:{icon:'fa-qrcode',className:'qrcodes',action:'Review links'}
     };
     function render(cards) {
         var visibleCards = (cards || []).filter(function (card) {
@@ -318,7 +322,14 @@
             var stateClass = card.Enabled ? '' : ' is-disabled';
             var hidden = index >= 8 && !expanded ? ' is-collapsed' : '';
             var stateText = card.Enabled ? 'Active' : 'No current activity';
-            return '<div class="oc-dashboard-card-wrap' + hidden + '" data-dashboard-card-index="' + index + '"><a class="oc-client-stat-card ' + item.className + stateClass + '" href="' + card.ActionUrl + '" aria-label="' + card.Title + ': ' + card.Value + '" title="' + (card.Tooltip || card.SupportingText) + '"><span class="oc-card-watermark fa ' + item.icon + '" aria-hidden="true"></span><span class="oc-card-content"><span class="oc-card-topline"><span class="oc-card-title">' + card.Title + '</span><span class="oc-card-state">' + stateText + '</span></span><span class="oc-card-value">' + card.Value + '</span><span class="oc-card-supporting">' + card.SupportingText + '</span></span><span class="oc-card-footer"><span>' + item.action + '</span><span aria-hidden="true">&rarr;</span></span></a></div>';
+            var hasLink = !!card.ActionUrl;
+            var cardStart = hasLink
+                ? '<a class="oc-client-stat-card ' + item.className + stateClass + '" href="' + card.ActionUrl + '" aria-label="' + card.Title + ': ' + card.Value + '"'
+                : '<div class="oc-client-stat-card is-static ' + item.className + stateClass + '"';
+            var cardEnd = hasLink
+                ? '<span class="oc-card-footer"><span>' + item.action + '</span><span aria-hidden="true">&rarr;</span></span></a>'
+                : '</div>';
+            return '<div class="oc-dashboard-card-wrap' + hidden + '" data-dashboard-card-index="' + index + '">' + cardStart + ' title="' + (card.Tooltip || card.SupportingText) + '"><span class="oc-card-watermark fa ' + item.icon + '" aria-hidden="true"></span><span class="oc-card-content"><span class="oc-card-topline"><span class="oc-card-title">' + card.Title + '</span><span class="oc-card-state">' + stateText + '</span></span><span class="oc-card-value">' + card.Value + '</span><span class="oc-card-supporting">' + card.SupportingText + '</span></span>' + cardEnd + '</div>';
         }).join('');
         var hasMore = visibleCards.length > 8;
         expanderWrap.classList.toggle('d-none', !hasMore);
