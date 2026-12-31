@@ -125,10 +125,13 @@
         moduleAnchor = String.Empty;
     }
 
-    var layout = AllowList(TemplateHelper.GetDynamicString(Model, "Layout"), "heading", "heading", "quote");
+    var layout = AllowList(TemplateHelper.GetDynamicString(Model, "Layout"), "heading", "heading", "quote", "quote-image");
+    var isQuote = layout == "quote" || layout == "quote-image";
     var eyebrow = TemplateHelper.GetDynamicString(Model, "Eyebrow").Trim();
     var heading = TemplateHelper.GetDynamicString(Model, "Heading").Trim();
     var text = TemplateHelper.GetDynamicString(Model, "Text").Trim();
+    var image = TemplateHelper.GetDynamicString(Model, "Image").Trim();
+    var imageAlt = TemplateHelper.GetDynamicString(Model, "ImageAlt").Trim();
     var primaryText = TemplateHelper.GetDynamicString(Model, "PrimaryButtonText").Trim();
     var primaryUrl = TemplateHelper.GetDynamicString(Model, "PrimaryButtonUrl").Trim();
     var secondaryText = TemplateHelper.GetDynamicString(Model, "SecondaryButtonText").Trim();
@@ -136,11 +139,18 @@
 
     var hasPrimary = !String.IsNullOrEmpty(primaryText) && IsUsableLink(primaryUrl);
     var hasSecondary = !String.IsNullOrEmpty(secondaryText) && IsUsableLink(secondaryUrl);
-    var hasContent = !String.IsNullOrEmpty(eyebrow) || !String.IsNullOrEmpty(heading) || !String.IsNullOrEmpty(text) || hasPrimary || hasSecondary;
+    // The image only shows in the "Quote w/ Image" layout. Without a usable image, that layout looks the same as "Quote".
+    var hasImage = layout == "quote-image" && UrlValidationHelper.IsLocalOrExternalHttpUrl(image);
+    var hasContent = !String.IsNullOrEmpty(eyebrow) || !String.IsNullOrEmpty(heading) || !String.IsNullOrEmpty(text) || hasPrimary || hasSecondary || hasImage;
 
     var backgroundClass = AllowList(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass"), "bg-primary",
         "", "bg-white", "bg-body", "bg-transparent", "bg-primary", "bg-secondary", "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark",
         "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle", "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle");
+    // An empty saved value means the editor chose "Theme default (no background)".
+    if (TemplateHelper.GetDynamicValue(settings, "BackgroundColorClass") != null && String.IsNullOrWhiteSpace(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass")))
+    {
+        backgroundClass = String.Empty;
+    }
     var animationLevel = AllowList(TemplateHelper.GetDynamicString(settings, "AnimationLevel"), "light", "none", "light", "medium", "high");
     var animationName = GetAnimationName(animationLevel);
     var primaryButtonColor = AllowList(TemplateHelper.GetDynamicString(settings, "PrimaryButtonColor"), "btn-warning", "btn-warning", "btn-primary", "btn-light", "btn-dark");
@@ -150,7 +160,7 @@
     var paddingTop = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingTop"), "pt-5", "pt-0", "pt-1", "pt-2", "pt-3", "pt-4", "pt-5", "pt-auto");
     var paddingBottom = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingBottom"), "pb-5", "pb-0", "pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-auto");
 
-    var sectionClass = "oc-mahm-action-band oc-mahm-action-band--" + layout + " " + GetBackgroundClasses(backgroundClass) + " " + marginTop + " " + marginBottom + " " + paddingTop + " " + paddingBottom;
+    var sectionClass = "oc-mahm-action-band oc-mahm-action-band--" + (isQuote ? "quote" : "heading") + (hasImage ? " oc-mahm-action-band--has-image" : String.Empty) + " " + GetBackgroundClasses(backgroundClass) + " " + marginTop + " " + marginBottom + " " + paddingTop + " " + paddingBottom;
     // Null values make Razor leave the attribute out.
     string ariaLabelledBy = !String.IsNullOrEmpty(heading) ? headingId : null;
     string ariaLabel = String.IsNullOrEmpty(heading) && !String.IsNullOrEmpty(eyebrow) ? eyebrow : null;
@@ -172,6 +182,15 @@
              aria-label="@ariaLabel">
         <div class="container-xxl">
             <div class="@innerClass" data-appear-animation="@appearAnimation">
+                @if (hasImage)
+                {
+                    <div class="oc-mahm-action-band__media">
+                        <img class="oc-mahm-action-band__image" src="@image" alt="@imageAlt" loading="lazy" decoding="async" />
+                    </div>
+
+                    @:<div class="oc-mahm-action-band__body">
+                }
+
                 <div class="oc-mahm-action-band__content">
                     @if (!String.IsNullOrEmpty(eyebrow))
                     {
@@ -180,7 +199,7 @@
 
                     @if (!String.IsNullOrEmpty(heading))
                     {
-                        if (layout == "quote")
+                        if (isQuote)
                         {
                             <blockquote class="oc-mahm-action-band__quote">
                                 <p id="@headingId" class="oc-mahm-action-band__heading">&ldquo;@heading&rdquo;</p>
@@ -211,6 +230,11 @@
                             <a class="btn rounded-pill oc-mahm-action-band__button oc-mahm-action-band__button--outline" href="@secondaryUrl" target="@LinkTarget(secondaryUrl)" rel="@LinkRel(secondaryUrl)">@(secondaryText)@NewTabNote(secondaryUrl)</a>
                         }
                     </div>
+                }
+
+                @if (hasImage)
+                {
+                    @:</div>
                 }
             </div>
         </div>

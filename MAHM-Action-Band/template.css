@@ -48,6 +48,39 @@
     line-height: 1.35;
 }
 
+/* Quote w/ Image: a square image beside the quote, with the buttons under the quote. */
+.oc-mahm-action-band--has-image .oc-mahm-action-band__inner {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.oc-mahm-action-band--has-image .oc-mahm-action-band__body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.oc-mahm-action-band--has-image .oc-mahm-action-band__content {
+    flex: 0 0 auto;
+}
+
+.oc-mahm-action-band__media {
+    flex: 0 0 auto;
+    width: clamp(12rem, 26vw, 20rem);
+}
+
+.oc-mahm-action-band__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 1rem;
+    object-fit: cover;
+}
+
 .oc-mahm-action-band__text {
     margin: 0.75rem 0 0;
     font-size: 1.125rem;
@@ -114,6 +147,16 @@
 }
 
 @media (max-width: 47.99rem) {
+    .oc-mahm-action-band--has-image .oc-mahm-action-band__inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .oc-mahm-action-band--has-image .oc-mahm-action-band__body {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
     .oc-mahm-action-band__actions {
         width: 100%;
     }

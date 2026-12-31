@@ -14,15 +14,17 @@
       "type": "select",
       "optionLabels": [
         "Heading (call to action)",
-        "Quote"
+        "Quote",
+        "Quote w/ Image"
       ],
       "optionValues": [
         "heading",
-        "quote"
+        "quote",
+        "quote-image"
       ],
       "removeDefaultNone": true,
       "sort": false,
-      "helper": "Heading shows the main text as a section title. Quote shows it in quotation marks, like something a person said."
+      "helper": "Heading shows the main text as a section title. Quote shows it in quotation marks, like something a person said. Quote w/ Image also shows the image next to the quote."
     },
     "Eyebrow": {
       "type": "text",
@@ -31,13 +33,26 @@
     },
     "Heading": {
       "type": "textarea",
-      "helper": "The main text. Keep it short. For the Quote layout, type the words only; the quotation marks are added for you.",
+      "helper": "The main text. Keep it short. For the Quote layouts, type the words only; the quotation marks are added for you.",
       "placeholder": "Have a question before you buy?"
     },
     "Text": {
       "type": "textarea",
       "helper": "Optional. One or two sentences shown under the main text.",
       "placeholder": "Contact our team to learn more."
+    },
+    "Image": {
+      "type": "image",
+      "uploadfolder": "Content/",
+      "typeahead": {
+        "Folder": "Content/"
+      },
+      "helper": "Optional. Only shows when the layout is Quote w/ Image. You can switch to another layout and the image stays saved here. Uploads go to Content/. Use a picture at least 600 by 600 pixels. It is trimmed to a square, so keep the subject near the middle."
+    },
+    "ImageAlt": {
+      "type": "text",
+      "helper": "Describe the image for visitors who use a screen reader. Keep it short. Leave it empty if the image is only decoration.",
+      "placeholder": "A mother and her son smiling at home"
     },
     "PrimaryButtonText": {
       "type": "text",

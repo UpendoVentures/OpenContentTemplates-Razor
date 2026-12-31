@@ -15,7 +15,8 @@
       "title": "Layout",
       "enum": [
         "heading",
-        "quote"
+        "quote",
+        "quote-image"
       ],
       "default": "heading"
     },
@@ -30,6 +31,14 @@
     "Text": {
       "type": "string",
       "title": "Text"
+    },
+    "Image": {
+      "type": "string",
+      "title": "Image"
+    },
+    "ImageAlt": {
+      "type": "string",
+      "title": "Image Description"
     },
     "PrimaryButtonText": {
       "type": "string",
