@@ -1,0 +1,12 @@
+{
+  "BackgroundColorClass": "bg-secondary",
+  "BandShadow": "none",
+  "AnimationLevel": "light",
+  "HeadingLevel": "h1",
+  "ShowBreadcrumbs": "yes",
+  "BreadcrumbStyle": "theme",
+  "MarginTop": "mt-0",
+  "MarginBottom": "mb-0",
+  "PaddingTop": "pt-5",
+  "PaddingBottom": "pb-5"
+}

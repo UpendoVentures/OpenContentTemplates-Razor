@@ -1,0 +1,206 @@
+{
+  "fields": {
+    "BackgroundColorClass": {
+      "title": "Band background color",
+      "type": "select",
+      "optionLabels": [
+        "Theme default (no background)",
+        "White",
+        "Page background",
+        "Transparent",
+        "Primary (main brand color)",
+        "Secondary",
+        "Success",
+        "Danger (use sparingly)",
+        "Warning (accent color)",
+        "Info",
+        "Light",
+        "Dark",
+        "Primary, soft",
+        "Secondary, soft",
+        "Success, soft",
+        "Danger, soft",
+        "Warning, soft",
+        "Info, soft",
+        "Light, soft",
+        "Dark, soft"
+      ],
+      "optionValues": [
+        "",
+        "bg-white",
+        "bg-body",
+        "bg-transparent",
+        "bg-primary",
+        "bg-secondary",
+        "bg-success",
+        "bg-danger",
+        "bg-warning",
+        "bg-info",
+        "bg-light",
+        "bg-dark",
+        "bg-primary-subtle",
+        "bg-secondary-subtle",
+        "bg-success-subtle",
+        "bg-danger-subtle",
+        "bg-warning-subtle",
+        "bg-info-subtle",
+        "bg-light-subtle",
+        "bg-dark-subtle"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose the color behind the title and intro text. The colors come from the site's theme, and the text color changes to stay easy to read. The breadcrumbs sit below this color."
+    },
+    "BandShadow": {
+      "title": "Band shadow",
+      "type": "select",
+      "optionLabels": [
+        "None",
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "optionValues": [
+        "none",
+        "small",
+        "medium",
+        "large"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Optional. Adds a soft shadow under the colored band, so it looks raised off the page."
+    },
+    "AnimationLevel": {
+      "title": "Animation level",
+      "type": "select",
+      "optionLabels": [
+        "None",
+        "Light",
+        "Medium",
+        "High"
+      ],
+      "optionValues": [
+        "none",
+        "light",
+        "medium",
+        "high"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose how much the title and intro text move when they appear. Visitors who turn off motion on their device never see them move."
+    },
+    "HeadingLevel": {
+      "title": "Heading level",
+      "type": "select",
+      "optionLabels": [
+        "H1 (main page title)",
+        "H2 (section title)"
+      ],
+      "optionValues": [
+        "h1",
+        "h2"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Use H1 when this is the top of the page and there is no other H1. Use H2 anywhere else. This helps people who use screen readers."
+    },
+    "ShowBreadcrumbs": {
+      "title": "Show breadcrumbs",
+      "type": "select",
+      "optionLabels": [
+        "Yes",
+        "No"
+      ],
+      "optionValues": [
+        "yes",
+        "no"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Breadcrumbs are the links that show visitors where this page sits on the site. They are made for you from the site's pages. Choose No if the site's design already shows breadcrumbs on this page."
+    },
+    "BreadcrumbStyle": {
+      "title": "Breadcrumb display style",
+      "type": "select",
+      "optionLabels": [
+        "Theme default",
+        "Plain text (slashes between links)",
+        "Chevrons (small arrows between links)",
+        "Pills (rounded buttons)",
+        "Arrow steps (connected arrow shapes)",
+        "Full-width strip (shaded bar under the band)"
+      ],
+      "optionValues": [
+        "theme",
+        "plain",
+        "chevrons",
+        "pills",
+        "arrows",
+        "strip"
+      ],
+      "removeDefaultNone": true,
+      "sort": false,
+      "helper": "Choose how the breadcrumbs look. Theme default uses the site's own design. This only matters when Show breadcrumbs is set to Yes."
+    },
+    "MarginTop": {
+      "title": "Margin (top)",
+      "type": "select",
+      "optionLabels": [
+        "mt-0",
+        "mt-1",
+        "mt-2",
+        "mt-3",
+        "mt-4",
+        "mt-5",
+        "mt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above the colored band. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "MarginBottom": {
+      "title": "Margin (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "mb-0",
+        "mb-1",
+        "mb-2",
+        "mb-3",
+        "mb-4",
+        "mb-5",
+        "mb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below this whole section, including the breadcrumbs. Margin is space outside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingTop": {
+      "title": "Padding (top)",
+      "type": "select",
+      "optionLabels": [
+        "pt-0",
+        "pt-1",
+        "pt-2",
+        "pt-3",
+        "pt-4",
+        "pt-5",
+        "pt-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space above the title. Padding is space inside the background color. 0 is none and 5 is the most."
+    },
+    "PaddingBottom": {
+      "title": "Padding (bottom)",
+      "type": "select",
+      "optionLabels": [
+        "pb-0",
+        "pb-1",
+        "pb-2",
+        "pb-3",
+        "pb-4",
+        "pb-5",
+        "pb-auto"
+      ],
+      "removeDefaultNone": true,
+      "helper": "Choose the space below the intro text. Padding is space inside the background color. 0 is none and 5 is the most."
+    }
+  }
+}

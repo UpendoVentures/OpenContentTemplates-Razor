@@ -1,0 +1,24 @@
+{
+  "helper": "A colored band with a page title and a short intro, with breadcrumb links below it. Use it at the top of a page. Anything left empty is hidden.",
+  "fields": {
+    "ModuleTitle": {
+      "type": "text",
+      "helper": "Used to sync with the system's module title. This does not display to site visitors. It makes it useful to restore content, if/when needed.",
+      "placeholder": "Try entering anything that's somewhat unique"
+    },
+    "ModuleAnchor": {
+      "type": "text",
+      "helper": "Used to create #anchor-links on the page (numbers, letters, hyphens only)."
+    },
+    "Heading": {
+      "type": "text",
+      "helper": "The page title. Keep it short.",
+      "placeholder": "Documentation Knowledgebase"
+    },
+    "Text": {
+      "type": "textarea",
+      "helper": "Optional. One or two sentences shown under the title.",
+      "placeholder": "This area helps us show you how to use our features to grow your business."
+    }
+  }
+}

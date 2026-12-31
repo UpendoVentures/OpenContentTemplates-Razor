@@ -1,0 +1,139 @@
+/* Upendo-IPH-Title-Band-Breadcrumb: inner page title band with breadcrumbs below it.
+   Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
+
+.oc-iph-title-band-breadcrumb__band {
+    position: relative;
+    width: 100%;
+}
+
+/* The theme sets its own heading color, so follow the band's text color instead. */
+.oc-iph-title-band-breadcrumb__band .oc-iph-title-band-breadcrumb__heading,
+.oc-iph-title-band-breadcrumb__band .oc-iph-title-band-breadcrumb__text {
+    margin: 0;
+    color: inherit;
+}
+
+.oc-iph-title-band-breadcrumb__heading + .oc-iph-title-band-breadcrumb__text {
+    margin-top: 0.25rem;
+}
+
+/* Keeps the breadcrumbs in front of the band's shadow. */
+.oc-iph-title-band-breadcrumb__nav .breadcrumb {
+    position: relative;
+    z-index: 1;
+}
+
+/* Breadcrumb display styles. "Theme default" has no rules here, so the theme's own design applies.
+   Every other style first removes the theme's box. */
+.oc-iph-title-band-breadcrumb__nav--plain .breadcrumb,
+.oc-iph-title-band-breadcrumb__nav--chevrons .breadcrumb,
+.oc-iph-title-band-breadcrumb__nav--pills .breadcrumb,
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb,
+.oc-iph-title-band-breadcrumb__nav--strip .breadcrumb {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.oc-iph-title-band-breadcrumb__nav--plain [aria-current],
+.oc-iph-title-band-breadcrumb__nav--chevrons [aria-current],
+.oc-iph-title-band-breadcrumb__nav--strip [aria-current] {
+    font-weight: 700;
+}
+
+/* Chevrons are drawn with borders, so screen readers do not read a symbol aloud. */
+.oc-iph-title-band-breadcrumb__nav--chevrons .breadcrumb-item + .breadcrumb-item::before {
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.75rem;
+    margin-left: 0.125rem;
+    padding: 0;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .breadcrumb {
+    gap: 0.5rem;
+}
+
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb {
+    gap: 0.25rem 0;
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .breadcrumb-item + .breadcrumb-item,
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb-item + .breadcrumb-item {
+    padding-left: 0;
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .breadcrumb-item + .breadcrumb-item::before,
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb-item + .breadcrumb-item::before {
+    display: none;
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .oc-iph-title-band-breadcrumb__link,
+.oc-iph-title-band-breadcrumb__nav--arrows .oc-iph-title-band-breadcrumb__link {
+    min-height: 2rem;
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .oc-iph-title-band-breadcrumb__link:hover,
+.oc-iph-title-band-breadcrumb__nav--arrows .oc-iph-title-band-breadcrumb__link:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.2);
+    color: var(--bs-body-color);
+}
+
+.oc-iph-title-band-breadcrumb__nav--pills .oc-iph-title-band-breadcrumb__link {
+    padding: 0.25rem 0.875rem;
+    border-radius: 50rem;
+}
+
+/* Each step overlaps the next one a little, so the point fits into the notch. */
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb-item {
+    margin-right: -0.5rem;
+}
+
+.oc-iph-title-band-breadcrumb__nav--arrows .oc-iph-title-band-breadcrumb__link {
+    padding: 0.25rem 1.5rem;
+    clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%, 0.75rem 50%);
+}
+
+.oc-iph-title-band-breadcrumb__nav--arrows .breadcrumb-item:first-child .oc-iph-title-band-breadcrumb__link {
+    padding-left: 1rem;
+    clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%);
+}
+
+.oc-iph-title-band-breadcrumb__nav--strip {
+    border-bottom: 1px solid var(--bs-border-color);
+    background-color: rgba(var(--bs-primary-rgb), 0.06);
+}
+
+.oc-iph-title-band-breadcrumb__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* The arrow shape cuts off anything outside it, so focus is shown with an underline, and with a ring around the icon. */
+.oc-iph-title-band-breadcrumb__nav--arrows .oc-iph-title-band-breadcrumb__link:focus-visible {
+    outline: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+}
+
+.oc-iph-title-band-breadcrumb__nav--arrows .oc-iph-title-band-breadcrumb__link:focus-visible i {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oc-iph-title-band-breadcrumb .appear-animation {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
