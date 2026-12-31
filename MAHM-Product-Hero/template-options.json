@@ -158,7 +158,7 @@
       ],
       "removeDefaultNone": true,
       "sort": false,
-      "helper": "Choose which side the photo sits on larger screens. On phones the photo always shows after the text."
+      "helper": "Choose which side the photo or video sits on larger screens. On phones it always shows after the text."
     },
     "PrimaryButtonColor": {
       "title": "Main button color",

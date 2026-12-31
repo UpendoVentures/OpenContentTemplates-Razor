@@ -55,6 +55,14 @@
       "type": "string",
       "title": "Image Caption"
     },
+    "VideoUrl": {
+      "type": "string",
+      "title": "Video Link"
+    },
+    "VideoDescription": {
+      "type": "string",
+      "title": "Video Description"
+    },
     "Stats": {
       "type": "array",
       "title": "Quick Facts",

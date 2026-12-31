@@ -1,5 +1,5 @@
 {
-  "helper": "A large top-of-page section with a short label, a heading, a sentence, up to two buttons, a photo, and an optional row of quick facts. Anything left empty is hidden.",
+  "helper": "A large top-of-page section with a short label, a heading, a sentence, up to two buttons, a photo or video, and an optional row of quick facts. Anything left empty is hidden.",
   "fields": {
     "ModuleTitle": {
       "type": "text",
@@ -54,7 +54,7 @@
       "typeahead": {
         "Folder": "Content/"
       },
-      "helper": "Optional. The main photo. Uploads go to Content/. A wide photo at least 1200 pixels across works best."
+      "helper": "Optional. The main photo. If you also add a video, this photo shows until the video starts. Uploads go to Content/. A wide photo at least 1200 pixels across works best."
     },
     "ImageAlt": {
       "type": "text",
@@ -63,8 +63,18 @@
     },
     "ImageCaption": {
       "type": "text",
-      "helper": "Optional. A short line shown under the photo.",
+      "helper": "Optional. A short line shown under the photo or video.",
       "placeholder": "The tub rolls right up to the bedside."
+    },
+    "VideoUrl": {
+      "type": "url",
+      "helper": "Optional. A video to show in place of the photo. It plays by itself with no sound, repeats, and pauses when a visitor clicks it. Enter a link to an .mp4 file that starts with / or https and has no spaces. Any other kind of link is ignored, and the photo shows instead. A short, small file works best.",
+      "placeholder": "/Portals/0/Content/hero-video.mp4"
+    },
+    "VideoDescription": {
+      "type": "text",
+      "helper": "Important for accessibility. Describe what happens in the video for people who cannot see it. If you leave this blank, the image description is used.",
+      "placeholder": "A caregiver rolls the bathtub up to a bed and unfolds it"
     },
     "Stats": {
       "type": "accordion",

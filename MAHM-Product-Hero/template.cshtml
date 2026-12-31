@@ -76,6 +76,24 @@
         return UrlValidationHelper.IsLocalOrExternalHttpUrl(trimmed);
     }
 
+    // Site-relative (/path) or https file link with the given extension. Anything else is rejected.
+    public bool IsFileLink(string value, string extension)
+    {
+        if (String.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        var trimmed = value.Trim();
+        var pattern = @"^(?:/(?!/)|https://)[^\s""'<>\\]+\." + extension + @"(?:\?[^\s""'<>#\\]*)?$";
+        if (!Regex.IsMatch(trimmed, pattern, RegexOptions.IgnoreCase))
+        {
+            return false;
+        }
+
+        return !trimmed.Contains("..") && UrlValidationHelper.IsLocalOrExternalHttpUrl(trimmed);
+    }
+
     // Bootstrap theme colors get text-bg-* so the theme chooses a readable text color.
     public string GetBackgroundClasses(string backgroundClass)
     {
@@ -146,6 +164,21 @@
     var imageCaption = TemplateHelper.GetDynamicString(Model, "ImageCaption").Trim();
     var hasImage = UrlValidationHelper.IsLocalOrExternalHttpUrl(image);
 
+    // A valid video replaces the image. The image then becomes the picture shown until the video starts.
+    var videoUrl = TemplateHelper.GetDynamicString(Model, "VideoUrl").Trim();
+    var videoDescription = TemplateHelper.GetDynamicString(Model, "VideoDescription").Trim();
+    var hasVideo = IsFileLink(videoUrl, "mp4");
+    var hasMedia = hasVideo || hasImage;
+    if (String.IsNullOrEmpty(videoDescription))
+    {
+        videoDescription = imageAlt;
+    }
+
+    if (hasVideo)
+    {
+        RegisterScript("mahm-product-hero.js");
+    }
+
     var stats = new List<string[]>();
     var statValues = TemplateHelper.GetDynamicValue(Model, "Stats") as IEnumerable;
     if (statValues != null)
@@ -169,13 +202,18 @@
     var hasPrimary = !String.IsNullOrEmpty(primaryText) && IsUsableLink(primaryUrl);
     var hasSecondary = !String.IsNullOrEmpty(secondaryText) && IsUsableLink(secondaryUrl);
     var hasText = !String.IsNullOrEmpty(eyebrow) || !String.IsNullOrEmpty(heading) || !String.IsNullOrEmpty(lead) || hasPrimary || hasSecondary || stats.Count > 0;
-    var hasContent = hasText || hasImage;
+    var hasContent = hasText || hasMedia;
 
     var headingLevel = AllowList(TemplateHelper.GetDynamicString(settings, "HeadingLevel"), "h1", "h1", "h2");
     var imagePosition = AllowList(TemplateHelper.GetDynamicString(settings, "ImagePosition"), "right", "right", "left");
     var backgroundClass = AllowList(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass"), "bg-primary",
         "", "bg-white", "bg-body", "bg-transparent", "bg-primary", "bg-secondary", "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark",
         "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle", "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle");
+    // An empty saved value means the editor chose "Theme default (no background)".
+    if (TemplateHelper.GetDynamicValue(settings, "BackgroundColorClass") != null && String.IsNullOrWhiteSpace(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass")))
+    {
+        backgroundClass = String.Empty;
+    }
     var animationLevel = AllowList(TemplateHelper.GetDynamicString(settings, "AnimationLevel"), "light", "none", "light", "medium", "high");
     var animationName = GetAnimationName(animationLevel);
     var primaryButtonColor = AllowList(TemplateHelper.GetDynamicString(settings, "PrimaryButtonColor"), "btn-warning", "btn-warning", "btn-primary", "btn-light", "btn-dark");
@@ -185,10 +223,12 @@
     var paddingTop = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingTop"), "pt-5", "pt-0", "pt-1", "pt-2", "pt-3", "pt-4", "pt-5", "pt-auto");
     var paddingBottom = AllowList(TemplateHelper.GetDynamicString(settings, "PaddingBottom"), "pb-5", "pb-0", "pb-1", "pb-2", "pb-3", "pb-4", "pb-5", "pb-auto");
 
-    var sectionClass = "oc-mahm-product-hero oc-mahm-product-hero--image-" + imagePosition + (hasImage && hasText ? String.Empty : " oc-mahm-product-hero--single") + " " + GetBackgroundClasses(backgroundClass) + " " + marginTop + " " + marginBottom + " " + paddingTop + " " + paddingBottom;
+    var sectionClass = "oc-mahm-product-hero oc-mahm-product-hero--image-" + imagePosition + (hasMedia && hasText ? String.Empty : " oc-mahm-product-hero--single") + " " + GetBackgroundClasses(backgroundClass) + " " + marginTop + " " + marginBottom + " " + paddingTop + " " + paddingBottom;
     // Null values make Razor leave the attribute out.
     string ariaLabelledBy = !String.IsNullOrEmpty(heading) ? headingId : null;
     string ariaLabel = String.IsNullOrEmpty(heading) && !String.IsNullOrEmpty(eyebrow) ? eyebrow : null;
+    string videoPoster = hasImage ? image : null;
+    string videoLabel = !String.IsNullOrEmpty(videoDescription) ? videoDescription : null;
     string appearAnimation = animationLevel == "none" ? null : animationName;
     var animationClass = animationLevel == "none" ? String.Empty : " appear-animation appear-animation-visible " + animationName;
     var textClass = "oc-mahm-product-hero__text" + animationClass;
@@ -271,15 +311,38 @@
                     </div>
                 }
 
-                @if (hasImage)
+                @if (hasMedia)
                 {
                     <figure class="@mediaClass" data-appear-animation="@appearAnimation">
                         <div class="oc-mahm-product-hero__frame">
-                            <img class="oc-mahm-product-hero__image"
-                                 src="@image"
-                                 alt="@imageAlt"
-                                 loading="lazy"
-                                 decoding="async" />
+                            @if (hasVideo)
+                            {
+                                @* The script starts playback, so visitors who ask for reduced motion never see it move. *@
+                                <div class="oc-mahm-product-hero__video-wrap" data-oc-mph-video="true">
+                                    <video class="oc-mahm-product-hero__video"
+                                           src="@videoUrl"
+                                           poster="@videoPoster"
+                                           aria-label="@videoLabel"
+                                           preload="metadata"
+                                           controls
+                                           muted
+                                           loop
+                                           playsinline></video>
+                                    @* Hidden until a keyboard user tabs to it. Everyone else clicks the video. *@
+                                    <button type="button" class="oc-mahm-product-hero__toggle visually-hidden-focusable" data-oc-mph-toggle="true" aria-label="Pause video" hidden>
+                                        <svg class="oc-mahm-product-hero__toggle-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                                        <svg class="oc-mahm-product-hero__toggle-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" /></svg>
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <img class="oc-mahm-product-hero__image"
+                                     src="@image"
+                                     alt="@imageAlt"
+                                     loading="lazy"
+                                     decoding="async" />
+                            }
                         </div>
                         @if (!String.IsNullOrEmpty(imageCaption))
                         {

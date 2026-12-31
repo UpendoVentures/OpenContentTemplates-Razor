@@ -1,4 +1,4 @@
-/* MAHM-Product-Hero: top-of-page section with text, buttons, optional facts, and a framed photo.
+/* MAHM-Product-Hero: top-of-page section with text, buttons, optional facts, and a framed photo or video.
    Colors come from the theme (Bootstrap tokens and text-bg-* classes). */
 
 .oc-mahm-product-hero {
@@ -146,11 +146,63 @@
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
 }
 
-.oc-mahm-product-hero__image {
+.oc-mahm-product-hero__image,
+.oc-mahm-product-hero__video {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 1rem;
+}
+
+.oc-mahm-product-hero__video-wrap {
+    position: relative;
+}
+
+.oc-mahm-product-hero__video {
+    cursor: pointer;
+}
+
+/* Fixed colors keep the button readable on top of any video. */
+.oc-mahm-product-hero__toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    cursor: pointer;
+}
+
+.oc-mahm-product-hero__toggle[hidden] {
+    display: none;
+}
+
+.oc-mahm-product-hero__toggle:hover {
+    background-color: #000;
+}
+
+.oc-mahm-product-hero__toggle:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px #000;
+}
+
+.oc-mahm-product-hero__toggle svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+}
+
+.oc-mahm-product-hero__toggle[data-oc-mph-state="paused"] .oc-mahm-product-hero__toggle-pause,
+.oc-mahm-product-hero__toggle[data-oc-mph-state="playing"] .oc-mahm-product-hero__toggle-play {
+    display: none;
 }
 
 .oc-mahm-product-hero__caption {
