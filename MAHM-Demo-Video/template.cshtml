@@ -221,6 +221,11 @@
     var backgroundClass = AllowList(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass"), "bg-primary",
         "", "bg-white", "bg-body", "bg-transparent", "bg-primary", "bg-secondary", "bg-success", "bg-danger", "bg-warning", "bg-info", "bg-light", "bg-dark",
         "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-danger-subtle", "bg-warning-subtle", "bg-info-subtle", "bg-light-subtle", "bg-dark-subtle");
+    // An empty saved value means the editor chose "Theme default (no background)".
+    if (TemplateHelper.GetDynamicValue(settings, "BackgroundColorClass") != null && String.IsNullOrWhiteSpace(TemplateHelper.GetDynamicString(settings, "BackgroundColorClass")))
+    {
+        backgroundClass = String.Empty;
+    }
     var animationLevel = AllowList(TemplateHelper.GetDynamicString(settings, "AnimationLevel"), "light", "none", "light", "medium", "high");
     var animationName = GetAnimationName(animationLevel);
     var videoPosition = AllowList(TemplateHelper.GetDynamicString(settings, "VideoPosition"), "right", "right", "left");
